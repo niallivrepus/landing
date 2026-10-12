@@ -2,6 +2,74 @@
   "firstWeekStart": "2025-06-02",
   "weeks": [
     {
+      "slug": "2026-w41",
+      "kind": "week",
+      "week": 71,
+      "start": "2026-10-05",
+      "end": "2026-10-11",
+      "publishedAt": "2026-10-11",
+      "headline": "Real agents, and going live",
+      "dek": "Your agents now do real work, ask before they act and report back in one inbox. And you can go live from your profile, with your viewers seated around you in the Orb.",
+      "items": [
+        {
+          "area": "Agents",
+          "title": "Agents that do the work",
+          "body": "The villains you craft are now real agents that keep working when you close the app. Connect apps like Gmail, and they ask before anything is sent, spent or deleted, with approvals arriving as a notification. A new inbox shows what they did and what they need from you, and saying “check this twice a day” sets up a routine.",
+          "platforms": [
+            "iOS",
+            "Mac"
+          ]
+        },
+        {
+          "area": "Live",
+          "title": "Go live, and anyone can watch",
+          "body": "Go Live is on. Stream from your profile and share jokuh.com/live/yourname, which opens for anyone, even without an account. Viewers stay about four seconds behind you, and they can tip you in Batcoin.",
+          "platforms": [
+            "iOS",
+            "Mac",
+            "Web"
+          ]
+        },
+        {
+          "area": "Live",
+          "title": "Watch from a seat in the Orb",
+          "body": "Streams now play inside a glowing orb, with everyone watching seated around it. Send hearts, flames or tomatoes from your seat, shout a line, or take a VIP table. The rings around the orb pulse when the host speaks.",
+          "platforms": [
+            "iOS",
+            "Mac",
+            "Web"
+          ]
+        },
+        {
+          "area": "Calls",
+          "title": "Sharper video calls on Apple devices",
+          "body": "Calls between iPhones, iPads and Macs send clearer video, adjust smoothly when your connection dips, and keep going in picture-in-picture when you leave the app.",
+          "platforms": [
+            "iOS",
+            "Mac"
+          ]
+        },
+        {
+          "area": "OO",
+          "title": "OO leads with the answer",
+          "body": "Ask OO something and the answer comes first, with results laid out as cards you can scan. OO tries your device first and moves to the cloud on its own when it needs to.",
+          "platforms": [
+            "iOS",
+            "Mac"
+          ]
+        },
+        {
+          "area": "App",
+          "title": "Opens straight to home, and listens",
+          "body": "Jokuh is ready about a second after you open it. Tap the mic on home to speak your search instead of typing it, and your searches are saved to your Spine.",
+          "platforms": [
+            "iOS",
+            "Mac"
+          ]
+        }
+      ]
+    },
+    {
       "slug": "2026-w40",
       "kind": "week",
       "week": 70,

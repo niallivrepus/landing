@@ -1,10 +1,79 @@
 {
   "version": 1,
-  "generatedAt": "2026-10-05T00:02:47.065Z",
-  "totalCommits": 4040,
+  "generatedAt": "2026-10-12T00:04:36.054Z",
+  "totalCommits": 4172,
   "since": "2023-12-08",
   "url": "https://www.jokuh.com/shipped",
   "weeks": [
+    {
+      "slug": "2026-w41",
+      "week": 71,
+      "start": "2026-10-05",
+      "end": "2026-10-11",
+      "publishedAt": "2026-10-11",
+      "headline": "Real agents, and going live",
+      "dek": "Your agents now do real work, ask before they act and report back in one inbox. And you can go live from your profile, with your viewers seated around you in the Orb.",
+      "commits": 106,
+      "url": "https://www.jokuh.com/shipped/2026-w41",
+      "items": [
+        {
+          "area": "Agents",
+          "title": "Agents that do the work",
+          "body": "The villains you craft are now real agents that keep working when you close the app. Connect apps like Gmail, and they ask before anything is sent, spent or deleted, with approvals arriving as a notification. A new inbox shows what they did and what they need from you, and saying “check this twice a day” sets up a routine.",
+          "platforms": [
+            "iOS",
+            "Mac"
+          ]
+        },
+        {
+          "area": "Live",
+          "title": "Go live, and anyone can watch",
+          "body": "Go Live is on. Stream from your profile and share jokuh.com/live/yourname, which opens for anyone, even without an account. Viewers stay about four seconds behind you, and they can tip you in Batcoin.",
+          "platforms": [
+            "iOS",
+            "Mac",
+            "Web"
+          ]
+        },
+        {
+          "area": "Live",
+          "title": "Watch from a seat in the Orb",
+          "body": "Streams now play inside a glowing orb, with everyone watching seated around it. Send hearts, flames or tomatoes from your seat, shout a line, or take a VIP table. The rings around the orb pulse when the host speaks.",
+          "platforms": [
+            "iOS",
+            "Mac",
+            "Web"
+          ]
+        },
+        {
+          "area": "Calls",
+          "title": "Sharper video calls on Apple devices",
+          "body": "Calls between iPhones, iPads and Macs send clearer video, adjust smoothly when your connection dips, and keep going in picture-in-picture when you leave the app.",
+          "platforms": [
+            "iOS",
+            "Mac"
+          ]
+        },
+        {
+          "area": "OO",
+          "title": "OO leads with the answer",
+          "body": "Ask OO something and the answer comes first, with results laid out as cards you can scan. OO tries your device first and moves to the cloud on its own when it needs to.",
+          "platforms": [
+            "iOS",
+            "Mac"
+          ]
+        },
+        {
+          "area": "App",
+          "title": "Opens straight to home, and listens",
+          "body": "Jokuh is ready about a second after you open it. Tap the mic on home to speak your search instead of typing it, and your searches are saved to your Spine.",
+          "platforms": [
+            "iOS",
+            "Mac"
+          ]
+        }
+      ]
+    },
     {
       "slug": "2026-w40",
       "week": 70,
@@ -13,7 +82,7 @@
       "publishedAt": "2026-10-04",
       "headline": "Your space, your inbox, your docs",
       "dek": "Swipe up from home and your blurbs float around you. Everyone gets a jokuh.com email address, documents live in your Spine, and meetings get links that last.",
-      "commits": 143,
+      "commits": 169,
       "url": "https://www.jokuh.com/shipped/2026-w40",
       "items": [
         {
@@ -696,67 +765,6 @@
           "area": "Privacy",
           "title": "Delete your account from the app",
           "body": "One place in Settings, no email required.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "2026-w27",
-      "week": 57,
-      "start": "2026-06-29",
-      "end": "2026-07-05",
-      "publishedAt": "2026-07-05",
-      "headline": "Blocks, widgets and GIFs",
-      "dek": "Answers come back as cards, Jokuh lands on your Home Screen, and chats get GIFs and mentions.",
-      "commits": 14,
-      "url": "https://www.jokuh.com/shipped/2026-w27",
-      "items": [
-        {
-          "area": "Cortex",
-          "title": "Cortex Blocks",
-          "body": "Answers come back as cards, lists and comparisons you can scan, not walls of text.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web"
-          ]
-        },
-        {
-          "area": "Platform",
-          "title": "Home Screen widgets",
-          "body": "A set of Jokuh widgets, so the day's brief is one glance away.",
-          "platforms": [
-            "iOS"
-          ]
-        },
-        {
-          "area": "Messaging",
-          "title": "GIFs, mentions and attachments",
-          "body": "A GIF picker, @mentions and richer attachments in every chat.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web"
-          ]
-        },
-        {
-          "area": "Spine",
-          "title": "Today Brief chips",
-          "body": "Quick chips at the top of Spine for what matters today, with a few new sounds.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web"
-          ]
-        },
-        {
-          "area": "Arcade",
-          "title": "More Arcade",
-          "body": "More games to play inside Jokuh.",
           "platforms": [
             "iOS",
             "Mac",
