@@ -10,6 +10,7 @@ import {
   scrollDocumentToTopAfterPaint,
   scrollToHashTargetAfterPaint,
 } from "./lib/route-scroll";
+import { lazyToolsExport } from "./pages/tools-route-loader";
 
 type LazyModule = Record<string, ComponentType<any>>;
 
@@ -58,6 +59,9 @@ const AgentCourtConceptPage = lazyNamed(() => import("./pages/AgentCourtConceptP
 const ShippedPage = lazyNamed(() => import("./pages/ShippedPage"), "ShippedPage");
 const ShippedWeekPage = lazyNamed(() => import("./pages/ShippedPage"), "ShippedWeekPage");
 const ShippedSpinePage = lazyNamed(() => import("./pages/ShippedSpinePage"), "ShippedSpinePage");
+/** jokuh.com/tools: free converters (registry from jokuh-live `shared/jokuh-tools-registry.json`). */
+const ToolsIndexPage = lazyToolsExport("ToolsIndexPage");
+const ToolDetailPage = lazyToolsExport("ToolDetailPage");
 
 const PRODUCT_ROUTES = [
   { path: "/blurbs", productId: "blurbs" },
@@ -195,6 +199,8 @@ export default function App() {
           <Route path="/security" element={<SecurityPage />} />
           <Route path="/defense" element={<DefensePage />} />
           <Route path="/agents" element={<AgentsPage />} />
+          <Route path="/tools" element={<ToolsIndexPage />} />
+          <Route path="/tools/:slug" element={<ToolDetailPage />} />
           <Route path="/help" element={<Navigate to="/support" replace />} />
           <Route path="/legal/support.html" element={<Navigate to="/support" replace />} />
           <Route path="/brand" element={<BrandPage />} />

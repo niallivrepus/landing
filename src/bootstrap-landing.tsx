@@ -11,10 +11,23 @@ import { ThemeProvider } from "@jokuh/gooey";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { SiteSearchProvider } from "./context/SiteSearchContext";
+import { isToolsPath, loadToolsRoute } from "./pages/tools-route-loader";
 import "./styles/app.css";
 
-/** Mounts the full marketing SPA (router, theme, search, App). */
+/**
+ * Mounts the full marketing SPA (router, theme, search, App).
+ * On /tools URLs the route chunk is loaded first, so the prerendered page is replaced by the live one in a single
+ * render (no blank Suspense fallback in between).
+ */
 export function mount() {
+  if (isToolsPath(window.location.pathname)) {
+    void loadToolsRoute().then(render, render);
+    return;
+  }
+  render();
+}
+
+function render() {
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
       <BrowserRouter>

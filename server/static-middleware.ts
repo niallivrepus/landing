@@ -10,6 +10,8 @@ const MIME_TYPES: Record<string, string> = {
   ".jpeg": "image/jpeg",
   ".jpg": "image/jpeg",
   ".js": "text/javascript; charset=utf-8",
+  // pdf.js ships its worker as `.mjs`; module workers refuse anything but a JavaScript MIME type.
+  ".mjs": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".map": "application/json; charset=utf-8",
   ".mp3": "audio/mpeg",
@@ -157,6 +159,7 @@ const KNOWN_SPA_PREFIXES = [
   "/messages",
   "/profile",
   "/agents",
+  "/tools",
   "/contact",
   "/pricing",
   "/privacy",
@@ -355,6 +358,21 @@ function sendUnknownPathNotFound(res: ServerResponse, staticRoot: string, method
   sendPlainNotFound(res, method);
 }
 
+/** Paths with a build-time prerendered document (`/tools`, `/tools/<slug>`, trailing slash allowed). */
+const PRERENDERED_PREFIXES = ["/tools"] as const;
+
+/**
+ * **Purpose:** Find `<staticRoot><path>/index.html` for prerendered routes.
+ * **Inputs:** Static root and request pathname. **Outputs:** Absolute file path, or null.
+ */
+function prerenderedHtmlPath(staticRoot: string, pathname: string): string | null {
+  const clean = pathname.replace(/\/+$/, "") || "/";
+  if (!PRERENDERED_PREFIXES.some((prefix) => clean === prefix || clean.startsWith(`${prefix}/`))) return null;
+  if (!/^[a-z0-9/-]+$/.test(clean)) return null;
+  const candidate = resolveSafePath(staticRoot, `${clean}/index.html`);
+  return candidate && existsSync(candidate) && statSync(candidate).isFile() ? candidate : null;
+}
+
 function resolveSafePath(root: string, requestPath: string): string | null {
   const normalizedRoot = normalize(root);
   const candidate = normalize(join(root, requestPath));
@@ -441,6 +459,21 @@ export function createStaticMiddleware(options: {
     /** Official Mac download stays on jokuh.com even if the 117MB dmg was not copied into the image. */
     if (pathname.toLowerCase() === "/downloads/jokuh.dmg") {
       redirect(resNode, macosDmgFallbackUrl, 302);
+      return;
+    }
+
+    /**
+     * Prerendered pages (`scripts/prerender-tools.ts` writes `dist/tools/<slug>/index.html`): crawler-ready HTML
+     * with the page's own title, meta, JSON-LD and body. `/tools/<unknown>` gets the honest 404 instead of the
+     * SPA shell, since every real tool page is prerendered.
+     */
+    const prerendered = prerenderedHtmlPath(options.staticRoot, pathname);
+    if (prerendered) {
+      sendFile(resNode, prerendered, "text/html; charset=utf-8", 200, method);
+      return;
+    }
+    if (pathname.startsWith("/tools/") && extname(pathname).length === 0) {
+      sendUnknownPathNotFound(resNode, options.staticRoot, method);
       return;
     }
 

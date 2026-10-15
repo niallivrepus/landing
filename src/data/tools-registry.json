@@ -1,0 +1,1814 @@
+{
+  "version": 1,
+  "doc": "docs/jokuh-tools-plan.md",
+  "notes": "run.<platform>.device / .server list the OUTPUT formats that run there ('*' = all outputs of the tool). A tool absent from a platform's run map is not offered there. 'apple' covers iOS, iPadOS and macOS. converter:true marks plain format converters (preferred when no phrase matched). phrase_outputs maps a matched phrase to an output format. input_pattern: the tool only matches when a prompt token fits it, and that token is the input.",
+  "limits": {
+    "anon_server_mb": 50,
+    "user_server_mb": 1024,
+    "anon_jobs_per_hour": 10,
+    "user_jobs_per_hour": 60,
+    "device_max_mb": 4096,
+    "job_ttl_minutes": 60,
+    "unzip_max_out_mb": 1024,
+    "unzip_max_entries": 10000,
+    "unzip_max_ratio": 100
+  },
+  "type_groups": {
+    "video": [
+      "mp4",
+      "mov",
+      "m4v",
+      "webm",
+      "mkv",
+      "avi"
+    ],
+    "audio": [
+      "mp3",
+      "m4a",
+      "aac",
+      "wav",
+      "flac",
+      "ogg",
+      "opus"
+    ],
+    "image": [
+      "jpg",
+      "jpeg",
+      "png",
+      "webp",
+      "heic",
+      "heif",
+      "avif",
+      "gif",
+      "bmp",
+      "tiff"
+    ],
+    "pdf": [
+      "pdf"
+    ],
+    "office": [
+      "docx",
+      "doc",
+      "pptx",
+      "ppt",
+      "xlsx",
+      "xls",
+      "odt",
+      "odp",
+      "ods",
+      "rtf"
+    ],
+    "data": [
+      "csv",
+      "tsv",
+      "xlsx",
+      "json"
+    ],
+    "zip": [
+      "zip"
+    ]
+  },
+  "blocked_download_hosts": [
+    "youtube.com",
+    "youtu.be",
+    "tiktok.com",
+    "instagram.com",
+    "facebook.com",
+    "fb.watch",
+    "x.com",
+    "twitter.com",
+    "spotify.com",
+    "soundcloud.com",
+    "vimeo.com",
+    "twitch.tv",
+    "netflix.com",
+    "dailymotion.com",
+    "reddit.com",
+    "snapchat.com",
+    "pinterest.com",
+    "threads.net",
+    "bilibili.com"
+  ],
+  "tools": [
+    {
+      "id": "video-to-audio",
+      "title": "Video to audio",
+      "category": "media",
+      "kind": "file",
+      "accepts": [
+        "@video"
+      ],
+      "outputs": [
+        "mp3",
+        "m4a",
+        "wav",
+        "ogg",
+        "flac"
+      ],
+      "default_output": "mp3",
+      "multi": false,
+      "options": [
+        {
+          "id": "bitrate",
+          "type": "choice",
+          "values": [
+            "128k",
+            "192k",
+            "320k"
+          ],
+          "default": "192k"
+        }
+      ],
+      "run": {
+        "apple": {
+          "device": [
+            "m4a",
+            "wav"
+          ],
+          "server": [
+            "mp3",
+            "ogg",
+            "flac"
+          ]
+        },
+        "android": {
+          "device": [
+            "m4a"
+          ],
+          "server": [
+            "mp3",
+            "wav",
+            "ogg",
+            "flac"
+          ]
+        },
+        "web": {
+          "server": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "extract audio",
+        "audio only",
+        "just the audio",
+        "rip the audio",
+        "to audio"
+      ],
+      "seo": [
+        {
+          "slug": "mp4-to-mp3",
+          "from": "mp4",
+          "to": "mp3",
+          "title": "MP4 to MP3"
+        },
+        {
+          "slug": "mov-to-mp3",
+          "from": "mov",
+          "to": "mp3",
+          "title": "MOV to MP3"
+        },
+        {
+          "slug": "video-to-mp3",
+          "from": "video",
+          "to": "mp3",
+          "title": "Video to MP3"
+        },
+        {
+          "slug": "mp4-to-wav",
+          "from": "mp4",
+          "to": "wav",
+          "title": "MP4 to WAV"
+        },
+        {
+          "slug": "webm-to-mp3",
+          "from": "webm",
+          "to": "mp3",
+          "title": "WebM to MP3"
+        }
+      ],
+      "converter": true
+    },
+    {
+      "id": "audio-convert",
+      "title": "Convert audio",
+      "category": "media",
+      "kind": "file",
+      "accepts": [
+        "@audio"
+      ],
+      "outputs": [
+        "mp3",
+        "m4a",
+        "wav",
+        "flac",
+        "ogg",
+        "opus"
+      ],
+      "default_output": "mp3",
+      "multi": true,
+      "options": [
+        {
+          "id": "bitrate",
+          "type": "choice",
+          "values": [
+            "128k",
+            "192k",
+            "320k"
+          ],
+          "default": "192k"
+        }
+      ],
+      "run": {
+        "apple": {
+          "device": [
+            "m4a",
+            "wav"
+          ],
+          "server": [
+            "mp3",
+            "flac",
+            "ogg",
+            "opus"
+          ]
+        },
+        "android": {
+          "device": [
+            "m4a"
+          ],
+          "server": [
+            "mp3",
+            "wav",
+            "flac",
+            "ogg",
+            "opus"
+          ]
+        },
+        "web": {
+          "server": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "convert audio",
+        "convert this audio"
+      ],
+      "seo": [
+        {
+          "slug": "wav-to-mp3",
+          "from": "wav",
+          "to": "mp3",
+          "title": "WAV to MP3"
+        },
+        {
+          "slug": "m4a-to-mp3",
+          "from": "m4a",
+          "to": "mp3",
+          "title": "M4A to MP3"
+        },
+        {
+          "slug": "flac-to-mp3",
+          "from": "flac",
+          "to": "mp3",
+          "title": "FLAC to MP3"
+        },
+        {
+          "slug": "mp3-to-wav",
+          "from": "mp3",
+          "to": "wav",
+          "title": "MP3 to WAV"
+        },
+        {
+          "slug": "ogg-to-mp3",
+          "from": "ogg",
+          "to": "mp3",
+          "title": "OGG to MP3"
+        }
+      ],
+      "converter": true
+    },
+    {
+      "id": "video-convert",
+      "title": "Convert video",
+      "category": "media",
+      "kind": "file",
+      "accepts": [
+        "@video"
+      ],
+      "outputs": [
+        "mp4",
+        "mov",
+        "webm"
+      ],
+      "default_output": "mp4",
+      "multi": false,
+      "options": [],
+      "run": {
+        "apple": {
+          "device": [
+            "mp4",
+            "mov"
+          ],
+          "server": [
+            "webm"
+          ]
+        },
+        "android": {
+          "device": [
+            "mp4"
+          ],
+          "server": [
+            "mov",
+            "webm"
+          ]
+        },
+        "web": {
+          "server": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "convert video",
+        "convert this video"
+      ],
+      "seo": [
+        {
+          "slug": "mov-to-mp4",
+          "from": "mov",
+          "to": "mp4",
+          "title": "MOV to MP4"
+        },
+        {
+          "slug": "webm-to-mp4",
+          "from": "webm",
+          "to": "mp4",
+          "title": "WebM to MP4"
+        },
+        {
+          "slug": "mkv-to-mp4",
+          "from": "mkv",
+          "to": "mp4",
+          "title": "MKV to MP4"
+        },
+        {
+          "slug": "avi-to-mp4",
+          "from": "avi",
+          "to": "mp4",
+          "title": "AVI to MP4"
+        }
+      ],
+      "converter": true
+    },
+    {
+      "id": "compress-video",
+      "title": "Compress video",
+      "category": "media",
+      "kind": "file",
+      "accepts": [
+        "@video"
+      ],
+      "outputs": [
+        "mp4"
+      ],
+      "default_output": "mp4",
+      "multi": false,
+      "options": [
+        {
+          "id": "quality",
+          "type": "choice",
+          "values": [
+            "small",
+            "balanced",
+            "high"
+          ],
+          "default": "balanced"
+        }
+      ],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "server": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "compress",
+        "make it smaller",
+        "smaller file",
+        "reduce size",
+        "shrink"
+      ],
+      "seo": [
+        {
+          "slug": "compress-video",
+          "from": "video",
+          "to": "mp4",
+          "title": "Compress video"
+        }
+      ]
+    },
+    {
+      "id": "trim-media",
+      "title": "Trim",
+      "category": "media",
+      "kind": "file",
+      "accepts": [
+        "@video",
+        "@audio"
+      ],
+      "outputs": [
+        "same"
+      ],
+      "default_output": "same",
+      "multi": false,
+      "options": [
+        {
+          "id": "start",
+          "type": "time",
+          "default": "0:00"
+        },
+        {
+          "id": "end",
+          "type": "time",
+          "default": ""
+        }
+      ],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "server": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "trim",
+        "cut",
+        "clip"
+      ],
+      "seo": [
+        {
+          "slug": "trim-video",
+          "from": "video",
+          "to": "same",
+          "title": "Trim video"
+        }
+      ]
+    },
+    {
+      "id": "video-to-gif",
+      "title": "Video to GIF",
+      "category": "media",
+      "kind": "file",
+      "accepts": [
+        "@video"
+      ],
+      "outputs": [
+        "gif"
+      ],
+      "default_output": "gif",
+      "multi": false,
+      "options": [
+        {
+          "id": "width",
+          "type": "choice",
+          "values": [
+            "320",
+            "480",
+            "640"
+          ],
+          "default": "480"
+        }
+      ],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "server": [
+            "*"
+          ]
+        },
+        "web": {
+          "server": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "make a gif",
+        "gif"
+      ],
+      "seo": [
+        {
+          "slug": "video-to-gif",
+          "from": "video",
+          "to": "gif",
+          "title": "Video to GIF"
+        },
+        {
+          "slug": "mp4-to-gif",
+          "from": "mp4",
+          "to": "gif",
+          "title": "MP4 to GIF"
+        }
+      ],
+      "converter": true
+    },
+    {
+      "id": "image-convert",
+      "title": "Convert image",
+      "category": "image",
+      "kind": "file",
+      "accepts": [
+        "@image"
+      ],
+      "outputs": [
+        "jpg",
+        "png",
+        "webp",
+        "heic",
+        "avif"
+      ],
+      "default_output": "jpg",
+      "multi": true,
+      "options": [],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "jpg",
+            "png",
+            "webp"
+          ],
+          "server": [
+            "heic",
+            "avif"
+          ]
+        },
+        "web": {
+          "device": [
+            "jpg",
+            "png",
+            "webp"
+          ],
+          "server": [
+            "heic",
+            "avif"
+          ],
+          "server_inputs": [
+            "heic",
+            "heif",
+            "avif",
+            "tiff"
+          ]
+        }
+      },
+      "phrases": [
+        "convert image",
+        "convert photo",
+        "convert this picture"
+      ],
+      "seo": [
+        {
+          "slug": "heic-to-jpg",
+          "from": "heic",
+          "to": "jpg",
+          "title": "HEIC to JPG"
+        },
+        {
+          "slug": "png-to-jpg",
+          "from": "png",
+          "to": "jpg",
+          "title": "PNG to JPG"
+        },
+        {
+          "slug": "jpg-to-png",
+          "from": "jpg",
+          "to": "png",
+          "title": "JPG to PNG"
+        },
+        {
+          "slug": "webp-to-jpg",
+          "from": "webp",
+          "to": "jpg",
+          "title": "WebP to JPG"
+        },
+        {
+          "slug": "webp-to-png",
+          "from": "webp",
+          "to": "png",
+          "title": "WebP to PNG"
+        },
+        {
+          "slug": "png-to-webp",
+          "from": "png",
+          "to": "webp",
+          "title": "PNG to WebP"
+        },
+        {
+          "slug": "jpg-to-webp",
+          "from": "jpg",
+          "to": "webp",
+          "title": "JPG to WebP"
+        },
+        {
+          "slug": "avif-to-jpg",
+          "from": "avif",
+          "to": "jpg",
+          "title": "AVIF to JPG"
+        },
+        {
+          "slug": "heic-to-png",
+          "from": "heic",
+          "to": "png",
+          "title": "HEIC to PNG"
+        }
+      ],
+      "converter": true
+    },
+    {
+      "id": "compress-image",
+      "title": "Compress image",
+      "category": "image",
+      "kind": "file",
+      "accepts": [
+        "@image"
+      ],
+      "outputs": [
+        "same"
+      ],
+      "default_output": "same",
+      "multi": true,
+      "options": [
+        {
+          "id": "quality",
+          "type": "choice",
+          "values": [
+            "small",
+            "balanced",
+            "high"
+          ],
+          "default": "balanced"
+        }
+      ],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "device": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "compress",
+        "make it smaller",
+        "smaller file",
+        "reduce size",
+        "shrink",
+        "optimize"
+      ],
+      "seo": [
+        {
+          "slug": "compress-image",
+          "from": "image",
+          "to": "same",
+          "title": "Compress image"
+        },
+        {
+          "slug": "compress-jpg",
+          "from": "jpg",
+          "to": "jpg",
+          "title": "Compress JPG"
+        },
+        {
+          "slug": "compress-png",
+          "from": "png",
+          "to": "png",
+          "title": "Compress PNG"
+        }
+      ]
+    },
+    {
+      "id": "resize-image",
+      "title": "Resize image",
+      "category": "image",
+      "kind": "file",
+      "accepts": [
+        "@image"
+      ],
+      "outputs": [
+        "same"
+      ],
+      "default_output": "same",
+      "multi": true,
+      "options": [
+        {
+          "id": "max_side",
+          "type": "choice",
+          "values": [
+            "512",
+            "1080",
+            "1920",
+            "2048",
+            "4096"
+          ],
+          "default": "1080"
+        }
+      ],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "device": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "resize",
+        "make it 1080",
+        "scale down"
+      ],
+      "seo": [
+        {
+          "slug": "resize-image",
+          "from": "image",
+          "to": "same",
+          "title": "Resize image"
+        }
+      ]
+    },
+    {
+      "id": "remove-background",
+      "title": "Remove background",
+      "category": "image",
+      "kind": "file",
+      "accepts": [
+        "jpg",
+        "jpeg",
+        "png",
+        "webp",
+        "heic",
+        "heif"
+      ],
+      "outputs": [
+        "png"
+      ],
+      "default_output": "png",
+      "multi": false,
+      "options": [],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "server": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "remove background",
+        "remove the background",
+        "remove bg",
+        "cut out",
+        "transparent background",
+        "no background"
+      ],
+      "seo": [
+        {
+          "slug": "remove-background",
+          "from": "image",
+          "to": "png",
+          "title": "Remove background"
+        }
+      ]
+    },
+    {
+      "id": "images-to-pdf",
+      "title": "Images to PDF",
+      "category": "pdf",
+      "kind": "file",
+      "accepts": [
+        "@image"
+      ],
+      "outputs": [
+        "pdf"
+      ],
+      "default_output": "pdf",
+      "multi": true,
+      "options": [],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "device": [
+            "*"
+          ],
+          "server_inputs": [
+            "heic",
+            "heif",
+            "avif",
+            "tiff"
+          ]
+        }
+      },
+      "phrases": [
+        "make a pdf",
+        "make this a pdf",
+        "to pdf",
+        "into a pdf",
+        "pdf"
+      ],
+      "seo": [
+        {
+          "slug": "jpg-to-pdf",
+          "from": "jpg",
+          "to": "pdf",
+          "title": "JPG to PDF"
+        },
+        {
+          "slug": "png-to-pdf",
+          "from": "png",
+          "to": "pdf",
+          "title": "PNG to PDF"
+        },
+        {
+          "slug": "heic-to-pdf",
+          "from": "heic",
+          "to": "pdf",
+          "title": "HEIC to PDF"
+        }
+      ],
+      "converter": true
+    },
+    {
+      "id": "merge-pdf",
+      "title": "Merge PDFs",
+      "category": "pdf",
+      "kind": "file",
+      "accepts": [
+        "pdf"
+      ],
+      "outputs": [
+        "pdf"
+      ],
+      "default_output": "pdf",
+      "multi": true,
+      "min_files": 2,
+      "options": [],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "device": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "merge",
+        "combine",
+        "join",
+        "put together"
+      ],
+      "seo": [
+        {
+          "slug": "merge-pdf",
+          "from": "pdf",
+          "to": "pdf",
+          "title": "Merge PDF"
+        }
+      ]
+    },
+    {
+      "id": "split-pdf",
+      "title": "Split PDF",
+      "category": "pdf",
+      "kind": "file",
+      "accepts": [
+        "pdf"
+      ],
+      "outputs": [
+        "pdf"
+      ],
+      "default_output": "pdf",
+      "multi": false,
+      "options": [
+        {
+          "id": "pages",
+          "type": "pages",
+          "default": ""
+        }
+      ],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "device": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "split",
+        "extract pages",
+        "pages",
+        "separate pages"
+      ],
+      "seo": [
+        {
+          "slug": "split-pdf",
+          "from": "pdf",
+          "to": "pdf",
+          "title": "Split PDF"
+        }
+      ]
+    },
+    {
+      "id": "pdf-to-images",
+      "title": "PDF to images",
+      "category": "pdf",
+      "kind": "file",
+      "accepts": [
+        "pdf"
+      ],
+      "outputs": [
+        "jpg",
+        "png"
+      ],
+      "default_output": "jpg",
+      "multi": false,
+      "options": [],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "device": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "to images",
+        "to jpg",
+        "to png",
+        "as images"
+      ],
+      "seo": [
+        {
+          "slug": "pdf-to-jpg",
+          "from": "pdf",
+          "to": "jpg",
+          "title": "PDF to JPG"
+        },
+        {
+          "slug": "pdf-to-png",
+          "from": "pdf",
+          "to": "png",
+          "title": "PDF to PNG"
+        }
+      ],
+      "converter": true
+    },
+    {
+      "id": "compress-pdf",
+      "title": "Compress PDF",
+      "category": "pdf",
+      "kind": "file",
+      "accepts": [
+        "pdf"
+      ],
+      "outputs": [
+        "pdf"
+      ],
+      "default_output": "pdf",
+      "multi": false,
+      "options": [
+        {
+          "id": "quality",
+          "type": "choice",
+          "values": [
+            "small",
+            "balanced",
+            "high"
+          ],
+          "default": "balanced"
+        }
+      ],
+      "run": {
+        "apple": {
+          "server": [
+            "*"
+          ]
+        },
+        "android": {
+          "server": [
+            "*"
+          ]
+        },
+        "web": {
+          "server": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "compress",
+        "make it smaller",
+        "smaller file",
+        "reduce size",
+        "shrink"
+      ],
+      "seo": [
+        {
+          "slug": "compress-pdf",
+          "from": "pdf",
+          "to": "pdf",
+          "title": "Compress PDF"
+        }
+      ]
+    },
+    {
+      "id": "pdf-ocr",
+      "title": "Make text searchable (OCR)",
+      "category": "pdf",
+      "kind": "file",
+      "accepts": [
+        "pdf",
+        "@image"
+      ],
+      "outputs": [
+        "pdf",
+        "txt"
+      ],
+      "default_output": "pdf",
+      "multi": false,
+      "options": [],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "server": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "ocr",
+        "searchable",
+        "extract text",
+        "get the text",
+        "copy the text"
+      ],
+      "seo": [
+        {
+          "slug": "ocr-pdf",
+          "from": "pdf",
+          "to": "pdf",
+          "title": "OCR PDF"
+        },
+        {
+          "slug": "image-to-text",
+          "from": "image",
+          "to": "txt",
+          "title": "Image to text"
+        }
+      ],
+      "phrase_outputs": {
+        "extract text": "txt",
+        "get the text": "txt",
+        "copy the text": "txt",
+        "to text": "txt"
+      }
+    },
+    {
+      "id": "office-to-pdf",
+      "title": "Document to PDF",
+      "category": "pdf",
+      "kind": "file",
+      "accepts": [
+        "@office"
+      ],
+      "outputs": [
+        "pdf"
+      ],
+      "default_output": "pdf",
+      "multi": false,
+      "options": [],
+      "run": {
+        "apple": {
+          "server": [
+            "*"
+          ]
+        },
+        "android": {
+          "server": [
+            "*"
+          ]
+        },
+        "web": {
+          "server": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "to pdf",
+        "make a pdf",
+        "make this a pdf",
+        "into a pdf",
+        "pdf"
+      ],
+      "seo": [
+        {
+          "slug": "word-to-pdf",
+          "from": "docx",
+          "to": "pdf",
+          "title": "Word to PDF"
+        },
+        {
+          "slug": "pptx-to-pdf",
+          "from": "pptx",
+          "to": "pdf",
+          "title": "PowerPoint to PDF"
+        },
+        {
+          "slug": "excel-to-pdf",
+          "from": "xlsx",
+          "to": "pdf",
+          "title": "Excel to PDF"
+        }
+      ],
+      "converter": true
+    },
+    {
+      "id": "data-convert",
+      "title": "Convert data",
+      "category": "data",
+      "kind": "file",
+      "accepts": [
+        "@data"
+      ],
+      "outputs": [
+        "csv",
+        "xlsx",
+        "json",
+        "tsv"
+      ],
+      "default_output": "xlsx",
+      "multi": false,
+      "options": [],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "device": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "convert",
+        "spreadsheet"
+      ],
+      "seo": [
+        {
+          "slug": "csv-to-excel",
+          "from": "csv",
+          "to": "xlsx",
+          "title": "CSV to Excel"
+        },
+        {
+          "slug": "excel-to-csv",
+          "from": "xlsx",
+          "to": "csv",
+          "title": "Excel to CSV"
+        },
+        {
+          "slug": "json-to-csv",
+          "from": "json",
+          "to": "csv",
+          "title": "JSON to CSV"
+        },
+        {
+          "slug": "csv-to-json",
+          "from": "csv",
+          "to": "json",
+          "title": "CSV to JSON"
+        }
+      ],
+      "converter": true
+    },
+    {
+      "id": "zip-files",
+      "title": "Zip files",
+      "category": "files",
+      "kind": "file",
+      "accepts": [
+        "*"
+      ],
+      "outputs": [
+        "zip"
+      ],
+      "default_output": "zip",
+      "multi": true,
+      "options": [],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "device": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "zip",
+        "compress into a zip",
+        "make a zip"
+      ],
+      "seo": [
+        {
+          "slug": "zip-files",
+          "from": "files",
+          "to": "zip",
+          "title": "Zip files"
+        }
+      ]
+    },
+    {
+      "id": "unzip",
+      "title": "Unzip",
+      "category": "files",
+      "kind": "file",
+      "accepts": [
+        "zip"
+      ],
+      "outputs": [
+        "files"
+      ],
+      "default_output": "files",
+      "multi": false,
+      "options": [],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "device": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "unzip",
+        "extract",
+        "open the zip",
+        "decompress"
+      ],
+      "seo": [
+        {
+          "slug": "unzip-files",
+          "from": "zip",
+          "to": "files",
+          "title": "Unzip files"
+        }
+      ]
+    },
+    {
+      "id": "download-url",
+      "title": "Download a file link",
+      "category": "files",
+      "kind": "url",
+      "accepts": [
+        "url"
+      ],
+      "outputs": [
+        "file"
+      ],
+      "default_output": "file",
+      "multi": false,
+      "options": [],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "server": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "download",
+        "save this file",
+        "grab this file"
+      ],
+      "seo": []
+    },
+    {
+      "id": "qr-code",
+      "title": "QR code",
+      "category": "utility",
+      "kind": "text",
+      "accepts": [
+        "text"
+      ],
+      "outputs": [
+        "png",
+        "svg"
+      ],
+      "default_output": "png",
+      "multi": false,
+      "options": [],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "device": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "qr code",
+        "qr for",
+        "make a qr",
+        "qr"
+      ],
+      "seo": [
+        {
+          "slug": "qr-code-generator",
+          "from": "text",
+          "to": "png",
+          "title": "QR code generator"
+        }
+      ]
+    },
+    {
+      "id": "password",
+      "title": "Password generator",
+      "category": "utility",
+      "kind": "text",
+      "accepts": [
+        "none"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "default_output": "text",
+      "multi": false,
+      "options": [
+        {
+          "id": "length",
+          "type": "choice",
+          "values": [
+            "16",
+            "24",
+            "32"
+          ],
+          "default": "24"
+        },
+        {
+          "id": "style",
+          "type": "choice",
+          "values": [
+            "random",
+            "words"
+          ],
+          "default": "random"
+        }
+      ],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "device": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "password",
+        "generate a password",
+        "strong password",
+        "passphrase"
+      ],
+      "seo": [
+        {
+          "slug": "password-generator",
+          "from": "none",
+          "to": "text",
+          "title": "Password generator"
+        }
+      ]
+    },
+    {
+      "id": "hash",
+      "title": "Hash (SHA-256 / MD5)",
+      "category": "utility",
+      "kind": "text",
+      "accepts": [
+        "text",
+        "*"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "default_output": "text",
+      "multi": false,
+      "options": [
+        {
+          "id": "algorithm",
+          "type": "choice",
+          "values": [
+            "sha256",
+            "sha1",
+            "md5"
+          ],
+          "default": "sha256"
+        }
+      ],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "device": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "sha256",
+        "md5",
+        "sha1",
+        "hash",
+        "checksum"
+      ],
+      "seo": [
+        {
+          "slug": "sha256-checksum",
+          "from": "file",
+          "to": "text",
+          "title": "SHA-256 checksum"
+        },
+        {
+          "slug": "md5-hash",
+          "from": "text",
+          "to": "text",
+          "title": "MD5 hash"
+        }
+      ]
+    },
+    {
+      "id": "base64",
+      "title": "Base64 encode / decode",
+      "category": "utility",
+      "kind": "text",
+      "accepts": [
+        "text",
+        "*"
+      ],
+      "outputs": [
+        "text",
+        "file"
+      ],
+      "default_output": "text",
+      "multi": false,
+      "options": [
+        {
+          "id": "direction",
+          "type": "choice",
+          "values": [
+            "encode",
+            "decode"
+          ],
+          "default": "encode"
+        }
+      ],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "device": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "base64",
+        "b64"
+      ],
+      "seo": [
+        {
+          "slug": "base64-encode-decode",
+          "from": "text",
+          "to": "text",
+          "title": "Base64 encode and decode"
+        }
+      ]
+    },
+    {
+      "id": "word-count",
+      "title": "Word count",
+      "category": "utility",
+      "kind": "text",
+      "accepts": [
+        "text",
+        "txt",
+        "docx",
+        "pdf"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "default_output": "text",
+      "multi": false,
+      "options": [],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "device": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "word count",
+        "count words",
+        "how many words",
+        "character count",
+        "count characters"
+      ],
+      "seo": [
+        {
+          "slug": "word-counter",
+          "from": "text",
+          "to": "text",
+          "title": "Word counter"
+        }
+      ]
+    },
+    {
+      "id": "color-convert",
+      "title": "Color converter",
+      "category": "utility",
+      "kind": "text",
+      "accepts": [
+        "text"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "default_output": "text",
+      "multi": false,
+      "options": [],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "device": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "hex to rgb",
+        "rgb to hex",
+        "to hsl",
+        "color code",
+        "to rgb",
+        "to hex"
+      ],
+      "seo": [
+        {
+          "slug": "hex-to-rgb",
+          "from": "hex",
+          "to": "rgb",
+          "title": "HEX to RGB"
+        }
+      ],
+      "input_pattern": "^(#[0-9a-f]{3}([0-9a-f]{3})?|rgba?\\([^)]*\\)|hsla?\\([^)]*\\))$"
+    },
+    {
+      "id": "timestamp-convert",
+      "title": "Timestamp converter",
+      "category": "utility",
+      "kind": "text",
+      "accepts": [
+        "text"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "default_output": "text",
+      "multi": false,
+      "options": [],
+      "run": {
+        "apple": {
+          "device": [
+            "*"
+          ]
+        },
+        "android": {
+          "device": [
+            "*"
+          ]
+        },
+        "web": {
+          "device": [
+            "*"
+          ]
+        }
+      },
+      "phrases": [
+        "unix timestamp",
+        "epoch",
+        "timestamp to date",
+        "date to timestamp",
+        "to date"
+      ],
+      "seo": [
+        {
+          "slug": "unix-timestamp-converter",
+          "from": "text",
+          "to": "text",
+          "title": "Unix timestamp converter"
+        }
+      ],
+      "input_pattern": "^\\d{9,13}$"
+    }
+  ]
+}

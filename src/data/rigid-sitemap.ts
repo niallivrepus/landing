@@ -85,6 +85,7 @@ export const RIGID_NAV_COLUMNS: RigidNavColumn[] = [
         links: [
           { label: "Download", href: "/download", surfaces: ALL_SOURCES },
           { label: "Pricing", href: "/pricing", surfaces: ALL_SOURCES },
+          { label: "Free tools", href: "/tools", summary: "Convert and compress files. No sign-up.", surfaces: ["footer", "search", "sitemap"] },
         ],
       },
     ],
