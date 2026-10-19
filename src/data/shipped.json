@@ -2,6 +2,67 @@
   "firstWeekStart": "2025-06-02",
   "weeks": [
     {
+      "slug": "2026-w42",
+      "kind": "week",
+      "week": 72,
+      "start": "2026-10-12",
+      "end": "2026-10-18",
+      "publishedAt": "2026-10-18",
+      "headline": "New calls, and a Villain each",
+      "dek": "Calls get a fresh look with the people front and centre, and everyone now has a one-of-a-kind Villain in their wallet. Bubbles show what you missed, and your inbox finds your codes for you.",
+      "items": [
+        {
+          "area": "Calls",
+          "title": "Calls, redesigned",
+          "body": "Everyone on a call floats in their own rounded tile, and whoever is talking grows. The controls move to the corners so the screen stays clear. Share a file, put it on screen with Present, keep notes only you can see, and get a tidy summary card when you hang up.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Wallet",
+          "title": "A Villain of your own",
+          "body": "Everyone now gets a one-of-a-kind pixel Villain, numbered and ranked by rarity. Find it under Collectibles in your wallet, with a small reveal the first time you open it.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Bubbles",
+          "title": "Bubbles show what you missed",
+          "body": "The Bubbles lobby shows the latest message in each Bubble, and a catch-up card in your Spine tells you what happened while you were away. Share a Space into a Bubble, ask OO for help inside a Space, or turn on an evening nudge.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Mail",
+          "title": "Your inbox finds the codes",
+          "body": "Sign-in codes, package tracking and bills in your @jokuh.com mail now show up as cards you can act on, with codes ready to copy. A new card walks you through bringing your Gmail over.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Arcade",
+          "title": "The Arcade looks like an arcade",
+          "body": "Games sit in glowing cabinets under a lit marquee, with a little chiptune that plays until you pick one. Two new games joined the hall.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "App",
+          "title": "Widgets, a wallpaper and a new home mark",
+          "body": "A full set of home and lock screen widgets on iPhone, OOpolis included. Icons get a soft embossed finish, a Crystal Cat wallpaper arrives for dark mode, and you can swap the home hologram for the Jokuh mask drawn in shifting letters.",
+          "platforms": [
+            "iOS",
+            "Web"
+          ]
+        }
+      ]
+    },
+    {
       "slug": "2026-w41",
       "kind": "week",
       "week": 71,
