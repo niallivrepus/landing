@@ -1,4 +1,5 @@
 import { forwardRef, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { NexusLogo } from "@jokuh/gooey";
 import { JokuhOO } from "../../../brand/JokuhOO";
 import { CORNER_PILLS } from "../GooCornerFrame";
 import { GooFilter } from "../GooFilter";
@@ -93,20 +94,54 @@ function cornerAt(r: Rect, q: CornerQuad): { x: number; y: number } {
   const top = q === "topLeading" || q === "topTrailing";
   return { x: left ? r[0] + CORNER_INSET : r[0] + r[2] - CORNER_INSET, y: top ? r[1] + CORNER_INSET : r[1] + r[3] - CORNER_INSET };
 }
-/** Beats that start from a corner: that pill presses as the beat begins. */
-const PRESSES: { beat: number; quad: CornerQuad; at: number }[] = [
-  { beat: DB.call!, quad: "bottomLeading", at: 2.4 },
-  { beat: DB.spine!, quad: "topTrailing", at: 0.05 },
-  { beat: DB.profile!, quad: "topLeading", at: 0.05 },
-  { beat: DB.dm!, quad: "bottomTrailing", at: 0.05 },
-  { beat: DB.meet!, quad: "bottomTrailing", at: 0.05 },
-  { beat: DB.fold!, quad: "topTrailing", at: 0.05 },
+/**
+ * Corner → surface (the real app's mapping): Call → the call; Text → DMs, group chats, OO and Bubbles (the Text sheet);
+ * ID → your profile (and Go Live from it); Spine → the Spine, its hours and the notes / Docs in it. A corner lights up
+ * (`a` … `z` seconds into `beat`, ramping in a beat early) and its pill presses at `tap` as the surface opens.
+ * `k` = strength (the "Heading out" squeeze lights all four softly, then Text for the first phone surface).
+ */
+type Lit = { beat: number; quad: CornerQuad; a: number; z: number; tap: number; k?: number };
+const LIT: Lit[] = [
+  { beat: DB.call!, quad: "bottomLeading", a: 2.2, z: 3.4, tap: 2.45 }, // Answer → the call
+  { beat: DB.transcript!, quad: "bottomLeading", a: 0, z: 0.9, tap: 99 },
+  { beat: DB.spine!, quad: "topTrailing", a: 0, z: 1.7, tap: 0.2 },
+  { beat: DB.profile!, quad: "topLeading", a: 0, z: 1.7, tap: 0.2 },
+  ...QUADS.map((quad) => ({ beat: DB.mobile!, quad, a: 0.3, z: 1.5, tap: 99, k: 0.55 })), // the squeeze
+  { beat: DB.mobile!, quad: "bottomTrailing", a: 1.6, z: 3.0, tap: 2.5 }, // message Maya → the Text sheet
+  { beat: DB.dm!, quad: "bottomTrailing", a: 0, z: 1.5, tap: 0.25 },
+  { beat: DB.meet!, quad: "bottomTrailing", a: 0, z: 1.3, tap: 0.2 },
+  { beat: DB.meet!, quad: "topTrailing", a: 1.5, z: 3.0, tap: 1.85 }, // its note opens in the Spine
+  { beat: DB.docs!, quad: "topTrailing", a: 0, z: 1.3, tap: 0.2 }, // the note's Doc lives in the Spine
+  { beat: DB.ask!, quad: "bottomTrailing", a: 1.1, z: 2.6, tap: 1.55 }, // OO chats live in the Text sheet
+  { beat: DB.bubble!, quad: "bottomTrailing", a: 0, z: 1.2, tap: 0.2 }, // Bubbles live in the Text sheet
+  { beat: DB.orb!, quad: "topLeading", a: 0, z: 1.3, tap: 0.2 }, // Go Live starts from your profile
+  { beat: DB.fold!, quad: "topTrailing", a: 0, z: 1.2, tap: 0.1 },
 ];
+
+/** 0 … 1 how lit corner `q` is at `t`. Reduced motion: a steady lit state for the whole beat (no ramp, no pulse). */
+function litAt(t: number, q: CornerQuad, reduced: boolean): number {
+  let k = 0;
+  if (reduced) {
+    const bi = dayBeatAt(t);
+    for (const l of LIT) if (l.beat === bi && l.quad === q) k = Math.max(k, l.k ?? 1);
+    return k;
+  }
+  for (const l of LIT) {
+    if (l.quad !== q) continue;
+    const s = DAY_STARTS[l.beat]!;
+    const d = t - s;
+    const up = clamp01((d - l.a + 0.25) / 0.25);
+    const down = 1 - clamp01((d - l.z) / 0.5);
+    k = Math.max(k, up * down * (l.k ?? 1));
+  }
+  return k;
+}
+/** The press squish (a quick dip as the corner is tapped, then it settles). */
 function pressAt(t: number, q: CornerQuad): number {
   let k = 0;
-  for (const p of PRESSES) {
-    if (p.quad !== q) continue;
-    const d = t - (DAY_STARTS[p.beat]! + p.at);
+  for (const l of LIT) {
+    if (l.quad !== q || l.tap > 90) continue;
+    const d = t - (DAY_STARTS[l.beat]! + l.tap);
     if (d >= 0 && d < 1.2) k = Math.max(k, Math.exp(-d * 4) * (d < 0.12 ? d / 0.12 : 1));
   }
   return k;
@@ -470,6 +505,8 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
   const cornerGoo = useRef<(SVGRectElement | null)[]>([]);
   const cornerIcons = useRef<(HTMLDivElement | null)[]>([]);
   const cornerGlows = useRef<(HTMLDivElement | null)[]>([]);
+  const cornerShines = useRef<(HTMLElement | null)[]>([]);
+  const reducedRef = useRef(typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true);
   const gooEls = useRef<(SVGPathElement | null)[]>([]);
   const drops = useRef<(SVGCircleElement | null)[]>([]);
   const arches = useRef<(SVGPathElement | null)[]>([]);
@@ -550,9 +587,13 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
       const ic = cornerIcons.current[n] ?? null;
       css(ic, "transform", `translate3d(${(c.x - 28).toFixed(1)}px, ${(c.y - 28).toFixed(1)}px, 0)`);
       css(ic, "opacity", blurbSwap ? "0" : ff.toFixed(2));
+      // The attention halo (`ChromeAuroraHaloOverlay`): soft wash, a 1.6 pt rim, a white shine pass, a gentle pulse.
+      const lit = litAt(t, q, reducedRef.current);
       const gl = cornerGlows.current[n] ?? null;
-      css(gl, "transform", `translate3d(${(c.x - 40).toFixed(1)}px, ${(c.y - 40).toFixed(1)}px, 0) scale(${(0.8 + 0.5 * (1 - pk)).toFixed(3)})`);
-      css(gl, "opacity", pk.toFixed(2));
+      const pulse = reducedRef.current ? 1 : 0.9 + 0.1 * Math.sin(t * 7);
+      css(gl, "transform", `translate3d(${(c.x - 50).toFixed(1)}px, ${(c.y - 50).toFixed(1)}px, 0) scale(${((0.85 + 0.25 * lit) * pulse).toFixed(3)})`);
+      css(gl, "opacity", lit.toFixed(2));
+      css(cornerShines.current[n] ?? null, "transform", `rotate(${reducedRef.current ? 40 : ((t * 150) % 360).toFixed(1)}deg)`);
     });
     put(nRef.current, "d", squircle(bodyN(t)));
     // The one body + its bud.
@@ -697,7 +738,11 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
           const n = QUADS.indexOf(c.quad);
           return (
             <div key={c.quad}>
-              <div ref={(el) => void (cornerGlows.current[n] = el)} className="gds-cornerglow" style={{ opacity: 0 }} />
+              <div ref={(el) => void (cornerGlows.current[n] = el)} className="gds-cornerglow" style={{ opacity: 0 }}>
+                <i className="gds-cornerglow__wash" />
+                <i className="gds-cornerglow__rim" />
+                <i ref={(el) => void (cornerShines.current[n] = el)} className="gds-cornerglow__shine" />
+              </div>
               <div ref={(el) => void (cornerIcons.current[n] = el)} className="gds-cornericon">
                 {c.icon}
               </div>
@@ -706,11 +751,14 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
         })}
 
         {/* Nexus contents: ∞ when idle, titles, the call pill. */}
+        <I b={DB.call!} z={1.1} a={0} x={NEX_IDLE_D[0]} y={NEX_IDLE_D[1]} w={NEX_IDLE_D[2]} h={NEX_IDLE_D[3]} className="gds-nexusglyph">
+          <NexusMark />
+        </I>
         <I b={DB.profile!} e={MOBILE_AT} z={0.5} a={0.4} x={NEX_IDLE_D[0]} y={NEX_IDLE_D[1]} w={NEX_IDLE_D[2]} h={NEX_IDLE_D[3]} className="gds-nexusglyph">
-          <Infinity />
+          <NexusMark />
         </I>
         <I b={MOBILE_AT} e={BLURB_BEAT} a={1.5} x={NEX_IDLE_M[0]} y={NEX_IDLE_M[1]} w={NEX_IDLE_M[2]} h={NEX_IDLE_M[3]} className="gds-nexusglyph">
-          <Infinity />
+          <NexusMark />
         </I>
         <I b={DB.spine!} a={0.5} x={NEX_TITLE_D[0]} y={NEX_TITLE_D[1]} w={NEX_TITLE_D[2]} h={NEX_TITLE_D[3]} className="gds-nexustitle">
           October
@@ -1400,12 +1448,9 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
   );
 });
 
-function Infinity() {
-  return (
-    <svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden>
-      <path d="M13 7c-2.2-3-4-4.6-6.3-4.6A4.6 4.6 0 0 0 2.2 7a4.6 4.6 0 0 0 4.5 4.6C9 11.6 10.8 10 13 7zm0 0c2.2 3 4 4.6 6.3 4.6A4.6 4.6 0 0 0 23.8 7a4.6 4.6 0 0 0-4.5-4.6C17 2.4 15.2 4 13 7z" />
-    </svg>
-  );
+/** The real Nexus mark (`NexusLogo` from `@jokuh/gooey`, the app's `NexusBrandLogoIcon`), as the landing's Nexus pill draws it. */
+function NexusMark() {
+  return <NexusLogo height={13} className="gds-nexuslogo" />;
 }
 
 export default DayStoryStage;

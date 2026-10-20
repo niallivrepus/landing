@@ -260,14 +260,54 @@
   color: var(--gh-ink);
 }
 
+/* The corner attention halo (app `ChromeAuroraHaloOverlay`): a soft green wash, a 1.6 pt rim, a white shine pass.
+   Strong enough to read at a glance in Gooey Dark and Light. */
 .gds-cornerglow {
   position: absolute;
   left: 0;
   top: 0;
-  width: 80px;
-  height: 80px;
+  width: 100px;
+  height: 100px;
+  pointer-events: none;
+}
+
+.gds-cornerglow i {
+  position: absolute;
+  display: block;
   border-radius: 999px;
-  background: radial-gradient(closest-side, rgba(44, 129, 255, 0.55), rgba(44, 129, 255, 0.12) 60%, transparent);
+}
+
+.gds-cornerglow__wash {
+  inset: 0;
+  background: radial-gradient(closest-side, rgba(33, 220, 17, 0.62), rgba(33, 220, 17, 0.26) 55%, transparent 100%);
+}
+
+.gds-cornerglow__rim {
+  inset: 22px;
+  box-shadow: 0 0 0 1.6px rgba(120, 255, 100, 0.95), 0 0 16px 3px rgba(33, 220, 17, 0.7), inset 0 0 14px rgba(33, 220, 17, 0.45);
+}
+
+.gds-cornerglow__shine {
+  inset: 20px;
+  background: conic-gradient(from 0deg, transparent 0 62%, rgba(255, 255, 255, 0.95) 80%, transparent 92%);
+  -webkit-mask: radial-gradient(closest-side, transparent 80%, #000 84%, #000 96%, transparent 100%);
+  mask: radial-gradient(closest-side, transparent 80%, #000 84%, #000 96%, transparent 100%);
+}
+
+.gh[data-scheme="light"] .gds-cornerglow__wash {
+  background: radial-gradient(closest-side, rgba(10, 130, 0, 0.5), rgba(10, 130, 0, 0.2) 55%, transparent 100%);
+}
+
+.gh[data-scheme="light"] .gds-cornerglow__rim {
+  box-shadow: 0 0 0 1.6px #0a8200, 0 0 16px 3px rgba(33, 160, 17, 0.6), inset 0 0 14px rgba(10, 130, 0, 0.3);
+}
+
+.gh[data-scheme="light"] .gds-cornerglow__shine {
+  background: conic-gradient(from 0deg, transparent 0 62%, #0a8200 82%, transparent 92%);
+}
+
+.gds-nexusglyph svg {
+  display: block;
 }
 
 .gds-hello {
@@ -3259,4 +3299,10 @@
 
 .gds-pod.is-row.gds-pod--page .gds-page__text {
   display: none;
+}
+
+/* The real Nexus mark takes the page ink (white in Gooey Dark, black in Light). */
+.gds-nexuslogo {
+  color: var(--gh-ink);
+  opacity: 0.92;
 }
