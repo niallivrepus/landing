@@ -34,12 +34,23 @@ export type DayStoryOrbHandle = { paint: (u: number) => void };
  * The scene is laid out on a taller virtual canvas (the app's own sizing for a big phone) and scaled into the
  * 390 × 720 stage, so faces and tiers keep the app's proportions instead of the front rows ballooning to fill.
  */
-const K = 0.83;
-const W = Math.round(390 / K);
-const H = Math.round(720 / K);
-const G = makeGooOrbGeometry(W, H, 120, 230, 120, 560);
+/**
+ * The scene is the real phone Orb canvas: 390 × 848 (the phone frame is 848 tall, so scene y = stage y + 64), laid out by
+ * the app's own call: `makeGooOrbGeometry(cw, ch, (insetTop 76 + 58), (insetBottom 96 + 8), seats, beads)`.
+ */
+const W = 390;
+const H = 848;
+const SCENE_TOP = -64;
+const G = makeGooOrbGeometry(W, H, 76 + 58, 96 + 8, 150, 1400);
 /** The orb's resting ellipse in stage units: the stage's goo body morphs onto it before the scene takes over. */
-export const DAY_ORB_ELLIPSE = { cx: G.orb.cx * K, cy: G.orb.cy * K, rx: G.orb.rx * K, ry: G.orb.ry * K };
+export const DAY_ORB_ELLIPSE = { cx: G.orb.cx, cy: G.orb.cy + SCENE_TOP, rx: G.orb.rx, ry: G.orb.ry };
+/** Seat anchors (stage coordinates) for the shout bubbles: you (front centre), and two room seats. */
+const VIS = gooOrbSeats(G, G.slots.length, 0).filter((x) => !x.behind);
+export const ORB_ANCHORS = {
+  me: { x: VIS[0]!.x, y: VIS[0]!.y + SCENE_TOP },
+  leo: { x: VIS[Math.min(VIS.length - 1, 31)]!.x, y: VIS[Math.min(VIS.length - 1, 31)]!.y + SCENE_TOP },
+  june: { x: VIS[Math.min(VIS.length - 1, 52)]!.x, y: VIS[Math.min(VIS.length - 1, 52)]!.y + SCENE_TOP },
+};
 const RIM = 44;
 const RING_BEADS = 24;
 const VOICE_RINGS = [0.9, 1.9, 2.9, 3.7];
@@ -49,7 +60,9 @@ const FACES = ["maya", "leo", "june", "kenji", "lyra", "malik", "sloane", "rowan
 /** You sit in slot 0 (front centre); the rest of the room fills centre-out over the beat. */
 const SEAT_FILL = [0.35, 2.7];
 const BEAD_FILL = [1.0, 3.6];
-const TAKEN_CHAIRS = [0, 1, 2, 3, 5, 8];
+/** VIP chairs taken over the beat: [chair, seconds]. The last one arrives as the room reacts to the shout. */
+const TAKEN: [number, number][] = [[0, 1.5], [1, 1.8], [2, 2.1], [3, 2.4], [5, 2.7], [8, 3.0], [6, 4.8]];
+const takenAt = (k: number) => TAKEN.find(([c]) => c === k)?.[1] ?? Infinity;
 const KINDS = ["heart", "flame", "ice"] as const;
 type Kind = (typeof KINDS)[number];
 const GLYPH: Record<Kind, string> = { heart: "❤️", flame: "🔥", ice: "🧊" };
@@ -65,7 +78,7 @@ const hash = (n: number) => {
 const FLYERS = Array.from({ length: 12 }, (_, i) => {
   const seat = 2 + Math.floor(hash(i + 1) * 60);
   const a = -Math.PI * (0.15 + 0.7 * hash(i + 21));
-  return { seat, start: 1.3 + i * 0.24, dur: 0.85, kind: KINDS[i % 3]!, rimA: a, lift: 40 + hash(i + 7) * 50 };
+  return { seat, start: 4.35 + i * 0.26, dur: 0.85, kind: KINDS[i % 3]!, rimA: a, lift: 40 + hash(i + 7) * 50 };
 });
 
 function palette(scheme: GooScheme) {
@@ -115,6 +128,8 @@ const DayStoryOrb = forwardRef<DayStoryOrbHandle, { scheme: GooScheme }>(functio
   const sparkEls = useRef<(SVGCircleElement | null)[]>([]);
   const sprites = useRef<Map<string, HTMLCanvasElement>>(new Map());
   const seatK = useRef<number[]>([]);
+  const vipL = useRef<HTMLSpanElement>(null);
+  const vipR = useRef<HTMLSpanElement>(null);
   const lastU = useRef(0);
   const pal = palette(scheme);
   const palRef = useRef(pal);
@@ -252,6 +267,10 @@ const DayStoryOrb = forwardRef<DayStoryOrbHandle, { scheme: GooScheme }>(functio
       if (ne && ne.getAttribute("r") !== "0") ne.setAttribute("r", "0");
     }
 
+    // The right VIP tag counts the seated chairs.
+    const seated = TAKEN.filter(([, at]) => u > at).length;
+    const vt = `VIP · ${seated}`;
+    if (vipR.current && vipR.current.textContent !== vt) vipR.current.textContent = vt;
     // VIP tables + chairs.
     const tableK = backOut(clamp01((u - 0.7) / 0.5)) * seatLive;
     const tr = f1(7 * tableK);
@@ -260,8 +279,7 @@ const DayStoryOrb = forwardRef<DayStoryOrbHandle, { scheme: GooScheme }>(functio
     G.chairs.forEach((ch, k) => {
       const el = chairEls.current[k];
       if (!el) return;
-      const takeAt = TAKEN_CHAIRS.indexOf(k);
-      const taken = takeAt >= 0 && u > 1.5 + takeAt * 0.3;
+      const taken = u > takenAt(k);
       const ck = backOut(clamp01((u - 0.8 - (k % 6) * 0.05) / 0.45)) * seatLive;
       const w = (taken ? 26 : 18) * CS * ck;
       const h = (taken ? 33 : 22) * CS * ck;
@@ -315,7 +333,7 @@ const DayStoryOrb = forwardRef<DayStoryOrbHandle, { scheme: GooScheme }>(functio
     const ctx = cv?.getContext("2d");
     if (!cv || !ctx) return;
     // The stage is CSS-scaled by its host (`day-story-fit.ts` writes the scale to `data-k`): draw at that resolution.
-    const fitK = Number((cv.closest("[data-k]") as HTMLElement | null)?.dataset.k || 1) * K;
+    const fitK = Number((cv.closest("[data-k]") as HTMLElement | null)?.dataset.k || 1);
     const dpr = Math.min(3, (window.devicePixelRatio || 1) * fitK);
     const pw = Math.round(W * dpr);
     const ph = Math.round(H * dpr);
@@ -357,12 +375,12 @@ const DayStoryOrb = forwardRef<DayStoryOrbHandle, { scheme: GooScheme }>(functio
     ctx.globalAlpha = 1;
     // VIP faces with a Diamond ring.
     const CS = GOO_ORB_CHAIR_SCALE;
-    TAKEN_CHAIRS.forEach((k, n) => {
-      if (u <= 1.5 + n * 0.3) return;
+    TAKEN.forEach(([k, at], n) => {
+      if (u <= at) return;
       const ch = G.chairs[k];
       const sp = sprites.current.get(FACES[(n * 3 + 2) % FACES.length]!);
       if (!ch || !sp) return;
-      const pk = backOut(clamp01((u - 1.5 - n * 0.3) / 0.4));
+      const pk = backOut(clamp01((u - at) / 0.4));
       const w = 20 * CS * pk;
       const h = 27 * CS * pk;
       ctx.drawImage(sp, ch.x - w / 2, ch.y - h / 2, w, h);
@@ -395,7 +413,8 @@ const DayStoryOrb = forwardRef<DayStoryOrbHandle, { scheme: GooScheme }>(functio
   const o = G.orb;
   const top = G.chairs.find((c) => !c.left && c.index === 3) ?? G.chairs[1]!;
   return (
-    <div className="gds-orbscene" style={{ width: W, height: H, transform: `scale(${K})` }}>
+    <div className="gds-orbscene" style={{ width: W, height: H, top: SCENE_TOP }}>
+      <span className="gds-orbscene__bg" />
       <span className="gds-orbscene__glow" style={{ left: o.cx - o.rx * 1.5, top: o.cy - o.ry * 1.6, width: o.rx * 3, height: o.ry * 3.2 }} />
       <div ref={lobeRef} className="gds-orbscene__lobe" style={{ width: (o.rx - 4) * 2, height: (o.ry - 4) * 2, left: 4, top: 4 }}>
         <img src="/day-story/you-live.webp" alt="" draggable={false} />
@@ -433,11 +452,11 @@ const DayStoryOrb = forwardRef<DayStoryOrbHandle, { scheme: GooScheme }>(functio
         </g>
       </svg>
       <canvas ref={canvasRef} className="gds-orbscene__canvas" width={W} height={H} />
-      <span className="gds-orbscene__vip" style={{ left: top.x, top: G.vipTag.y }}>
-        VIP · 6
+      <span ref={vipL} className="gds-orbscene__vip" style={{ left: 2 * o.cx - top.x, top: G.vipTag.y }}>
+        VIP · 100
       </span>
-      <span className="gds-orbscene__vip" style={{ left: 2 * o.cx - top.x, top: G.vipTag.y }}>
-        VIP
+      <span ref={vipR} className="gds-orbscene__vip" style={{ left: top.x, top: G.vipTag.y }}>
+        VIP · 0
       </span>
     </div>
   );

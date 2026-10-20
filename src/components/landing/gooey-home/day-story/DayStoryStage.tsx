@@ -11,7 +11,7 @@ import type { BabyLook, SwarmIcon } from "../oo-swarm-model";
 import { paintHeat } from "./blurb-heat-rim";
 import { DAY_BEAT_COUNT, DAY_STARTS, DB, dayBeatAt } from "./day-story-beats";
 import { backOut, beatEnd, clamp01, easeOut, Face, FACE, I, IC, Icon, lerp, N, parseItems, paintItem, T, typedCount } from "./day-story-engine";
-import DayStoryOrb, { DAY_ORB_ELLIPSE, type DayStoryOrbHandle } from "./DayStoryOrb";
+import DayStoryOrb, { DAY_ORB_ELLIPSE, ORB_ANCHORS, type DayStoryOrbHandle } from "./DayStoryOrb";
 import DaySpine, { type DaySpineHandle } from "./DaySpine";
 import "../../../../styles/day-story.css";
 
@@ -292,7 +292,8 @@ function bodyP(t: number, a: Rect, wide: boolean): Rect {
 const NEX_CALL_D: Rect = [120, -42, 150, 36, 18];
 const NEX_TITLE_D: Rect = [130, -42, 130, 36, 18];
 const NEX_TITLE_M: Rect = [130, -41, 130, 34, 17];
-const NEX_LIVE: Rect = [105, -41, 180, 34, 17];
+/** The Orb's island (the real island: face, name, LIVE · time, watching): a goo capsule under the top controls. */
+const NEX_LIVE: Rect = [66, 22, 258, 44, 22];
 function nexusRect(i: number, t: number): Rect {
   switch (i) {
     case DB.call:
@@ -435,6 +436,13 @@ const FIRE_AT = 1.4;
 const FIRE_DUR = 2.2;
 const fireCount = (u: number) => Math.round(24 * easeOut(clamp01((u - FIRE_AT) / FIRE_DUR)));
 const ORB_BEAT = DB.orb!;
+/** 1 while the Orb has the screen: the corner pills give way to the Orb's own top controls (and no bottom pills). */
+function orbSwap(t: number): number {
+  const o0 = DAY_STARTS[ORB_BEAT]!;
+  const o1 = beatEnd(ORB_BEAT);
+  if (t < o0 + 0.5 || t > o1) return 0;
+  return clamp01((t - o0 - 0.5) / 0.4) * clamp01((o1 - t) / 0.3);
+}
 
 /** The sheet layer steps aside while the Orb scene is up, and melts away at the finale. */
 function sheetOpacity(t: number): number {
@@ -622,14 +630,16 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
     QUADS.forEach((q, n) => {
       const c = cornerAt(shell, q);
       const pk = pressAt(t, q);
+      const os = orbSwap(t);
+      const hide = q === "bottomLeading" || q === "bottomTrailing" ? 1 - os * 0.999 : 1;
       put(
         cornerGoo.current[n] ?? null,
         "transform",
-        `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) rotate(${cornerRotation(q)}) scale(${(1 + 0.16 * pk).toFixed(3)} ${(1 - 0.2 * pk).toFixed(3)}) translate(-20 -27)`,
+        `translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) rotate(${cornerRotation(q)}) scale(${((1 + 0.16 * pk) * hide).toFixed(3)} ${((1 - 0.2 * pk) * hide).toFixed(3)}) translate(-20 -27)`,
       );
       const ic = cornerIcons.current[n] ?? null;
       css(ic, "transform", `translate3d(${(c.x - 28).toFixed(1)}px, ${(c.y - 28).toFixed(1)}px, 0)`);
-      css(ic, "opacity", blurbSwap ? "0" : ff.toFixed(2));
+      css(ic, "opacity", blurbSwap ? "0" : (ff * (1 - os)).toFixed(2));
       // The attention halo (`ChromeAuroraHaloOverlay`): soft wash, a 1.6 pt rim, a white shine pass, a gentle pulse.
       const lit = litAt(t, q, reducedRef.current);
       const gl = cornerGlows.current[n] ?? null;
@@ -736,7 +746,7 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
           <defs>
             <GooFilter id={`gds-a-${uid}`} x={-70} y={-60} width={W + 140} height={H + 120} spec={splexSpec(scheme)} params={GOO_ENV_PARAMS} />
             <GooFilter id={`gds-b-${uid}`} x={innerX} y={-60} width={W - innerX * 2} height={H + 120} spec={splexSpec(scheme)} params={GOO_ENV_PARAMS} />
-            <GooFilter id={`gds-n-${uid}`} x={60} y={-100} width={W - 120} height={150} spec={splexSpec(scheme)} params={GOO_ENV_PARAMS} />
+            <GooFilter id={`gds-n-${uid}`} x={40} y={-100} width={W - 80} height={200} spec={splexSpec(scheme)} params={GOO_ENV_PARAMS} />
             {QUADS.map((q) => {
               const d = cornerAt(desk, q);
               const m = PHONE_CORNERS[q];
@@ -1488,11 +1498,118 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
           </I>
         ))}
 
-        {/* 15 · 9:00 pm: the Orb's island */}
-        <I b={ORB_BEAT} a={0.3} fx="fade" x={NEX_LIVE[0]} y={NEX_LIVE[1]} w={NEX_LIVE[2]} h={NEX_LIVE[3]} className="gds-island">
-          <span className="gds-livebadge">LIVE</span>
-          <span>
-            <N b={ORB_BEAT} a={0.4} d={4} from={3} to={128} /> watching
+        {/* 15 · 9:00 pm: the Orb (real viewer Orb chrome): island, top controls, the "Shout inside the Orb" capsule,
+            shout bubbles budding off seats, the reaction flower, VIP arrival. */}
+        <I b={ORB_BEAT} a={0.35} fx="fade" x={NEX_LIVE[0]} y={NEX_LIVE[1]} w={NEX_LIVE[2]} h={NEX_LIVE[3]} className="gds-orbisland">
+          <img className="gds-orbisland__face" src={FACE("you")} alt="" />
+          <span className="gds-orbisland__who">
+            <strong>You</strong>
+            <small>
+              <b>LIVE</b> · <N b={ORB_BEAT} a={0.4} d={6} from={22} to={160} clock />
+            </small>
+          </span>
+          <span className="gds-orbisland__watch">
+            <Icon d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" size={16} />
+            <N b={ORB_BEAT} a={0.4} d={5} from={3} to={128} />
+          </span>
+        </I>
+        {(
+          [
+            [0, "pop", PHONE_CORNERS.topLeading, "M6 9l6 6 6-6", ""],
+            [1, "pop", PHONE_CORNERS.topTrailing, "M6 6l12 12M18 6L6 18", " gds-orbbead--leave"],
+          ] as const
+        ).map(([k, fx, c, d, cls]) => (
+          <I key={`ob${k}`} b={ORB_BEAT} a={0.8} fx={fx} x={c.x - 22} y={c.y - 22} w={44} h={44} className={`gds-orbbead${cls}`}>
+            <Icon d={d} size={20} stroke={2} />
+          </I>
+        ))}
+        <I b={ORB_BEAT} a={0.85} fx="pop" x={W - 106} y={-24 - 17} w={52} h={34} className="gds-orbbead gds-orbbead--more">
+          <Icon d="M6 12h.01M12 12h.01M18 12h.01" size={20} stroke={3} />
+        </I>
+
+        {/* shouts bud off their seat (dark capsule + tail bead) */}
+        {(
+          [
+            [ORB_ANCHORS.leo, 1.5, 3.4, "let's gooo!!"],
+            [ORB_ANCHORS.june, 2.0, 3.9, "first time here!"],
+          ] as const
+        ).map(([a, at, zz, text]) => {
+          const w = 20 + text.length * 7.2;
+          const x = Math.min(W - 10 - w, Math.max(10, a.x - w / 2));
+          return (
+            <I key={text} b={ORB_BEAT} a={at} z={zz} fx="pop" x={x} y={a.y - 50} w={w} h={34} className="gds-shout">
+              {text}
+              <i className="gds-shout__tail" style={{ left: Math.min(w - 12, Math.max(12, a.x - x)) }} />
+            </I>
+          );
+        })}
+        <I
+          b={ORB_BEAT}
+          a={3.75}
+          z={6.4}
+          fx="pop"
+          x={Math.min(W - 10 - 150, Math.max(10, ORB_ANCHORS.me.x - 75))}
+          y={ORB_ANCHORS.me.y - 54}
+          w={150}
+          h={34}
+          className="gds-shout gds-shout--me"
+        >
+          so proud of you!!
+          <i className="gds-shout__tail" style={{ left: 75 }} />
+        </I>
+
+        {/* the reaction flower (opened from the in-field heart): heart, flame, ice, tomato, coin, close */}
+        <I b={ORB_BEAT} a={3.95} z={5.5} fx="pop" sc={0.3} x={W / 2 - 61} y={DAY_ORB_ELLIPSE.cy - 112} w={152} h={170} className="gds-flower">
+          <svg className="gds-flower__shape" width={172} height={190} viewBox="-10 0 172 190" aria-hidden>
+            <defs>
+              <GooFilter id={`gds-fl-${uid}`} x={-10} y={0} width={172} height={190} spec={splexSpec(scheme)} params={GOO_ENV_PARAMS} />
+            </defs>
+            <g filter={`url(#gds-fl-${uid})`}>
+              <circle cx={75} cy={85} r={30} fill={fill} />
+              {[
+                [75, 20],
+                [131.9, 52.4],
+                [131.9, 117.4],
+                [75, 150.5],
+                [20, 117.4],
+                [20, 52.4],
+              ].map(([cx, cy], n) => (
+                <circle key={n} cx={cx} cy={cy} r={27} fill={fill} />
+              ))}
+            </g>
+          </svg>
+          {[
+            [75, 20, "heart"],
+            [131.9, 52.4, "flame"],
+            [131.9, 117.4, "ice"],
+            [75, 150.5, "tomato"],
+            [20, 117.4, "coin"],
+            [20, 52.4, "close"],
+          ].map(([x, y, kind]) => (
+            <span key={String(kind)} className="gds-flower__pad" style={{ left: Number(x), top: Number(y) }}>
+              {kind === "heart" ? "❤️" : kind === "tomato" ? "🍅" : kind === "flame" ? <Icon d={IC.fire} size={22} /> : kind === "ice" ? <Icon d={IC.ice} size={22} /> : kind === "coin" ? <span className="gds-coin"><i className="gds-coin__mark" /></span> : <Icon d={IC.close} size={18} />}
+            </span>
+          ))}
+        </I>
+
+        {/* the bottom capsule: [heart] Shout inside the Orb… [coin] [mic → send] */}
+        <I b={ORB_BEAT} a={0.6} fx="up" x={54} y={711} w={282} h={42} className="gds-orbfield">
+          <span className="gds-orbfield__bead">
+            <span style={{ fontSize: 16 }}>♡</span>
+          </span>
+          <span className="gds-orbfield__text">
+            <T b={ORB_BEAT} a={2.5} d={1.0} z={3.7} ph="Shout inside the Orb" text="so proud of you!!" />
+          </span>
+          <span className="gds-orbfield__bead gds-orbfield__bead--coin">
+            <span className="gds-coin">
+              <i className="gds-coin__mark" />
+            </span>
+          </span>
+          <span className="gds-orbfield__bead">
+            <Icon d={IC.mic} size={18} />
+            <I b={ORB_BEAT} a={2.65} z={3.9} fx="pop" className="gds-orbfield__send">
+              <Icon d="M12 19V5M6 11l6-6 6 6" size={16} stroke={2.4} />
+            </I>
           </span>
         </I>
 

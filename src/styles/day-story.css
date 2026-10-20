@@ -1435,15 +1435,23 @@
 .gds-orbscene {
   position: absolute;
   left: 0;
-  top: 0;
   transform-origin: 0 0;
-  /* The crowd fades into the page at the stage's edges instead of stopping at a hard box. */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent),
-    linear-gradient(180deg, transparent 8%, #000 18%, #000 84%, transparent 96%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent),
-    linear-gradient(180deg, transparent 8%, #000 18%, #000 84%, transparent 96%);
-  mask-composite: intersect;
+  /* The phone frame is a little wider than the 390 canvas: the crowd runs to its edges and is clipped to it. */
+  clip-path: inset(0 -14px 0 -14px round 56px);
+}
+
+/* The Orb's backdrop (profile-live-goo-orb.css): black with a violet lift under the orb. */
+.gds-orbscene__bg {
+  position: absolute;
+  left: -14px;
+  top: 0;
+  width: 418px;
+  height: 100%;
+  background: radial-gradient(120% 80% at 50% 42%, #140a2e 0%, #07040f 55%, #000 100%);
+}
+
+.gh[data-scheme="light"] .gds-orbscene__bg {
+  background: radial-gradient(120% 80% at 50% 42%, #f4f0ff 0%, #fbfaf7 60%, #f6f4ef 100%);
 }
 
 .gds-orbscene__glow {
@@ -3389,4 +3397,435 @@
 
 .gh[data-scheme="light"] .gds-vinyl {
   box-shadow: inset 0 0 0 1.5px rgba(60, 45, 20, 0.25);
+}
+
+/* ── The real open-hour panel (web `goo-rib-panel__pod`, `spine-memory-tag.css`, `spine-memory-action.css`) ── */
+
+.dsp-label--panel {
+  width: 300px;
+}
+
+.dsp .goo-rib-panel__pod {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 6px 10px;
+  border-radius: 22px;
+  white-space: normal;
+  background: var(--gs-paper, rgba(24, 24, 27, 0.92));
+  box-shadow: 0 0 0 0.5px var(--gs-line, rgba(255, 255, 255, 0.1)), 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.dsp .goo-rib-panel__pod .goo-meeting {
+  margin: 0 4px;
+}
+
+.dsp {
+  --smc-shell-bg: rgba(7, 7, 7, 0.97);
+  --smc-shell-border: rgba(255, 255, 255, 0.2);
+  --smc-badge-inset: inset 0 2px 4px rgba(255, 255, 255, 0.1);
+  --smc-elevation-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  --smt-ink: #fff;
+}
+
+[data-scheme="light"] .dsp {
+  --smc-shell-bg: #ffffff;
+  --smc-shell-border: rgba(0, 0, 0, 0.16);
+  --smc-badge-inset: inset 0 2px 4px rgba(255, 255, 255, 0.75);
+  --smc-elevation-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  --smt-ink: #1f1f1f;
+}
+
+.dsp .spine-memory-tag-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.dsp .spine-memory-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 2px;
+  border-radius: 999px;
+  border: 2px solid var(--smc-shell-border);
+  background: var(--smc-shell-bg);
+  box-shadow: var(--smc-badge-inset), var(--smc-elevation-shadow);
+  color: var(--smt-ink);
+}
+
+.dsp .spine-memory-tag__lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 4px;
+  flex-shrink: 0;
+}
+
+.dsp .spine-memory-tag__label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 0.9;
+  color: var(--smt-ink);
+  white-space: nowrap;
+}
+
+.dsp .spine-memory-tag__trailing {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dsp .spine-memory-tag__well {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.dsp .spine-memory-tag__well::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.15);
+}
+
+.dsp .spine-memory-tag__well--call {
+  background: linear-gradient(83deg, #77ff00, #d8ff3d);
+}
+
+.dsp .spine-memory-tag__well img {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.dsp .spine-memory-tag__person {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dsp .spine-memory-tag__avatar {
+  width: 26px;
+  height: 34px;
+  margin-block: -1px;
+  border-radius: 999px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border: 2px solid #002fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dsp .spine-memory-tag__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dsp .spine-memory-tag__pill {
+  display: inline-block;
+  box-sizing: border-box;
+  height: 32px;
+  line-height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--smt-ink);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 96px;
+}
+
+[data-scheme="light"] .dsp .spine-memory-tag__pill {
+  border-color: rgba(0, 0, 0, 0.14);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.dsp .spine-memory-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dsp .spine-memory-action--open {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--smt-ink);
+}
+
+[data-scheme="light"] .dsp .spine-memory-action--open {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+.dsp .spine-memory-action__chevron {
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0.7;
+}
+
+/* The 10:30 hour: the slab is live, then the meeting ends and its call memory (Recap) arrives below it. */
+.dsp-label--panel .dsp-after {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.4s ease, max-height 0.4s ease;
+}
+
+.dsp-label--panel[data-phase="1"] .dsp-after {
+  opacity: 1;
+  max-height: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dsp-label--panel .dsp-after {
+    transition: none;
+  }
+}
+
+/* ── The Orb's real chrome (`ProfileLiveGooOrb`, `ProfileLiveComposerControls`, `goo-orb-island`) ── */
+
+.gds-orbscene__vip {
+  position: absolute;
+  translate: -50% -50%;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(160, 143, 244, 0.18);
+  color: #e6defd;
+  font: 600 10px/1.2 -apple-system, system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.gds-orbisland {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px 0 6px;
+  border-radius: 22px;
+  color: #fff;
+  background: rgba(8, 6, 16, 0.78);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.2), inset 0 2px 1.5px rgba(255, 255, 255, 0.12);
+}
+
+.gds-orbisland__face {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 999px;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px rgba(160, 143, 244, 0.6);
+}
+
+.gds-orbisland__who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.gds-orbisland__who strong {
+  font-size: 15px;
+  line-height: 1.1;
+}
+
+.gds-orbisland__who small {
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
+.gds-orbisland__who small b {
+  font-weight: 700;
+}
+
+.gds-orbisland__watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.gds-orbbead {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(8, 6, 16, 0.78);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.2), inset 0 2px 1.5px rgba(255, 255, 255, 0.12), 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+.gds-orbbead--more {
+  border-radius: 999px;
+}
+
+.gds-orbbead--leave {
+  color: #ffd6d3;
+  background: radial-gradient(120% 90% at 50% 0%, #6a1812, #36090a);
+}
+
+/* A shout: a dark capsule budding off its seat on a small tail bead. */
+.gds-shout {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #fff;
+  background: rgba(10, 8, 18, 0.9);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.22), 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+.gds-shout__tail {
+  position: absolute;
+  top: calc(100% - 2px);
+  width: 7px;
+  height: 7px;
+  margin-left: -3px;
+  border-radius: 999px;
+  background: rgba(10, 8, 18, 0.9);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.gds-shout--me {
+  box-shadow: inset 0 0 0 1.5px rgba(160, 143, 244, 0.8), 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* The reaction flower (spec §9): six pads round a goo bloom. */
+.gds-flower {
+  transform-origin: 50% 50%;
+}
+
+.gds-flower__shape {
+  position: absolute;
+  left: -10px;
+  top: 0;
+  overflow: visible;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+}
+
+.gds-flower__pad {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  font-size: 20px;
+  color: #fff;
+}
+
+.gds-flower__pad:nth-of-type(2) svg {
+  color: #ff7a1a;
+  fill: currentColor;
+}
+
+.gds-flower__pad:nth-of-type(3) svg {
+  color: #7fd3ff;
+}
+
+/* The in-field capsule (`ProfileLiveComposerControls`): [reactions] placeholder [coin] [mic → send]. */
+.gds-orbfield {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 0 4px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(10, 8, 18, 0.6);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18), inset 0 2px 2px rgba(255, 255, 255, 0.1), 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.gds-orbfield__bead {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 999px;
+  background: radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03) 60%), rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.22), inset 0 2px 1.5px rgba(255, 255, 255, 0.14), inset 0 -2px 3px rgba(0, 0, 0, 0.35);
+}
+
+.gds-orbfield__bead--coin {
+  box-shadow: inset 0 0 0 1.5px rgba(255, 199, 56, 0.7), 0 0 14px rgba(255, 199, 56, 0.45);
+}
+
+.gds-orbfield__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.gds-orbfield__send {
+  position: absolute !important;
+  inset: 0;
+  display: grid !important;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--gh-go-ink);
+  background: var(--gh-go);
+}
+
+/* The Batcoin (`plt-coin`): a dark disc in a gold ring with the white Batcoin mark. */
+.gds-coin {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #2a2a2a 0%, #000 62%);
+  box-shadow: inset 0 0 0 1.7px rgba(255, 199, 56, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.gds-coin__mark {
+  display: block;
+  width: 70%;
+  height: 70%;
+  background: #fff;
+  -webkit-mask: url("/day-story/batcoin-token.svg") center / contain no-repeat;
+  mask: url("/day-story/batcoin-token.svg") center / contain no-repeat;
 }
