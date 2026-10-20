@@ -236,7 +236,7 @@ function spine(mode: DaySpineMode, u: number, scheme: GooScheme, pm: number, pd:
     clipped(f, df, daysTop + daysH * pm);
   }
   // OO dangles under the Nexus on its string; the rows scroll behind it (masked in CSS).
-  f.blobs.push({ t: "rect", x: CX - 2, y: ooY - 60, w: 4, h: 40, r: 2 });
+  f.blobs.push({ t: "rect", x: CX - 2, y: ooY - 64, w: 4, h: 40, r: 2 });
   f.labels.set("oo", { x: CX, y: ooY, s: 1, o: 1 });
   f.labels.set("spaces", { x: CX + 82, y: ooY - 18, s: 1, o: 1 });
   return f;
@@ -247,18 +247,18 @@ function buildFrame(mode: DaySpineMode, u: number, scheme: GooScheme): Frame {
     // 8:06 (desktop): October is open on the cord; today unfurls into its hours, Maya's call lands at 8 AM, the hour opens.
     const pd = easeInOut((u - 0.1) / 0.75);
     const ph = easeInOut((u - 1.45) / 0.5);
-    return spine(mode, u, scheme, 1, pd, ph, (today) => 236 - today, 66);
+    return spine(mode, u, scheme, 1, pd, ph, (today) => 236 - today, 54);
   }
   if (mode === "meet") {
     // 10:30 (phone): the day is open; the 10 AM hour opens on the meeting slab and its call note.
-    return spine(mode, u, scheme, 1, 1, easeInOut((u - 0.1) / 0.5), (today) => 150 - today, 92);
+    return spine(mode, u, scheme, 1, 1, easeInOut((u - 0.1) / 0.5), (today) => 150 - today, 54);
   }
   // 11:40 pm: the day folds back into "19 TODAY" (its ribs grow back), then October folds into its pill.
   const pd = 1 - easeInOut((u - 0.3) / 0.9);
   const pm = 1 - easeInOut((u - 1.5) / 0.9);
   const shift = easeInOut((u - 1.3) / 1.2);
   // The view eases from keeping today in place to keeping October in place, so nothing jumps.
-  return spine(mode, u, scheme, pm, pd, 0, (today, oct) => (170 - today) * (1 - shift) + (420 - oct) * shift, 92);
+  return spine(mode, u, scheme, pm, pd, 0, (today, oct) => (170 - today) * (1 - shift) + (420 - oct) * shift, 54);
 }
 
 /* ── Labels (crisp HTML over the goo) ── */

@@ -75,8 +75,14 @@ const local = (t: number) => {
 
 const MOBILE_AT = DB.mobile!;
 const FINALE = DAY_BEAT_COUNT - 1;
-const desktopRect = (ext: number): Rect => [-ext, -40, W + 2 * ext, H + 80, 18];
-const PHONE: Rect = [-14, -18, W + 28, H + 36, 60];
+/**
+ * The screen / phone frame is taller than the column: the four corner pills sit in its corners, and the sheet column
+ * sits between them with a clear gap (never under a pill). Pills are 56 wide at inset 40 from the frame corner.
+ */
+const FRAME_TOP = -64;
+const FRAME_H = 848;
+const desktopRect = (ext: number): Rect => [-ext, FRAME_TOP, W + 2 * ext, FRAME_H, 18];
+const PHONE: Rect = [-14, FRAME_TOP, W + 28, FRAME_H, 60];
 
 /** 0 = desktop screen, 1 = phone (the squeeze plays inside the "Heading out" beat). */
 function mobileK(t: number): number {
@@ -147,19 +153,55 @@ function pressAt(t: number, q: CornerQuad): number {
   return k;
 }
 
+/**
+ * The Spine's round "+" create button (Add to Spine): bottom centre, on the corner row's centre line (y = 744),
+ * below the cord and clear of the sheet and the bottom corner pills. It glows as the story adds something to the
+ * Spine (the call lands, the call note lands) and presses when the story creates one (the Doc).
+ */
+const PLUS_CY = FRAME_TOP + FRAME_H - 40;
+const PLUS_EVENTS: { beat: number; at: number; press: boolean }[] = [
+  { beat: DB.spine!, at: 0.95, press: false },
+  { beat: DB.meet!, at: 2.55, press: false },
+  { beat: DB.docs!, at: 0.25, press: true },
+];
+function plusState(t: number, beat: number, reduced: boolean): { glow: number; press: number } {
+  let glow = 0;
+  let press = 0;
+  for (const e of PLUS_EVENTS) {
+    if (e.beat !== beat) continue;
+    if (reduced) {
+      if (dayBeatAt(t) === beat) glow = 1;
+      continue;
+    }
+    const d = t - (DAY_STARTS[beat]! + e.at);
+    glow = Math.max(glow, clamp01(1 - Math.abs(d - 0.2) / 1.1));
+    if (e.press && d >= 0 && d < 0.9) press = Math.max(press, Math.exp(-d * 4) * (d < 0.12 ? d / 0.12 : 1));
+  }
+  return { glow, press };
+}
+
 /* ── The one body ── */
 
 /** Desktop sheet column (the 5207 web app: ≈ 0.67 wide-to-tall, near full height) and the phone column. */
-const S_D: Rect = [-45, 37, 480, 716, 50];
-const S_M: Rect = [10, 8, 370, 704, 54];
+/** The desktop column fills the frame between the corner rows (but never wider than 480), the phone column is inset. */
+const sheetD = (ext: number): Rect => {
+  const left = Math.max(-45, -ext + 14);
+  return [left, 14, Math.min(480, W - 2 * left), 692, 50];
+};
+const S_M: Rect = [10, 14, 370, 692, 54];
 /** The Spine's cord (the real cord is 7 thick behind now): the one body melts into it, `DaySpine` draws the rest. */
 const CORD_D: Rect = [191.5, 96, 7, 640, 3.5];
 const CORD_M: Rect = [191.5, 120, 7, 560, 3.5];
 const FOLD_STUB: Rect = [191.5, 150, 7, 160, 3.5];
-const NEX_IDLE_D: Rect = [137, -12, 116, 36, 18];
-const NEX_IDLE_M: Rect = [139, 16, 112, 34, 17];
-const INCOMING: Rect = [55, -16, 280, 172, 42];
-const BAR_D: Rect = [-50, 332, 490, 56, 28];
+/** The Nexus sits in the corner row (its centre on the corner pills' centre line, y = -24), above the column. */
+const NEX_IDLE_D: Rect = [137, -42, 116, 36, 18];
+const NEX_IDLE_M: Rect = [139, -41, 112, 34, 17];
+const INCOMING: Rect = [55, -44, 280, 172, 42];
+/** The desktop home bar spans the column (never wider than the frame, so narrow hosts keep it inside the screen). */
+const barD = (ext: number): Rect => {
+  const left = Math.max(-50, -ext + 24);
+  return [left, 332, Math.min(490, W - 2 * left), 56, 28];
+};
 const BAR_M: Rect = [24, 332, 342, 56, 28];
 const ASK_BAR: Rect = [24, 642, 342, 56, 28];
 const ORB_R: Rect = [DAY_ORB_ELLIPSE.cx - DAY_ORB_ELLIPSE.rx, DAY_ORB_ELLIPSE.cy - DAY_ORB_ELLIPSE.ry, DAY_ORB_ELLIPSE.rx * 2, DAY_ORB_ELLIPSE.ry * 2, DAY_ORB_ELLIPSE.ry];
@@ -170,12 +212,12 @@ const CARD: Rect = [52, 190, 286, 286, 40];
 const DOT: Rect = [182, 286, 26, 26, 13];
 
 /** Where A rests during beat `i`. */
-function keyA(i: number, wide: boolean): Rect {
+function keyA(i: number, wide: boolean, ext: number): Rect {
   switch (i) {
     case DB.call:
       return INCOMING;
     case DB.transcript:
-      return S_D;
+      return sheetD(ext);
     case DB.spine:
       return CORD_D;
     case DB.profile:
@@ -199,10 +241,10 @@ function keyA(i: number, wide: boolean): Rect {
   }
 }
 /** Where A ends beat `i` (the 10:30 group chat melts into the Spine cord before the Doc). */
-const endA = (i: number, wide: boolean): Rect => (i === DB.meet ? CORD_M : keyA(i, wide));
+const endA = (i: number, wide: boolean, ext: number): Rect => (i === DB.meet ? CORD_M : keyA(i, wide, ext));
 const MORPH = 0.9;
 
-function bodyA(t: number, wide: boolean): Rect {
+function bodyA(t: number, wide: boolean, ext: number): Rect {
   const { i, u } = local(t);
   if (i === DB.call) {
     // The Nexus wobbles, then the incoming call goos out of it.
@@ -212,8 +254,8 @@ function bodyA(t: number, wide: boolean): Rect {
     return [r[0] - wob / 2, r[1] + wob / 6, r[2] + wob, r[3] - wob / 3, r[4]];
   }
   if (i === DB.meet && u >= 1.8) return mixRect(S_M, CORD_M, backOut(clamp01((u - 1.8) / 0.8)));
-  const from = endA(i - 1, wide);
-  const to = keyA(i, wide);
+  const from = endA(i - 1, wide, ext);
+  const to = keyA(i, wide, ext);
   if (same(from, to)) {
     // Same surface again: it squishes and settles, so the change still reads as liquid.
     const b = Math.sin(Math.PI * clamp01(u / 0.75)) * 0.5;
@@ -247,14 +289,14 @@ function bodyP(t: number, a: Rect, wide: boolean): Rect {
 }
 
 /** The Nexus pill (own goo): ∞ when idle, the call pill while you talk, the title on Spine, the Orb's island. */
-const NEX_CALL_D: Rect = [120, -12, 150, 36, 18];
-const NEX_TITLE_D: Rect = [130, -12, 130, 36, 18];
-const NEX_TITLE_M: Rect = [130, 16, 130, 34, 17];
-const NEX_LIVE: Rect = [105, 16, 180, 34, 17];
+const NEX_CALL_D: Rect = [120, -42, 150, 36, 18];
+const NEX_TITLE_D: Rect = [130, -42, 130, 36, 18];
+const NEX_TITLE_M: Rect = [130, -41, 130, 34, 17];
+const NEX_LIVE: Rect = [105, -41, 180, 34, 17];
 function nexusRect(i: number, t: number): Rect {
   switch (i) {
     case DB.call:
-      return [195, 6, 0, 0, 0];
+      return [195, -24, 0, 0, 0];
     case DB.transcript:
       return NEX_CALL_D;
     case DB.spine:
@@ -268,7 +310,7 @@ function nexusRect(i: number, t: number): Rect {
     case DB.fold:
       return NEX_TITLE_M;
     case FINALE:
-      return [195, 33, 0, 0, 0];
+      return [195, -24, 0, 0, 0];
     default:
       return NEX_IDLE_M;
   }
@@ -296,12 +338,12 @@ const TILE = 146;
 const COL = [-112, 42, 196, 350];
 const ROW = [100, 254, 408];
 const PODS: Pod[] = [
-  { key: "music", a: 0.7, dx: -80, dy: -20, w: [COL[0]!, ROW[0]!, TILE, TILE], n: [14, 392, 177, 96] },
-  { key: "gallery", a: 0.8, dx: -80, dy: 0, w: [COL[0]!, ROW[1]!, TILE, TILE], n: [199, 392, 177, 96] },
-  { key: "location", a: 0.9, dx: -80, dy: 20, w: [COL[0]!, ROW[2]!, TILE, TILE], n: [14, 494, 177, 96] },
-  { key: "bubble", a: 1.0, dx: -20, dy: 50, w: [COL[1]!, ROW[2]!, TILE, TILE], n: [14, 596, 177, 96] },
-  { key: "page", a: 1.1, dx: 20, dy: 50, w: [COL[2]!, ROW[2]!, TILE, TILE], n: [199, 596, 177, 96] },
-  { key: "spine", a: 1.2, dx: 80, dy: -20, w: [COL[3]!, ROW[0]!, TILE, TILE], n: [199, 494, 177, 96] },
+  { key: "music", a: 0.7, dx: -80, dy: -20, w: [COL[0]!, ROW[0]!, TILE, TILE], n: [14, 392, 177, 88] },
+  { key: "gallery", a: 0.8, dx: -80, dy: 0, w: [COL[0]!, ROW[1]!, TILE, TILE], n: [199, 392, 177, 88] },
+  { key: "location", a: 0.9, dx: -80, dy: 20, w: [COL[0]!, ROW[2]!, TILE, TILE], n: [14, 488, 177, 88] },
+  { key: "bubble", a: 1.0, dx: -20, dy: 50, w: [COL[1]!, ROW[2]!, TILE, TILE], n: [14, 584, 177, 88] },
+  { key: "page", a: 1.1, dx: 20, dy: 50, w: [COL[2]!, ROW[2]!, TILE, TILE], n: [199, 584, 177, 88] },
+  { key: "spine", a: 1.2, dx: 80, dy: -20, w: [COL[3]!, ROW[0]!, TILE, TILE], n: [199, 488, 177, 88] },
   { key: "contact", a: 1.3, dx: 80, dy: 0, w: [COL[3]!, ROW[1]!, TILE, TILE], n: [14, 392, 0, 0] },
   { key: "blurbs", a: 1.4, dx: 80, dy: 20, w: [COL[3]!, ROW[2]!, TILE, TILE], n: [14, 392, 0, 0] },
 ];
@@ -338,7 +380,7 @@ type Drop = { b: number; e?: number; a: number; z?: number; x0: number; y0: numb
 const QUEEN = { x: 195, y: 307 };
 const BLDG_DOORS = BUILDINGS.map((g) => ({ x: g.x + g.w / 2, y: g.y + g.h / 2 }));
 /** The call's Splex toolbar: five Ø 40 cups at 3.25·R pitch with pinched necks (`controls/CallSelfSplex.tsx`). */
-const SPLEX_Y = 652;
+const SPLEX_Y = 614;
 const SPLEX_X = [65, 130, 195, 260, 325];
 const DROPS: Drop[] = [
   // The incoming call goos out of the Nexus: drops bulge under it while it rings.
@@ -506,6 +548,7 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
   const cornerIcons = useRef<(HTMLDivElement | null)[]>([]);
   const cornerGlows = useRef<(HTMLDivElement | null)[]>([]);
   const cornerShines = useRef<(HTMLElement | null)[]>([]);
+  const plusEls = useRef(new Map<number, HTMLElement>());
   const reducedRef = useRef(typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true);
   const gooEls = useRef<(SVGPathElement | null)[]>([]);
   const drops = useRef<(SVGCircleElement | null)[]>([]);
@@ -595,9 +638,14 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
       css(gl, "opacity", lit.toFixed(2));
       css(cornerShines.current[n] ?? null, "transform", `rotate(${reducedRef.current ? 40 : ((t * 150) % 360).toFixed(1)}deg)`);
     });
+    plusEls.current.forEach((el, beat) => {
+      const st = plusState(t, beat, reducedRef.current);
+      css(el.firstElementChild as HTMLElement | null, "opacity", st.glow.toFixed(2));
+      css(el.lastElementChild as HTMLElement | null, "transform", `scale(${(1 + 0.12 * st.glow * (reducedRef.current ? 0 : 1) - 0.18 * st.press).toFixed(3)})`);
+    });
     put(nRef.current, "d", squircle(bodyN(t)));
     // The one body + its bud.
-    const a = bodyA(t, g.wide);
+    const a = bodyA(t, g.wide, g.ext);
     put(aRef.current, "d", squircle(a));
     put(pRef.current, "d", squircle(bodyP(t, a, g.wide)));
     g.rects.forEach((gr, n) => put(gooEls.current[n] ?? null, "d", squircle(gooRectAt(gr, t) ?? ZERO)));
@@ -670,7 +718,7 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
   const finaleGlyphOn = beat >= FINALE - 1;
   const fill = roleColor(scheme, "base");
   const padX = ext + 90;
-  const vb = { x: -padX, y: -90, w: W + 2 * padX, h: H + 180 };
+  const vb = { x: -padX, y: -120, w: W + 2 * padX, h: H + 240 };
   const innerX = wide ? -200 : -20;
   const desk = desktopRect(ext);
   const portrait = wide ? PORTRAIT_W : PORTRAIT_N;
@@ -682,13 +730,13 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
         <svg ref={shellSvg} className="gds-shell" style={{ left: vb.x, top: vb.y }} width={vb.w} height={vb.h} viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`}>
           <path ref={shellRef} className="gds-shell__frame" />
         </svg>
-        <I b={MOBILE_AT} e={DB.fold} a={1.2} x={145} y={726} w={100} h={5} className="gds-homebar" />
+        <I b={MOBILE_AT} e={DB.fold} a={1.2} x={145} y={768} w={100} h={5} className="gds-homebar" />
 
         <svg className="gds-goo" style={{ left: vb.x, top: vb.y }} width={vb.w} height={vb.h} viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`}>
           <defs>
             <GooFilter id={`gds-a-${uid}`} x={-70} y={-60} width={W + 140} height={H + 120} spec={splexSpec(scheme)} params={GOO_ENV_PARAMS} />
             <GooFilter id={`gds-b-${uid}`} x={innerX} y={-60} width={W - innerX * 2} height={H + 120} spec={splexSpec(scheme)} params={GOO_ENV_PARAMS} />
-            <GooFilter id={`gds-n-${uid}`} x={60} y={-40} width={W - 120} height={110} spec={splexSpec(scheme)} params={GOO_ENV_PARAMS} />
+            <GooFilter id={`gds-n-${uid}`} x={60} y={-100} width={W - 120} height={150} spec={splexSpec(scheme)} params={GOO_ENV_PARAMS} />
             {QUADS.map((q) => {
               const d = cornerAt(desk, q);
               const m = PHONE_CORNERS[q];
@@ -750,6 +798,29 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
           );
         })}
 
+        {/* The Spine's "+" (Add to Spine) in every Spine moment. */}
+        {([
+          [DB.spine!, 0.4, undefined],
+          [DB.meet!, 1.9, undefined],
+          [DB.docs!, 0, undefined],
+          [DB.fold!, 0.3, undefined],
+        ] as const).map(([beat, a]) => (
+          <I key={`plus${beat}`} b={beat} a={a} fx="pop" x={W / 2 - 24} y={PLUS_CY - 24} w={48} h={48} className="gds-plusitem">
+            <span
+              className="gds-plus"
+              ref={(el) => {
+                if (el) plusEls.current.set(beat, el);
+                else plusEls.current.delete(beat);
+              }}
+            >
+              <i className="gds-plus__glow" />
+              <span className="gds-plus__bead">
+                <Icon d={IC.plus} size={22} stroke={2} />
+              </span>
+            </span>
+          </I>
+        ))}
+
         {/* Nexus contents: ∞ when idle, titles, the call pill. */}
         <I b={DB.call!} z={1.1} a={0} x={NEX_IDLE_D[0]} y={NEX_IDLE_D[1]} w={NEX_IDLE_D[2]} h={NEX_IDLE_D[3]} className="gds-nexusglyph">
           <NexusMark />
@@ -784,7 +855,7 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
         <I b={DB.call!} z={2.9} a={0} x={45} y={285} w={300} h={150} className="gds-glyph">
           {homeGlyphOn ? <GooGlyphMark scheme={scheme} /> : null}
         </I>
-        <I b={DB.call!} z={2.9} a={0} x={BAR_D[0]} y={BAR_D[1]} w={BAR_D[2]} h={BAR_D[3]} className="gds-ask gds-ask--home">
+        <I b={DB.call!} z={2.9} a={0} x={barD(ext)[0]} y={332} w={barD(ext)[2]} h={56} className="gds-ask gds-ask--home">
           <span className="gds-ask__plus">
             <Icon d={IC.plus} size={16} />
           </span>
@@ -825,12 +896,12 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
           <N b={DB.transcript!} a={0} d={4} from={4} to={42} clock />
           <span className="gds-muted">Maya</span>
         </I>
-        <I b={DB.transcript!} a={0.35} fx="pop" sc={0.85} x={0} y={70} w={390} h={400} className="gds-callsq">
+        <I b={DB.transcript!} a={0.35} fx="pop" sc={0.85} x={20} y={70} w={350} h={372} className="gds-callsq">
           <img src={FACE("maya-call")} alt="" />
           <span className="gds-callsq__name">Maya</span>
         </I>
-        <I b={DB.transcript!} a={0.5} fx="fade" x={0} y={70} w={390} h={400} className="gds-speakring" />
-        <I b={DB.transcript!} a={0.7} fx="pop" x={296} y={392} w={90} h={108} className="gds-callsq gds-callsq--pip">
+        <I b={DB.transcript!} a={0.5} fx="fade" x={20} y={70} w={350} h={372} className="gds-speakring" />
+        <I b={DB.transcript!} a={0.7} fx="pop" x={282} y={350} w={84} h={100} className="gds-callsq gds-callsq--pip">
           <img src={FACE("you-portrait")} alt="" />
         </I>
         {[
@@ -838,7 +909,7 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
           { a: 1.5, who: "you", me: true, text: "Thursday morning works." },
           { a: 2.2, who: "maya", me: false, text: "Coffee Thursday? 9 at Blue Bottle." },
         ].map((l, n) => (
-          <I key={n} b={DB.transcript!} a={l.a} fx="up" x={0} y={510 + n * 38} w={390} className={`gds-tline${l.me ? " gds-tline--me" : ""}`}>
+          <I key={n} b={DB.transcript!} a={l.a} fx="up" x={30} y={466 + n * 38} w={330} className={`gds-tline${l.me ? " gds-tline--me" : ""}`}>
             <img className="gds-tface" src={FACE(l.who)} alt="" />
             <span>
               <T b={DB.transcript!} a={l.a + 0.05} d={0.6} text={l.text} />
@@ -850,11 +921,11 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
             <Icon d={d} size={18} />
           </I>
         ))}
-        <Composer b={DB.transcript!} a={0.5} x={-20} y={692} w={430} h={44} ph="Message" text="Sending you the Blue Bottle pin" ta={2.9} td={0.8} send={3.85} />
+        <Composer b={DB.transcript!} a={0.5} x={24} y={650} w={342} h={44} ph="Message" text="Sending you the Blue Bottle pin" ta={2.9} td={0.8} send={3.85} />
 
         {/* 2 · 8:06 am (desktop): the real Spine; Maya's call lands as a bead at 8 AM and the hour opens */}
-        <I b={DB.spine!} a={0} x={0} y={0} w={W} h={H + 40} className="gds-spineitem">
-          {spineOn === "land" ? <DaySpine ref={spineRef} scheme={scheme} mode="land" height={H + 40} /> : null}
+        <I b={DB.spine!} a={0} x={0} y={0} w={W} h={H} className="gds-spineitem">
+          {spineOn === "land" ? <DaySpine ref={spineRef} scheme={scheme} mode="land" height={H} /> : null}
         </I>
 
         {/* 4 · 8:15 am (desktop ID page, as the real one renders): your name, the portrait card in its goo rim with
@@ -1013,10 +1084,10 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
             </I>
           );
         })}
-        <I b={DB.profile!} a={2.0} fx="up" x={wide ? 138 : 50} y={wide ? 566 : 702} w={wide ? 114 : 130} h={wide ? 34 : 40} className="gds-editpill gds-sq">
+        <I b={DB.profile!} a={2.0} fx="up" x={wide ? 138 : 62} y={wide ? 566 : 680} w={wide ? 114 : 124} h={wide ? 34 : 40} className="gds-editpill gds-sq">
           Edit profile
         </I>
-        <I b={DB.profile!} a={2.1} fx="up" x={wide ? 126 : 196} y={wide ? 606 : 700} w={wide ? 138 : 144} h={wide ? 46 : 44} className="gds-golive">
+        <I b={DB.profile!} a={2.1} fx="up" x={wide ? 126 : 196} y={wide ? 606 : 678} w={wide ? 138 : 132} h={wide ? 46 : 44} className="gds-golive">
           <Icon d={IC.radio} size={18} /> Go Live
         </I>
 

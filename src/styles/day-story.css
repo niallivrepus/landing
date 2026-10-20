@@ -3094,8 +3094,9 @@
   position: absolute;
   inset: -40px 0 0;
   padding-top: 40px;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 110px, #000 175px);
-  mask-image: linear-gradient(180deg, transparent 0, transparent 110px, #000 175px);
+  /* The rows fade under OO at the top and above the "+" at the foot (never drawn behind the button). */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 110px, #000 175px, #000 calc(100% - 78px), transparent calc(100% - 34px));
+  mask-image: linear-gradient(180deg, transparent 0, transparent 110px, #000 175px, #000 calc(100% - 78px), transparent calc(100% - 34px));
 }
 
 .dsp-scroll > .dsp-goo {
@@ -3305,4 +3306,87 @@
 .gds-nexuslogo {
   color: var(--gh-ink);
   opacity: 0.92;
+}
+
+/* The Spine's round "+" (Add to Spine): a glass bead at the foot, glowing when something is added. */
+.gds-plus {
+  position: relative;
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+
+.gds-plus__glow {
+  position: absolute;
+  left: -26px;
+  top: -26px;
+  width: 100px;
+  height: 100px;
+  border-radius: 999px;
+  opacity: 0;
+  background: radial-gradient(closest-side, rgba(33, 220, 17, 0.55), rgba(33, 220, 17, 0.2) 55%, transparent 100%);
+  box-shadow: inset 0 0 0 0 transparent;
+}
+
+.gh[data-scheme="light"] .gds-plus__glow {
+  background: radial-gradient(closest-side, rgba(10, 130, 0, 0.45), rgba(10, 130, 0, 0.16) 55%, transparent 100%);
+}
+
+.gds-plus__bead {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--gh-ink);
+  background: radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03) 60%), rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.24), inset 0 2px 1.5px rgba(255, 255, 255, 0.16), inset 0 -2px 3px rgba(0, 0, 0, 0.35), 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+.gh[data-scheme="light"] .gds-plus__bead {
+  color: #323232;
+  background: linear-gradient(180deg, #ffffff, #f3f0ea);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(60, 45, 20, 0.16), inset 0 -2px 3px rgba(60, 45, 20, 0.1), 0 3px 6px -2px rgba(91, 69, 38, 0.28);
+}
+
+/* Light-mode faces for the ID pods (the pod tiles are paper; their inner pills must not stay black). */
+.gh[data-scheme="light"] .gds-track,
+.gh[data-scheme="light"] .gds-bubblepill,
+.gh[data-scheme="light"] .gds-page__open,
+.gh[data-scheme="light"] .gds-contactpod__half,
+.gh[data-scheme="light"] .gds-orbits__bubble {
+  color: #111;
+  background: #f1eee8;
+  box-shadow: inset 0 0 0 1.5px rgba(60, 45, 20, 0.16);
+}
+
+.gh[data-scheme="light"] .gds-contactpod__icon {
+  color: #323232;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1.5px rgba(60, 45, 20, 0.16);
+}
+
+.gh[data-scheme="light"] .gds-spinepod__day,
+.gh[data-scheme="light"] .gds-map__city {
+  color: #111;
+  background: #f1eee8;
+  box-shadow: inset 0 0 0 1.2px rgba(60, 45, 20, 0.18);
+}
+
+.gh[data-scheme="light"] .gds-spinepod__day.is-today {
+  color: #0a46c2;
+  background: rgba(44, 107, 255, 0.18);
+  box-shadow: inset 0 0 0 1.5px #2c6bff;
+}
+
+.gh[data-scheme="light"] .gds-spinepod__dots i {
+  background: rgba(60, 45, 20, 0.28);
+}
+
+.gh[data-scheme="light"] .gds-spinepod__dots i.is-on {
+  background: rgba(60, 45, 20, 0.6);
+}
+
+.gh[data-scheme="light"] .gds-vinyl {
+  box-shadow: inset 0 0 0 1.5px rgba(60, 45, 20, 0.25);
 }
