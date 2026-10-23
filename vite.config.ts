@@ -37,6 +37,8 @@ import { resolveContactSalesEnv } from "./contact-sales-service";
 import { createStorySubmissionsMiddleware } from "./story-submissions-middleware";
 import { createSiteSearchMiddleware } from "./site-search-middleware";
 import { createArticleAudioMiddleware } from "./article-audio-middleware";
+import { createNostrNip05Middleware } from "./nostr-nip05-middleware";
+import { resolveNip05Env } from "./nostr-nip05-service";
 import { createPublicBlurbsFeedMiddleware } from "./public-blurbs-feed-middleware";
 import { resolvePublicBlurbsFeedEnv } from "./public-blurbs-feed-service";
 import { createPublicPeopleSearchMiddleware } from "./public-people-search-middleware";
@@ -109,6 +111,7 @@ export default defineConfig(({ mode }) => {
     modelId: env.VITE_ELEVENLABS_MODEL_ID ?? "eleven_turbo_v2_5",
     publicDir: resolve(__dirname, "public"),
   };
+  const nip05Env = resolveNip05Env(env);
   const publicBlurbsFeedEnv = resolvePublicBlurbsFeedEnv(env);
   const publicPeopleSearchEnv = resolvePublicPeopleSearchEnv(env);
   const publicProfileDemoEnv = resolvePublicProfileDemoEnv(env);
@@ -144,6 +147,7 @@ export default defineConfig(({ mode }) => {
           server.middlewares.use(createContactSalesMiddleware(contactSalesEnv));
           server.middlewares.use(createStorySubmissionsMiddleware(storySubmissionsEnv));
           server.middlewares.use(createArticleAudioMiddleware(articleAudioEnv));
+          server.middlewares.use(createNostrNip05Middleware(nip05Env));
           server.middlewares.use(createPublicBlurbsFeedMiddleware(publicBlurbsFeedEnv));
           server.middlewares.use(createPublicPeopleSearchMiddleware(publicPeopleSearchEnv));
           server.middlewares.use(createPublicProfileDemoMiddleware(publicProfileDemoEnv));
@@ -153,6 +157,7 @@ export default defineConfig(({ mode }) => {
           server.middlewares.use(createContactSalesMiddleware(contactSalesEnv));
           server.middlewares.use(createStorySubmissionsMiddleware(storySubmissionsEnv));
           server.middlewares.use(createArticleAudioMiddleware(articleAudioEnv));
+          server.middlewares.use(createNostrNip05Middleware(nip05Env));
           server.middlewares.use(createPublicBlurbsFeedMiddleware(publicBlurbsFeedEnv));
           server.middlewares.use(createPublicPeopleSearchMiddleware(publicPeopleSearchEnv));
           server.middlewares.use(createPublicProfileDemoMiddleware(publicProfileDemoEnv));
