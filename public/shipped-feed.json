@@ -1,10 +1,82 @@
 {
   "version": 1,
-  "generatedAt": "2026-10-19T00:05:29.181Z",
-  "totalCommits": 5049,
+  "generatedAt": "2026-10-26T00:02:21.376Z",
+  "totalCommits": 5441,
   "since": "2023-12-08",
   "url": "https://www.jokuh.com/shipped",
   "weeks": [
+    {
+      "slug": "2026-w43",
+      "week": 73,
+      "start": "2026-10-19",
+      "end": "2026-10-25",
+      "publishedAt": "2026-10-25",
+      "headline": "Goo, voice, and meetings",
+      "dek": "Jokuh gets its Gooey look across chat, wallet, settings and more, and OO now talks back with a new voice. Meetings live in your chats, and OO checks in on your day.",
+      "commits": 373,
+      "url": "https://www.jokuh.com/shipped/2026-w43",
+      "items": [
+        {
+          "area": "Look",
+          "title": "The Gooey look, across the app",
+          "body": "Chat, wallet, settings, mail, Spine and the home bar all pick up the Gooey look. Voice notes glow with heat as you record, the home bar charges as you type, and dialogs are soft, rounded and easy to dismiss.",
+          "platforms": [
+            "iOS",
+            "Web"
+          ]
+        },
+        {
+          "area": "OO",
+          "title": "OO talks back, faster",
+          "body": "Voice chats with OO have a new loop: speak, and OO answers sentence by sentence, with a voice you can pick. Calls with OO pick up instantly, and you can cut in whenever you like.",
+          "platforms": [
+            "iOS",
+            "Web",
+            "Android"
+          ]
+        },
+        {
+          "area": "Meetings",
+          "title": "Meetings, right in your chats",
+          "body": "Propose a meeting from the + in any chat and it lands as a card your friend can confirm or decline. Starting a new meeting asks if you want to go now or schedule it, and invites arrive by email with an add-to-calendar button.",
+          "platforms": [
+            "iOS",
+            "Web"
+          ]
+        },
+        {
+          "area": "OO",
+          "title": "A daily check-in with OO",
+          "body": "OO can check in once a day with a short card on your home screen. Pick your main agent in Settings, or just ask your agents from the prompt bar.",
+          "platforms": [
+            "iOS",
+            "Mac",
+            "Web",
+            "Android"
+          ]
+        },
+        {
+          "area": "Agents",
+          "title": "Agents ask in plain words",
+          "body": "When an agent wants to do something, it now says so in a plain sentence, with how risky it is and a button for each choice. Setting one up is a guided walk-through, and connecting an account is a lot clearer.",
+          "platforms": [
+            "iOS",
+            "Web",
+            "Android"
+          ]
+        },
+        {
+          "area": "Spine",
+          "title": "Language lessons you can hear",
+          "body": "Lessons in your Spine now let you hear each word, get a hint on how to sound it out, and say it back for practice.",
+          "platforms": [
+            "iOS",
+            "Web",
+            "Android"
+          ]
+        }
+      ]
+    },
     {
       "slug": "2026-w42",
       "week": 72,
@@ -13,7 +85,7 @@
       "publishedAt": "2026-10-18",
       "headline": "New calls, and a Villain each",
       "dek": "Calls get a fresh look with the people front and centre, and everyone now has a one-of-a-kind Villain in their wallet. Bubbles show what you missed, and your inbox finds your codes for you.",
-      "commits": 851,
+      "commits": 870,
       "url": "https://www.jokuh.com/shipped/2026-w42",
       "items": [
         {
@@ -722,62 +794,6 @@
             "iOS",
             "Mac",
             "Web"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "2026-w29",
-      "week": 59,
-      "start": "2026-07-13",
-      "end": "2026-07-19",
-      "publishedAt": "2026-07-19",
-      "headline": "Sealed",
-      "dek": "Messages go end-to-end encrypted. DMs, huddles and in-call chat are sealed on every platform, and we can't read them.",
-      "commits": 9,
-      "url": "https://www.jokuh.com/shipped/2026-w29",
-      "items": [
-        {
-          "area": "Privacy",
-          "title": "End-to-end encrypted messaging",
-          "body": "DMs, huddles and chat inside calls are sealed on your device before they leave it.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web",
-            "Android"
-          ]
-        },
-        {
-          "area": "Privacy",
-          "title": "Translation only with consent",
-          "body": "On sealed calls, live translation only runs when everyone in the call agrees.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web",
-            "Android"
-          ]
-        },
-        {
-          "area": "Arcade",
-          "title": "The Arcade gets its own chain",
-          "body": "An Avalanche L1 for the Arcade, the groundwork for what later became Fuel.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web"
-          ]
-        },
-        {
-          "area": "Spine",
-          "title": "Your living week",
-          "body": "Spine keeps a rolling picture of your week, on every platform.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web",
-            "Android"
           ]
         }
       ]

@@ -2,6 +2,77 @@
   "firstWeekStart": "2025-06-02",
   "weeks": [
     {
+      "slug": "2026-w43",
+      "kind": "week",
+      "week": 73,
+      "start": "2026-10-19",
+      "end": "2026-10-25",
+      "publishedAt": "2026-10-25",
+      "headline": "Goo, voice, and meetings",
+      "dek": "Jokuh gets its Gooey look across chat, wallet, settings and more, and OO now talks back with a new voice. Meetings live in your chats, and OO checks in on your day.",
+      "items": [
+        {
+          "area": "Look",
+          "title": "The Gooey look, across the app",
+          "body": "Chat, wallet, settings, mail, Spine and the home bar all pick up the Gooey look. Voice notes glow with heat as you record, the home bar charges as you type, and dialogs are soft, rounded and easy to dismiss.",
+          "platforms": [
+            "iOS",
+            "Web"
+          ]
+        },
+        {
+          "area": "OO",
+          "title": "OO talks back, faster",
+          "body": "Voice chats with OO have a new loop: speak, and OO answers sentence by sentence, with a voice you can pick. Calls with OO pick up instantly, and you can cut in whenever you like.",
+          "platforms": [
+            "iOS",
+            "Web",
+            "Android"
+          ]
+        },
+        {
+          "area": "Meetings",
+          "title": "Meetings, right in your chats",
+          "body": "Propose a meeting from the + in any chat and it lands as a card your friend can confirm or decline. Starting a new meeting asks if you want to go now or schedule it, and invites arrive by email with an add-to-calendar button.",
+          "platforms": [
+            "iOS",
+            "Web"
+          ]
+        },
+        {
+          "area": "OO",
+          "title": "A daily check-in with OO",
+          "body": "OO can check in once a day with a short card on your home screen. Pick your main agent in Settings, or just ask your agents from the prompt bar.",
+          "platforms": [
+            "iOS",
+            "Mac",
+            "Web",
+            "Android"
+          ]
+        },
+        {
+          "area": "Agents",
+          "title": "Agents ask in plain words",
+          "body": "When an agent wants to do something, it now says so in a plain sentence, with how risky it is and a button for each choice. Setting one up is a guided walk-through, and connecting an account is a lot clearer.",
+          "platforms": [
+            "iOS",
+            "Web",
+            "Android"
+          ]
+        },
+        {
+          "area": "Spine",
+          "title": "Language lessons you can hear",
+          "body": "Lessons in your Spine now let you hear each word, get a hint on how to sound it out, and say it back for practice.",
+          "platforms": [
+            "iOS",
+            "Web",
+            "Android"
+          ]
+        }
+      ]
+    },
+    {
       "slug": "2026-w42",
       "kind": "week",
       "week": 72,
