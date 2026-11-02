@@ -7,7 +7,15 @@
     <atom:link href="https://www.jokuh.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>Latest Jokuh newsroom articles and stories.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 26 Oct 2026 00:02:21 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 02 Nov 2026 01:05:20 GMT</lastBuildDate>
+    <item>
+      <title>Week 74: OO does it, mail sorts itself</title>
+      <link>https://www.jokuh.com/shipped/2026-w44</link>
+      <guid isPermaLink="true">https://www.jokuh.com/shipped/2026-w44</guid>
+      <description>Ask OO to do something and it does it, waiting for your tap before anything goes out. Mail now groups by person and tells you what needs you.</description>
+      <category>Shipped</category>
+      <pubDate>Sun, 01 Nov 2026 12:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Week 73: Goo, voice, and meetings</title>
       <link>https://www.jokuh.com/shipped/2026-w43</link>

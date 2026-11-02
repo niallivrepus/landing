@@ -2,6 +2,71 @@
   "firstWeekStart": "2025-06-02",
   "weeks": [
     {
+      "slug": "2026-w44",
+      "kind": "week",
+      "week": 74,
+      "start": "2026-10-26",
+      "end": "2026-11-01",
+      "publishedAt": "2026-11-01",
+      "headline": "OO does it, mail sorts itself",
+      "dek": "Ask OO to do something and it does it, waiting for your tap before anything goes out. Mail now groups by person and tells you what needs you.",
+      "items": [
+        {
+          "area": "OO",
+          "title": "OO does the whole job",
+          "body": "Ask OO to reply to someone, set a reminder, change a setting or start a call, and it carries it out. Anything that sends, deletes, pays or posts shows up as a card first, and nothing happens until you tap. OO also knows who someone is to you, and asks which one you mean when two people share a name.",
+          "platforms": [
+            "iOS"
+          ]
+        },
+        {
+          "area": "Mail",
+          "title": "Mail that sorts itself",
+          "body": "Your inbox shows one row per person, with all their threads together, and email opens in a clean new reader. OO flags what needs you with a reply ready to edit and send, and promises made over email land as reminders in your Spine. Link an address to a contact and their email shows up in your chat with them.",
+          "platforms": [
+            "iOS",
+            "Mac"
+          ]
+        },
+        {
+          "area": "Blurbs",
+          "title": "Blurbs play more, and reach further",
+          "body": "Videos and music from many more sites play right in the card, with tap to pause, a scrubber, and pick up where you left off. A new @dispatch account posts the news, and For you ranks it on your device from what you care about. When you post, you can also share to your other connected networks.",
+          "platforms": [
+            "iOS",
+            "Mac",
+            "Web"
+          ]
+        },
+        {
+          "area": "Calls",
+          "title": "Calls that pick up first time",
+          "body": "Answer works on the first tap, even with the keyboard up. Your camera always comes back, calls no longer heat up your phone, and real names and faces show on every call card. Messages you type while offline now send as soon as you reconnect, and chats open faster.",
+          "platforms": [
+            "iOS",
+            "Web"
+          ]
+        },
+        {
+          "area": "Mac",
+          "title": "The Mac catches up",
+          "body": "The Mac gets the new home bar, plus share a live link, view once photos, live screen sharing and the OO coach in chats. Jokuh no longer floats above your other apps unless you ask it to.",
+          "platforms": [
+            "Mac"
+          ]
+        },
+        {
+          "area": "App",
+          "title": "Files open in a proper viewer",
+          "body": "PDFs and documents from chats, mail and your Spine open in one viewer with real pages, pinch to zoom and a quick share.",
+          "platforms": [
+            "iOS",
+            "Mac"
+          ]
+        }
+      ]
+    },
+    {
       "slug": "2026-w43",
       "kind": "week",
       "week": 73,
