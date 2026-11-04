@@ -82,7 +82,7 @@ export function DownloadImmersiveShell() {
                 imageSrc={MOBILE_PREVIEW_IMAGE}
                 imageAlt="Jokuh mobile app on a smartphone"
                 title="For mobile"
-                body="iPhone and iPad builds ship through TestFlight. Join the public beta to install Jokuh on your device — or continue in the browser now."
+                body="iPhone and iPad builds ship through TestFlight. Join the public beta to install Jokuh on your device, or continue in the browser now."
                 ctaHref={TESTFLIGHT_JOIN_URL}
                 ctaLabel="Download beta"
                 secondaryHref={browserOnboardingHref}
@@ -97,7 +97,7 @@ export function DownloadImmersiveShell() {
                 imageSrc={DESKTOP_PREVIEW_IMAGE}
                 imageAlt="Jokuh desktop app on a laptop"
                 title="For Mac"
-                body="Download the official native Mac app — the same Swift build as our desktop product, signed with our Apple Developer ID and notarized by Apple."
+                body="Download the official native Mac app, signed with our Apple Developer ID and notarized by Apple."
                 ctaHref={macDownloadUrl}
                 ctaLabel="Download for Mac"
                 ctaDownload
@@ -134,17 +134,17 @@ export function DownloadImmersiveShell() {
                 {
                   question: "How do I install Jokuh on Mac?",
                   answer:
-                    "Download Jokuh.dmg from this page, open it, and drag Jokuh into Applications. The app is signed with our Apple Developer ID and notarized so macOS Gatekeeper accepts it — no Mac App Store required.",
+                    "Download Jokuh.dmg from this page, open it, and drag Jokuh into Applications. The app is signed with our Apple Developer ID and notarized so macOS Gatekeeper accepts it. No Mac App Store required.",
                 },
                 {
                   question: "What about Windows?",
                   answer:
-                    "A native Windows app is on the roadmap. Today, open Jokuh in your browser at app.jokuh.com — the full product runs there on Windows and Linux.",
+                    "There is no Windows app yet. Open Jokuh in your browser at app.jokuh.com; it runs there on Windows and Linux.",
                 },
                 {
                   question: "What are the system requirements?",
                   answer:
-                    "Mac: macOS 14 or later (Apple Silicon or Intel). Mobile: iOS via TestFlight — use Download beta on this page. Web: a modern Chromium, Safari, or Firefox browser.",
+                    "Mac: macOS 14 or later. iPhone and iPad: iOS 17 or later, through TestFlight (use Download beta on this page). Web: a current Chrome, Edge, Safari, or Firefox.",
                 },
                 {
                   question: "Is Jokuh free to download?",
@@ -154,17 +154,17 @@ export function DownloadImmersiveShell() {
                 {
                   question: "How do I update the Mac app?",
                   answer:
-                    "Download the latest Jokuh.dmg from this page when we ship a new version. Automatic updates via Sparkle or the Mac App Store may come later.",
+                    "The Mac app checks for new versions itself and offers to install them in one click. You can also download the latest Jokuh.dmg from this page at any time.",
                 },
                 {
-                  question: "Can I use Jokuh offline?",
+                  question: "Does Jokuh work offline?",
                   answer:
-                    "Yes. Jokuh is built local-first. Your data, identity, and core memory layer live on your device. Network access is only required for peer sync, model calls you authorize, and on-chain settlement.",
+                    "Not yet. Jokuh needs an internet connection for messages, calls, OO, and syncing your Spine across devices.",
                 },
                 {
                   question: "Where is my data stored?",
                   answer:
-                    "On your device, encrypted, under keys you hold. Jokuh does not aggregate your knowledge, messages, or identity into a centralized cloud.",
+                    "Your account, messages, and Spine are stored on Jokuh's servers so they sync across your devices. Direct messages are end-to-end encrypted. OO is on in chats by default and reads along so it can help; you can turn it off in Settings. Our privacy page has the details.",
                 },
               ]}
             />

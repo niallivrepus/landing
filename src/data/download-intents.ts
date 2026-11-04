@@ -34,25 +34,25 @@ export const DOWNLOAD_INTENTS: Record<DownloadIntentId, DownloadIntentCopy> = {
   identity: {
     eyebrow: "Account",
     headline: "Create your Jokuh account",
-    subcopy: "Pick a handle, keep your keys, and run agents on a machine you control. Or try the web app first — no download required.",
+    subcopy: "Pick a handle and set up your page. Or try the web app first, no download required.",
     platformFocus: "both",
   },
   "corner-call": {
     eyebrow: "Calls",
     headline: "Talk in private",
-    subcopy: "End-to-end encrypted voice with memory written back to your Spine.",
+    subcopy: "Voice and video calls, with call notes saved to your Spine.",
     platformFocus: "mobile",
   },
   "corner-text": {
     eyebrow: "Texts",
     headline: "Send messages in Jokuh",
-    subcopy: "Private peer-to-peer chat with full agent context — download to start a thread.",
+    subcopy: "Chat one-on-one or in groups, with OO right in the thread. Download to start a chat.",
     platformFocus: "mobile",
   },
   "corner-id": {
     eyebrow: "Profile",
     headline: "Own your identity",
-    subcopy: "Your sovereign layer: keys, reputation, and public surfaces.",
+    subcopy: "Your photo, your handle, and your pods, on one page you share with a link.",
     platformFocus: "mobile",
   },
   "corner-spine": {
@@ -70,7 +70,7 @@ export const DOWNLOAD_INTENTS: Record<DownloadIntentId, DownloadIntentCopy> = {
   bubbles: {
     eyebrow: "Bubbles",
     headline: "Step inside your Bubble",
-    subcopy: "Shared spaces for your people, huddles, and live voice — download to create or join one.",
+    subcopy: "Shared spaces for your people, huddles, and live voice. Download to create or join one.",
     platformFocus: "both",
   },
   "prompt-plus": {
@@ -82,19 +82,19 @@ export const DOWNLOAD_INTENTS: Record<DownloadIntentId, DownloadIntentCopy> = {
   connect: {
     eyebrow: "Network",
     headline: "Connect on Jokuh",
-    subcopy: "Build your network with end-to-end encrypted identity.",
+    subcopy: "Build your network on Jokuh.",
     platformFocus: "mobile",
   },
   call: {
     eyebrow: "Calls",
     headline: "Join the call",
-    subcopy: "Download Jokuh to enter encrypted voice and video rooms.",
+    subcopy: "Download Jokuh to join voice and video calls.",
     platformFocus: "mobile",
   },
   "send-message": {
     eyebrow: "OO",
     headline: "Chat with OO",
-    subcopy: "Your private agent lives in messages — claim identity to continue.",
+    subcopy: "OO lives in your messages. Claim your handle to continue.",
     platformFocus: "mobile",
   },
   "view-network": {
@@ -111,7 +111,7 @@ export const DOWNLOAD_INTENTS: Record<DownloadIntentId, DownloadIntentCopy> = {
   },
   "product-hero": {
     headline: "Download Jokuh",
-    subcopy: "Get early access and start using this primitive in ARC Terminal.",
+    subcopy: "Get early access on Mac, iPhone, or the web.",
     platformFocus: "both",
   },
 };
