@@ -9,7 +9,9 @@
  * - "Built today" lists only shipped facts. OO runs on third-party cloud models via OpenRouter today:
  *   never claim on-device, air-gapped, self-hosted, on-prem, sovereign, or US-only processing as available.
  * - Roadmap items are phrased as intent ("We're building toward…").
- * - E2EE claims cover direct and group messages only (Mail and Spine are not E2EE; see `/privacy`).
+ * - E2EE claims cover direct messages only (groups, Meet calls, Mail and Spine: no claim; see `/privacy`). OO is on
+ *   in chats by default and reads along, so never say the platform "can't read" messages or "only relays ciphertext".
+ * - OO is intelligence, never "an AI" or "AI assistant". Android is internal testing only: don't list it as shipping.
  * - Moderation exists (report and block): never imply "no moderation" or "uncensored".
  * - Calls: `/security` and `/privacy` make no end-to-end encryption claim for calls (calls route through real-time
  *   media providers). Claim nothing more here.
@@ -31,7 +33,7 @@ export const DEFENSE_HERO = {
   eyebrow: "Defense",
   title: "Defense technology for free people",
   subtitle:
-    "Jokuh is a secure communications and identity platform with a private AI workspace: end-to-end encrypted messages, voice and video calls, and phishing-resistant passkey sign-in, in one app on the devices people already carry.",
+    "Jokuh is a secure communications and identity platform with a private workspace and OO, its built-in intelligence: end-to-end encrypted direct messages, voice and video calls, and phishing-resistant passkey sign-in, in one app on the devices people already carry.",
   primary: { label: "Talk to our team", href: "/contact" },
   secondary: { label: "Read our security approach", href: "/security" },
 } as const;
@@ -41,11 +43,11 @@ export const DEFENSE_SOLUTION = {
   title: "What we're building",
   problem: {
     label: "The problem",
-    body: "People who protect others still coordinate on consumer apps that profile them, sign in with passwords that get phished, and paste sensitive context into AI tools that keep it.",
+    body: "People who protect others still coordinate on consumer apps that profile them, sign in with passwords that get phished, and paste sensitive context into chatbots that keep it.",
   },
   solution: {
     label: "Our solution",
-    body: "One app that combines encrypted messaging and calling, an identity backed by keys on the user's device, and a private workspace with an AI assistant, all behind a single passkey sign-in. Direct and group messages are sealed end to end, so the platform in the middle can't read them.",
+    body: "One app that combines encrypted messaging, calling, an identity, and a private workspace with OO, all behind a single passkey sign-in. Direct messages are sealed end to end on the sender's device. OO is on in chats by default and reads along as a member of the chat; it can be turned off in Settings.",
   },
 } as const;
 
@@ -59,7 +61,7 @@ export const DEFENSE_USE_CASES = {
     {
       id: "team-coordination",
       title: "Secure team coordination",
-      body: "Encrypted group messages and calls for distributed teams, on personal or issued phones and laptops.",
+      body: "Messages and calls for distributed teams, on personal or issued phones and laptops.",
     },
     {
       id: "phishing-resistant-identity",
@@ -68,8 +70,8 @@ export const DEFENSE_USE_CASES = {
     },
     {
       id: "private-ai-workspace",
-      title: "A private AI workspace",
-      body: "A timeline, docs, and an assistant that works only with what the user chooses to share. Not for classified or controlled information today.",
+      title: "A private workspace with OO",
+      body: "A timeline, docs, and OO to summarize and draft from them. Not for classified or controlled information today.",
     },
   ] satisfies DefenseUseCase[],
 } as const;
@@ -92,25 +94,25 @@ export const DEFENSE_PRINCIPLES: DefensePrinciple[] = [
     id: "private-by-default",
     icon: "lock",
     title: "Private by default",
-    body: "Direct and group messages are end-to-end encrypted from the first message. Privacy is the starting point, not a setting you have to find.",
+    body: "Direct messages are end-to-end encrypted from the first message. Privacy is the starting point, not a setting you have to find.",
   },
   {
     id: "you-hold-the-keys",
     icon: "key",
-    title: "You hold the keys",
-    body: "You sign in with a passkey that stays on your device, so there is no password to phish. The keys behind your identity are held by you.",
+    title: "No password to phish",
+    body: "You sign in with a passkey, so there is no password to steal, reuse, or phish. Message keys are kept in each device's keychain.",
   },
   {
     id: "speech-not-altered",
     icon: "seal",
     title: "Speech that can't be silently altered",
-    body: "An encrypted message is sealed on the sender's device and opened on the recipient's. A platform in the middle can't quietly read or rewrite it.",
+    body: "An encrypted direct message is sealed on the sender's device and opened by the members of the chat, which by default includes OO. It can't be quietly rewritten in transit.",
   },
   {
     id: "built-for-the-field",
     icon: "devices",
     title: "Built for the field",
-    body: "Native apps for iPhone, iPad, Mac, Android, and the web. It runs on the devices people already carry.",
+    body: "Native apps for iPhone, iPad, and Mac, plus the web. It runs on the devices people already carry.",
   },
 ];
 
@@ -118,13 +120,13 @@ export const DEFENSE_BUILT_TODAY = {
   title: "What's built today",
   intro: "Shipping now, in the same apps anyone can download.",
   items: [
-    "End-to-end encrypted direct and group messages.",
+    "End-to-end encrypted direct messages. OO reads along by default and can be turned off.",
     "Voice and video calls.",
-    "Passkey sign-in. No passwords to phish, and the passkey stays on your device.",
-    "An identity you control, with keys held by you.",
-    "Spine, a private timeline and workspace for you and your AI.",
-    "OO, an assistant that works only with the context you choose to share. It runs on third-party cloud models today.",
-    "Native apps for iPhone, iPad, Mac, Android, and the web.",
+    "Passkey sign-in. No passwords to phish.",
+    "One identity across every part of the app.",
+    "Spine, a private timeline and workspace for you and OO.",
+    "OO, the intelligence inside Jokuh. It runs on third-party cloud models today.",
+    "Native apps for iPhone, iPad, and Mac, plus the web.",
     "Report and block tools to keep communities safe.",
   ],
 } as const;
@@ -169,7 +171,7 @@ export const DEFENSE_DOC = {
   icon: "\u{1F6E1}\uFE0F",
   meta: "Jokuh for defense teams \u00b7 Jokuh Docs \u00b7 2 min read",
   heroDiagramCaption:
-    "Diagram. One passkey sign-in on the device opens every part of Jokuh. Direct and group messages travel sealed between devices.",
+    "Diagram. One passkey sign-in on the device opens every part of Jokuh. Direct messages travel sealed end to end.",
 } as const;
 
 /** Nodes of the connected-system diagram (hero block + the persistent mini map beside the doc). */
@@ -181,7 +183,7 @@ export const DEFENSE_SYSTEM_NODES: Record<DefenseNodeId, { label: string; sub: s
   calls: { label: "Calls", sub: "Voice and video" },
   spine: { label: "Spine", sub: "Shared memory" },
   docs: { label: "Docs", sub: "Lives in Spine" },
-  oo: { label: "OO", sub: "AI assistant" },
+  oo: { label: "OO", sub: "Intelligence" },
   bubbles: { label: "Bubbles", sub: "Teams and huddles" },
 };
 
@@ -236,7 +238,7 @@ export const DEFENSE_WALKTHROUGH = {
       id: "texts",
       number: "3",
       title: "Encrypted coordination",
-      body: "Direct and group messages are end-to-end encrypted. Each one is sealed on the sender's device and opened on the recipient's, so the platform in the middle only relays ciphertext.",
+      body: "Direct messages are end-to-end encrypted. Each one is sealed on the sender's device and opened by the members of the chat. OO is on in chats by default and reads along as a member of the chat; it can be turned off in Settings.",
       mark: "sealed on the sender's device and opened on the recipient's",
       captures: ["texts"],
       path: ["identity", "messages", "bubbles"],
@@ -265,9 +267,9 @@ export const DEFENSE_WALKTHROUGH = {
     {
       id: "oo",
       number: "6",
-      title: "Private AI",
-      body: "OO, the assistant, can summarize a handover using only the context the user chooses to share. It runs on third-party cloud AI models today.",
-      mark: "only the context the user chooses to share",
+      title: "OO",
+      body: "OO, the intelligence inside Jokuh, can summarize a handover from the docs and threads it is given. It runs on third-party cloud models today.",
+      mark: "summarize a handover",
       captures: ["oo"],
       path: ["spine", "docs", "oo"],
       node: "oo",
@@ -282,34 +284,34 @@ export type DefenseTrustKind = "sealed" | "account" | "ai" | "neutral" | "roadma
 export const DEFENSE_CONNECTED = {
   title: "How it's connected",
   intro:
-    "Where data is sealed end to end, where it isn't, and what leaves for AI. Tap any part of the diagram to see what it does.",
+    "Where data is sealed end to end, where it isn't, and what goes to third-party models. Tap any part of the diagram to see what it does.",
   diagramCaption: "Diagram. Trust boundaries in Jokuh today.",
   zones: {
     device: "Your device",
     recipient: "Recipient's device",
     platform: "Jokuh servers",
-    ai: "Third-party AI models",
+    ai: "Third-party models",
   },
   nodes: {
     passkey: {
       label: "Passkey",
       kind: "sealed",
-      line: "You sign in with a passkey that stays on your device, so there's no password to phish.",
+      line: "You sign in with a passkey, so there's no password to phish.",
     },
     keys: {
       label: "Message keys",
       kind: "sealed",
-      line: "The keys behind your messages are held on your devices. They seal and open direct and group messages.",
+      line: "Message keys are kept in each device's keychain. They seal and open direct messages.",
     },
     relay: {
       label: "Messages relay",
       kind: "sealed",
-      line: "Direct and group messages are sealed on your device and opened on the recipient's. Jokuh relays ciphertext it can't read.",
+      line: "Direct messages are sealed on your device and opened by the members of the chat. OO is a member by default, so Jokuh can read chats OO is in.",
     },
     recipient: {
       label: "Opens on device",
       kind: "sealed",
-      line: "The devices in the conversation are the only places a message is opened.",
+      line: "A message is opened on the devices in the conversation, and by OO while it is on in that chat.",
     },
     calls: {
       label: "Calls",
@@ -324,7 +326,7 @@ export const DEFENSE_CONNECTED = {
     oo: {
       label: "OO",
       kind: "ai",
-      line: "Only the context you choose to share is sent to third-party cloud AI models to answer you.",
+      line: "When OO answers, the context it needs, including chats it reads along in, is sent to third-party cloud models.",
     },
     roadmap: {
       label: "US-only \u00b7 Self-hosted",
@@ -335,7 +337,7 @@ export const DEFENSE_CONNECTED = {
   legend: [
     { kind: "sealed", label: "Sealed end to end" },
     { kind: "account", label: "Private to your account, not end-to-end encrypted" },
-    { kind: "ai", label: "Sent to third-party AI, only what you choose" },
+    { kind: "ai", label: "Sent to third-party models when OO answers" },
     { kind: "roadmap", label: "Roadmap" },
   ] satisfies { kind: DefenseTrustKind; label: string }[],
   /** Order the diagram walks through by itself during autoplay. */
@@ -357,12 +359,12 @@ export const DEFENSE_CAPABILITIES = {
   title: "At a glance",
   intro: "Crops of the same real-app recordings, one per capability.",
   items: [
-    { id: "thread", title: "Encrypted threads", body: "Direct and group messages, sealed end to end.", capture: "texts", focus: "50% 66%", node: "messages" },
+    { id: "thread", title: "Encrypted threads", body: "Direct messages, sealed end to end.", capture: "texts", focus: "50% 66%", node: "messages" },
     { id: "live", title: "Live voice", body: "See who's live in a huddle and join in.", capture: "drawer", focus: "50% 16%", node: "bubbles" },
     { id: "identity", title: "One identity", body: "Passkey sign-in. No password to phish.", capture: "signin", focus: "50% 40%", node: "identity" },
     { id: "calls", title: "Voice and video", body: "Calls from the same roster.", capture: "calls", focus: "50% 22%", node: "calls" },
     { id: "doc", title: "Shared docs", body: "Briefings written in Docs, on the Spine day.", capture: "docs", focus: "50% 17%", node: "docs" },
-    { id: "summary", title: "AI summaries", body: "OO works from the context you choose.", capture: "oo", focus: "50% 24%", node: "oo" },
+    { id: "summary", title: "OO summaries", body: "OO drafts from the docs and threads it is given.", capture: "oo", focus: "50% 24%", node: "oo" },
   ] satisfies DefenseCapability[],
 } as const;
 
@@ -384,9 +386,9 @@ export const DEFENSE_AUTOPLAY = {
 // are built today; none is a deployment, a customer, or an agency. Step times are illustrative.
 
 export const DEFENSE_HERO_FACTS = [
-  "End-to-end encrypted direct and group messages",
+  "End-to-end encrypted direct messages",
   "Passkey sign-in, no password to phish",
-  "iPhone, iPad, Mac, Android and web",
+  "iPhone, iPad, Mac and web",
 ] as const;
 
 export const DEFENSE_GOO_INTRO = {
@@ -428,7 +430,7 @@ export const DEFENSE_SCENARIOS = {
       steps: [
         { id: "id", time: "06:30", title: "Everyone signs in the same way", body: "Each person signs in from one Welcome card with a passkey bound to their device. There's no shared password to phish.", surface: "signin", node: "identity" },
         { id: "space", time: "06:45", title: "One space for the team", body: "The team gets a Bubble: a living drop that grows with its members, with faces on its rim for whoever's live in voice.", surface: "drawer", node: "bubbles" },
-        { id: "text", time: "09:15", title: "Coordinate in encrypted threads", body: "Direct and group messages are sealed on the sender's device and opened on the recipient's. The platform in the middle only relays ciphertext.", surface: "texts", node: "messages" },
+        { id: "text", time: "09:15", title: "Coordinate in encrypted threads", body: "Direct messages are sealed on the sender's device and opened by the members of the chat. OO reads along by default and can be turned off.", surface: "texts", node: "messages" },
         { id: "call", time: "13:00", title: "Reach the person you need", body: "Voice and video calls start from the same roster, one tap away.", surface: "calls", node: "calls" },
       ],
     },
@@ -439,7 +441,7 @@ export const DEFENSE_SCENARIOS = {
       steps: [
         { id: "space", time: "T+0", title: "Stand up a space", body: "Create a Bubble and open a huddle for the incident. People join from the devices they already carry.", surface: "drawer", node: "bubbles" },
         { id: "call", time: "T+5 min", title: "Open a voice line", body: "Start a call from the roster. Calls connect through a real-time media provider; we make no end-to-end encryption claim for them.", surface: "calls", node: "calls" },
-        { id: "text", time: "T+10 min", title: "Keep sensitive detail in threads", body: "Direct and group messages are end-to-end encrypted, so detail can travel without the platform reading it.", surface: "texts", node: "messages" },
+        { id: "text", time: "T+10 min", title: "Keep sensitive detail in threads", body: "Direct messages are end-to-end encrypted. Turn OO off in that chat if it should not read along.", surface: "texts", node: "messages" },
         { id: "doc", time: "T+40 min", title: "Write the running log", body: "A log kept in Docs lives on the Spine timeline. Spine and Docs are private to the account but not end-to-end encrypted.", surface: "docs", node: "docs" },
       ],
     },
@@ -450,7 +452,7 @@ export const DEFENSE_SCENARIOS = {
       steps: [
         { id: "spine", time: "17:00", title: "The day on one timeline", body: "Spine keeps calls, notes and files for the day in one private timeline.", surface: "spine", node: "spine" },
         { id: "doc", time: "17:20", title: "Write the briefing", body: "The handover briefing is written in Docs and sits right on the day it describes.", surface: "docs", node: "docs" },
-        { id: "oo", time: "17:40", title: "Summarize with OO", body: "OO can summarize the handover using only the context the user chooses to share. It runs on third-party cloud AI models today.", surface: "oo", node: "oo" },
+        { id: "oo", time: "17:40", title: "Summarize with OO", body: "OO can summarize the handover from the docs and threads it is given. It runs on third-party cloud models today.", surface: "oo", node: "oo" },
         { id: "text", time: "17:55", title: "Send it on, sealed", body: "The outgoing lead sends the summary to the incoming team in an end-to-end encrypted thread.", surface: "texts", node: "messages" },
       ],
     },
@@ -461,7 +463,7 @@ export const DEFENSE_SCENARIOS = {
       steps: [
         { id: "id", time: "Mon", title: "One identity across teams", body: "The same passkey-backed identity carries across every part of the app.", surface: "id", node: "identity" },
         { id: "docs", time: "Mon", title: "Shared plans in Docs", body: "Plans and status notes live in Docs, on the Spine timeline each team already uses.", surface: "docs", node: "docs" },
-        { id: "oo", time: "Wed", title: "Ask OO to pull it together", body: "OO works only with the context a person chooses to share, to draft a status summary.", surface: "oo", node: "oo" },
+        { id: "oo", time: "Wed", title: "Ask OO to pull it together", body: "OO drafts a status summary from the plans and notes it is given.", surface: "oo", node: "oo" },
         { id: "call", time: "Fri", title: "Close the loop live", body: "A voice or video call from the roster wraps the week.", surface: "calls", node: "calls" },
       ],
     },
@@ -494,19 +496,19 @@ export const DEFENSE_MAP = {
   boundaryLabels: {
     sealed: "Sealed end to end",
     account: "Private to your account, not end-to-end encrypted",
-    ai: "Sent to third-party AI, only what you choose",
+    ai: "Sent to third-party models when OO answers",
     neutral: "Real-time media provider, no end-to-end claim",
     roadmap: "Roadmap, not available yet",
   } satisfies Record<DefenseMapBoundary, string>,
   statusLabels: { built: "Built today", roadmap: "On our roadmap" } satisfies Record<DefenseMapStatus, string>,
   nodes: [
-    { id: "identity", label: "Identity", sub: "Passkey on device", status: "built", boundary: "sealed", body: "Sign in with a passkey that stays on your device. The keys behind your identity are held by you.", fit: "Phishing-resistant sign-in for teams that can't afford shared passwords.", surface: "signin", x: 50, y: 46, energy: "var(--color-purple-4, #9327ff)" },
-    { id: "messages", label: "Messages", sub: "End-to-end encrypted", status: "built", boundary: "sealed", body: "Direct and group messages are sealed on the sender's device and opened on the recipient's. Jokuh relays ciphertext it can't read.", fit: "Encrypted coordination for distributed teams.", surface: "texts", x: 50, y: 12, energy: "var(--color-red-4, #ff0700)" },
+    { id: "identity", label: "Identity", sub: "Passkey on device", status: "built", boundary: "sealed", body: "Sign in with a passkey, so there is no password to phish. The same identity carries across the app.", fit: "Phishing-resistant sign-in for teams that can't afford shared passwords.", surface: "signin", x: 50, y: 46, energy: "var(--color-purple-4, #9327ff)" },
+    { id: "messages", label: "Messages", sub: "End-to-end encrypted", status: "built", boundary: "sealed", body: "Direct messages are sealed on the sender's device and opened by the members of the chat. OO is a member by default and can be turned off.", fit: "Encrypted coordination for distributed teams.", surface: "texts", x: 50, y: 12, energy: "var(--color-red-4, #ff0700)" },
     { id: "calls", label: "Calls", sub: "Voice and video", status: "built", boundary: "neutral", body: "Voice and video calls start from the roster and connect through a real-time media provider. We make no end-to-end encryption claim for calls.", fit: "One-tap reach to the person you need.", surface: "calls", x: 14, y: 36, energy: "var(--color-green-4, #21dc11)" },
     { id: "bubbles", label: "Bubbles", sub: "Teams and huddles", status: "built", boundary: "account", body: "A space for a team, with a huddle for each part of the work and a view of who's live in voice.", fit: "A working space a team can stand up in minutes.", surface: "drawer", x: 16, y: 72, energy: "#2c81ff" },
     { id: "spine", label: "Spine", sub: "Shared memory", status: "built", boundary: "account", body: "A private timeline for the day. Spine is private to the account and stored on our servers; it is not end-to-end encrypted.", fit: "One record of what happened, in order.", surface: "spine", x: 86, y: 36, energy: "var(--color-yellow-4, #ffb800)" },
     { id: "docs", label: "Docs", sub: "Lives in Spine", status: "built", boundary: "account", body: "Briefings and notes written in Docs live on the Spine day. Private to the account, not end-to-end encrypted.", fit: "Handover briefings and running logs that stay attached to the day.", surface: "docs", x: 84, y: 72, energy: "#ff4d00" },
-    { id: "oo", label: "OO", sub: "AI assistant", status: "built", boundary: "ai", body: "An assistant that works only with the context you choose to share. It runs on third-party cloud AI models today.", fit: "A private workspace assistant. Not for classified or controlled information today.", surface: "oo", x: 50, y: 80, energy: "#8c73ff" },
+    { id: "oo", label: "OO", sub: "Intelligence", status: "built", boundary: "ai", body: "The intelligence inside Jokuh. It reads along in chats by default and runs on third-party cloud models today.", fit: "Summaries and drafts for a private workspace. Not for classified or controlled information today.", surface: "oo", x: 50, y: 80, energy: "#8c73ff" },
     { id: "deploy", label: "Self-hosted", sub: "Dedicated deployment", status: "roadmap", boundary: "roadmap", body: "Not available yet. We're building toward deployments an organization can run on infrastructure it controls.", fit: "For programs that need to keep infrastructure in their own hands.", x: 28, y: 92, energy: "var(--color-blue-4, #0066ff)" },
     { id: "usonly", label: "US-only", sub: "Data processing", status: "roadmap", boundary: "roadmap", body: "Not available yet. We're building toward an option that keeps data processing inside the United States.", fit: "For programs with data-residency requirements.", x: 72, y: 92, energy: "var(--color-blue-4, #0066ff)" },
   ] satisfies DefenseMapNode[],
@@ -542,6 +544,6 @@ export const DEFENSE_DAY = {
     { id: "text", time: "09:15", title: "Coordinate", body: "Updates move through end-to-end encrypted threads, sealed on one device and opened on the other.", surface: "texts", node: "messages" },
     { id: "call", time: "13:00", title: "Make the call", body: "A voice or video call from the roster, one tap to reach the person you need.", surface: "calls", node: "calls" },
     { id: "spine", time: "16:00", title: "Look back at the day", body: "Spine keeps the day's calls, notes and files on one private timeline.", surface: "spine", node: "spine" },
-    { id: "handover", time: "17:45", title: "Hand it over", body: "OO summarizes the handover from the context the operator chooses to share, ready for the next shift.", surface: "oo", node: "oo" },
+    { id: "handover", time: "17:45", title: "Hand it over", body: "OO summarizes the handover from the day's docs and threads, ready for the next shift.", surface: "oo", node: "oo" },
   ] satisfies DefenseDayBeat[],
 } as const;
