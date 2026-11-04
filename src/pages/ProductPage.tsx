@@ -124,7 +124,7 @@ export function ProductPage({ productId }: { productId: ProductId }) {
   const { resolvedTheme } = useTheme();
 
   preloadProductHeroPoster(productId);
-  useDocumentTitle(`${product.title} Jokuh`);
+  useDocumentTitle(`${product.title} · Jokuh`);
 
   const showCloserLook = productId !== "profile";
 

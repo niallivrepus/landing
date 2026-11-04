@@ -90,6 +90,8 @@
       property="og:description"
       content="Jokuh is one private app for your calls, texts, memories, and money, with OO, the intelligence that remembers your calls, chats, and files."
     />
+    <link rel="canonical" href="https://www.jokuh.com/" />
+    <meta property="og:site_name" content="Jokuh" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.jokuh.com/" />
     <meta property="og:image" content="https://www.jokuh.com/og-default.png" />
@@ -101,13 +103,15 @@
     />
     <meta name="twitter:image" content="https://www.jokuh.com/og-default.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <!-- Organization JSON-LD — keep description identical to SITE_PRODUCT_SENTENCE. -->
+    <!-- Organization JSON-LD: keep description identical to SITE_PRODUCT_SENTENCE. Per-route title/description/og/canonical are rewritten by server/static-middleware.ts from src/data/route-meta.ts. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "Jokuh",
         "url": "https://www.jokuh.com/",
+        "logo": "https://www.jokuh.com/apple-touch-icon.png",
+        "sameAs": ["https://x.com/J0KUH"],
         "description": "Jokuh is one private app for your calls, texts, memories, and money, with OO, the intelligence that remembers your calls, chats, and files."
       }
     </script>
