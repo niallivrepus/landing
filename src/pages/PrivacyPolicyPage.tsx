@@ -29,7 +29,7 @@ const sectionTitle = "font-sans text-[22px] font-semibold tracking-[0em] text-li
 const linkClass = "rounded-sm text-[var(--color-blue-4)] transition-colors hover:underline";
 
 export function PrivacyPolicyPage() {
-  useDocumentTitle("Privacy Policy — Jokuh");
+  useDocumentTitle("Privacy Policy · Jokuh");
 
   return (
     <CompanyPageLayout>
@@ -68,7 +68,7 @@ export function PrivacyPolicyPage() {
                 We store passkey credentials and a technical account identifier required by our auth
                 system (formatted like an email address) so we can issue a session. We do not use that
                 identifier to send marketing email. Jokuh does not receive your Face ID / Touch ID /
-                fingerprint templates — those stay on your device.
+                fingerprint templates; those stay on your device.
               </li>
               <li>
                 <strong className="text-light-space light:text-zinc-950">Profile.</strong> Display name,
@@ -96,8 +96,8 @@ export function PrivacyPolicyPage() {
               <li>
                 <strong className="text-light-space light:text-zinc-950">Jokuh Mail.</strong> Each
                 account has an email address (username@jokuh.com). We store the email you send and
-                receive — senders and recipients, subjects, message bodies, attachments, and the original
-                message file — so you can read it on all your devices. Unlike direct messages, email is
+                receive (senders and recipients, subjects, message bodies, attachments, and the original
+                message file) so you can read it on all your devices. Unlike direct messages, email is
                 not end-to-end encrypted: it is stored encrypted at rest on our servers and is readable by
                 our systems to deliver it, file it (for example People vs. Updates), check it for spam and
                 phishing, and send you notifications. Images inside emails are loaded through a Jokuh

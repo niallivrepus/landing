@@ -17,7 +17,7 @@ const linkClass = "rounded-sm text-[var(--color-blue-4)] transition-colors hover
 
 /** Renders the /security explainer using the same tertiary company layout as Support. */
 export function SecurityPage() {
-  useDocumentTitle("Security — Jokuh");
+  useDocumentTitle("Security · Jokuh");
 
   return (
     <CompanyPageLayout>
@@ -25,22 +25,22 @@ export function SecurityPage() {
         <TertiaryPageHero
           eyebrow="Trust"
           title="Security"
-          intro="Messages are end-to-end encrypted by default. Your keys live on your device. OO only sees what you let it help with."
+          intro="Direct messages are end-to-end encrypted by default. OO is on in chats by default and reads along so it can help. Here is exactly what is and isn't covered."
         />
 
         <div className={cn(TERTIARY_PAGE_SHELL, "space-y-12 pb-24")}>
           <section className="scroll-mt-24 max-w-[720px] space-y-4">
             <h2 className="font-sans text-xl font-semibold tracking-[0em] text-light-space light:text-zinc-950 md:text-2xl">
-              Keys on your device
+              Encrypted direct messages
             </h2>
             <p className={bodyText}>
-              End-to-end encryption is on by default for chats. The keys that unlock a conversation
-              stay on the devices in that conversation — Jokuh is not sitting in the middle reading
-              the thread.
+              Direct messages are end-to-end encrypted by default. Each message is sealed on the
+              sender&apos;s device, and message keys are kept in each device&apos;s keychain.
             </p>
             <p className={bodyText}>
-              When you add OO to an encrypted group, it joins as a member with its own key. The figure below
-              shows what that means, and what happens when it is removed.
+              OO is on in chats by default. It joins the chat as a member with its own key, so it can read
+              along and help, which means Jokuh can read chats OO is in. You can turn OO off in Settings.
+              The figure below shows what that means, and what happens when it is removed.
             </p>
             <FigureEmbed id="oo-e2ee-vault" className="pt-4" />
           </section>
@@ -50,8 +50,21 @@ export function SecurityPage() {
               What OO can see
             </h2>
             <p className={bodyText}>
-              OO is your private AI. It only works with the calls, chats, and files you allow. That
-              context is for you — not a shared model, not another person’s workspace.
+              OO is the intelligence inside Jokuh. It reads along in chats it is on in, and works with the
+              calls, notes, and files you bring to it. To answer, it sends the context it needs to
+              third-party cloud models. Your context stays in your account, not another person&apos;s
+              workspace.
+            </p>
+          </section>
+
+          <section className="scroll-mt-24 max-w-[720px] space-y-4">
+            <h2 className="font-sans text-xl font-semibold tracking-[0em] text-light-space light:text-zinc-950 md:text-2xl">
+              What is not end-to-end encrypted
+            </h2>
+            <p className={bodyText}>
+              Group calls, Meet calls, Jokuh Mail, and Spine are not end-to-end encrypted. They are
+              private to your account and protected in transit and at rest on our servers. Our servers
+              also see the metadata needed to deliver messages, such as who is in a chat and when.
             </p>
           </section>
 

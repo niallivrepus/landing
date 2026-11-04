@@ -15,7 +15,7 @@
 
 export type AgentsFeatureStatus = "live" | "rolling-out";
 
-export const AGENTS_PAGE_TITLE = "Agents — Jokuh";
+export const AGENTS_PAGE_TITLE = "Agents · Jokuh";
 
 /** Rendered stills of the real app (OOpolis) — no real people. */
 export const AGENTS_IMAGES = {

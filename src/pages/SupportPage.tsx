@@ -12,7 +12,7 @@ const bodyText = "font-sans text-[15px] leading-relaxed text-light-space/60 ligh
 const linkClass = "rounded-sm text-[var(--color-blue-4)] transition-colors hover:underline";
 
 export function SupportPage() {
-  useDocumentTitle("Support — Jokuh");
+  useDocumentTitle("Support · Jokuh");
 
   return (
     <CompanyPageLayout>

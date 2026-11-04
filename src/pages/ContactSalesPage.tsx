@@ -148,7 +148,7 @@ function SelectField({
 }
 
 export function ContactSalesPage() {
-  useDocumentTitle("Contact sales — Jokuh");
+  useDocumentTitle("Contact sales · Jokuh");
 
   const firstNameId = useId();
   const lastNameId = useId();

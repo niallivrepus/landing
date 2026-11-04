@@ -11,7 +11,7 @@ import { useDocumentTitle } from "../hooks/useDocumentTitle";
  * **Connects to:** `pricing.ts`, `App.tsx`, footer Product column.
  */
 export function PricingPage() {
-  useDocumentTitle("Pricing — Jokuh");
+  useDocumentTitle("Pricing · Jokuh");
 
   return (
     <CompanyPageLayout>

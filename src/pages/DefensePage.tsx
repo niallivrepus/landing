@@ -19,7 +19,7 @@ import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import "../styles/defense-goo.css";
 
 export function DefensePage() {
-  useDocumentTitle("Defense \u2014 Jokuh");
+  useDocumentTitle("Defense · Jokuh");
   return (
     <CompanyPageLayout>
       <GooDefs />

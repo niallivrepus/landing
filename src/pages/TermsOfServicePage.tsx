@@ -30,7 +30,7 @@ const sectionTitle = "font-sans text-[22px] font-semibold tracking-[0em] text-li
 const linkClass = "rounded-sm text-[var(--color-blue-4)] transition-colors hover:underline";
 
 export function TermsOfServicePage() {
-  useDocumentTitle("Terms of Service — Jokuh");
+  useDocumentTitle("Terms of Service · Jokuh");
 
   return (
     <CompanyPageLayout>
