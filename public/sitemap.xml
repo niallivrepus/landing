@@ -2,82 +2,150 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.jokuh.com/</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-11-04</lastmod>
   </url>
   <url>
     <loc>https://www.jokuh.com/download</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-11-04</lastmod>
   </url>
   <url>
     <loc>https://www.jokuh.com/pricing</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-11-04</lastmod>
   </url>
   <url>
     <loc>https://www.jokuh.com/spine</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-11-04</lastmod>
   </url>
   <url>
     <loc>https://www.jokuh.com/blurbs</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-11-04</lastmod>
   </url>
   <url>
     <loc>https://www.jokuh.com/messages</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-11-04</lastmod>
   </url>
   <url>
     <loc>https://www.jokuh.com/calls</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/profile</loc>
+    <lastmod>2026-11-04</lastmod>
   </url>
   <url>
     <loc>https://www.jokuh.com/stories</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-11-04</lastmod>
   </url>
   <url>
     <loc>https://www.jokuh.com/newsroom</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/shipped</loc>
+    <lastmod>2026-11-04</lastmod>
   </url>
   <url>
     <loc>https://www.jokuh.com/business</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-11-04</lastmod>
   </url>
   <url>
     <loc>https://www.jokuh.com/contact</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-11-04</lastmod>
   </url>
   <url>
     <loc>https://www.jokuh.com/support</loc>
-    <lastmod>2026-08-28</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jokuh.com/privacy</loc>
-    <lastmod>2026-08-28</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jokuh.com/terms</loc>
-    <lastmod>2026-08-28</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jokuh.com/about</loc>
-    <lastmod>2026-08-28</lastmod>
-  </url>
-  <url>
-    <loc>https://www.jokuh.com/careers</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-11-04</lastmod>
   </url>
   <url>
     <loc>https://www.jokuh.com/security</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/privacy</loc>
+    <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/terms</loc>
+    <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/about</loc>
+    <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/manifesto</loc>
+    <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/careers</loc>
+    <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/careers/roles</loc>
+    <lastmod>2026-11-04</lastmod>
   </url>
   <url>
     <loc>https://www.jokuh.com/agents</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-11-04</lastmod>
   </url>
   <url>
     <loc>https://www.jokuh.com/defense</loc>
-    <lastmod>2026-10-04</lastmod>
+    <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/brand</loc>
+    <lastmod>2026-11-04</lastmod>
   </url>
   <url>
     <loc>https://www.jokuh.com/invest</loc>
-    <lastmod>2026-08-28</lastmod>
+    <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/newsroom/batcoin-live-in-jokuh</loc>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/newsroom/blurbs-composer-markdown-tables-paste-cleanup</loc>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/newsroom/ethics-compliance-responsible-deployment</loc>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/newsroom/fuel-arcade-token</loc>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/newsroom/gooey-accessible-focus-rings-motion-prefs</loc>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/newsroom/grant-stack-avalanche-runpod-hume-kihew</loc>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/newsroom/hiring-design-systems-realtime-infra</loc>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/newsroom/open-office-hours-identity-claim-flow</loc>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/newsroom/pod-encryption-at-rest-what-changed</loc>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/newsroom/responsible-use-guidelines-v1llains-lab</loc>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/newsroom/spine-ships-testflight</loc>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/stories/aaron-liebowitz-psychotherapy-nyc</loc>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/stories/made-from-memory</loc>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/stories/made-from-memory-ii</loc>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/stories/the-next-version-of-freedom</loc>
+  </url>
+  <url>
+    <loc>https://www.jokuh.com/stories/tomas-aldaz</loc>
   </url>
 </urlset>
