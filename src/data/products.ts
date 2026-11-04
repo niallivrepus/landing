@@ -36,8 +36,8 @@ export const PRODUCTS: Record<ProductId, Product> = {
     title: "Blurbs",
     summary: "Your voice, without the noise.",
     body: [
-      "A feed that feels like your world. Post a photo, drop a video, share a thought, tell a story — to the whole world, to your group of friends, or to one person who'll get it.",
-      "Blurbs is built around the people who actually matter to you. OO holds the context — who you're close to, who you're not, what you want shared and what stays in.",
+      "A feed that feels like your world. Post a photo, drop a video, share a thought, tell a story: to the whole world, to your group of friends, or to one person who'll get it.",
+      "Blurbs is built around the people who actually matter to you. OO holds the context: who you're close to, who you're not, what you want shared and what stays in.",
       "Every scroll feels personal. Every post lands right. The noise of the old internet finally goes quiet.",
     ],
   },
@@ -47,8 +47,8 @@ export const PRODUCTS: Record<ProductId, Product> = {
     summary: "Every memory you've ever made. Held in one place.",
     body: [
       "The Spine is where your life lives. Conversations, the people you shared them with, photos, moments, things that caught your eye, midnight notes, plans you made and ones you almost forgot.",
-      "OO holds all of it — quietly, completely, and only for you. Nothing slips through. Nothing gets lost.",
-      "The more you live, the more your Spine becomes a second memory — one that actually remembers.",
+      "OO holds all of it, quietly and completely. Nothing slips through. Nothing gets lost.",
+      "The more you live, the more your Spine becomes a second memory, one that actually remembers.",
     ],
   },
   calls: {
@@ -56,8 +56,8 @@ export const PRODUCTS: Record<ProductId, Product> = {
     title: "Calls",
     summary: "Talk freely. Truly private.",
     body: [
-      "HD voice and video native to Jokuh — deal rooms, live captions, translation, guest knock queues, host recording, and in-call reactions. Every room is end-to-end encrypted.",
-      "Infinity Dialog tier lets you ask from call context: who decided what, what you owe, and what happens next — without replaying an hour of video.",
+      "HD voice and video native to Jokuh: deal rooms, live captions, translation, guest knock queues, host recording, and in-call reactions. One-on-one calls between Jokuh accounts are end-to-end encrypted.",
+      "Infinity Dialog tier lets you ask from call context: who decided what, what you owe, and what happens next, without replaying an hour of video.",
       "When the room ends, OO writes transcript, action items, and follow-up drafts back to your Spine timeline. Schedule from a DM, invite via thread, and show up on time with native reminders.",
     ],
   },
@@ -66,9 +66,9 @@ export const PRODUCTS: Record<ProductId, Product> = {
     title: "Texts",
     summary: "Messages only you two can see. Private. Actually private.",
     body: [
-      "E2EE DMs with read receipts, link previews, voice messages, and rich attachments — GIF picker, resumable uploads, and doc vault cards in-thread.",
+      "E2EE DMs with read receipts, link previews, voice messages, and rich attachments: GIF picker, photos, and doc vault cards in-thread. OO reads along so it can help.",
       "@mentions and @oo in one composer: loop people in, tap suggestion pills, and let your private agent draft without leaving the chat.",
-      "Calls and messages share a unified Spine transcript — searchable, shared with Together, and ready for OO context. You just talked; the thread remembers.",
+      "Calls and messages share a unified Spine transcript: searchable, shared with Together, and ready for OO context. You just talked; the thread remembers.",
     ],
   },
   profile: {
@@ -76,9 +76,9 @@ export const PRODUCTS: Record<ProductId, Product> = {
     title: "Profile",
     summary: "It knows you. The way you'd want to be known.",
     body: [
-      "Your identity inside Jokuh isn't a username or a handle — it's you. Your voice, your relationships, your rhythms, your boundaries, the way you show up differently with your mom than with your team.",
+      "Your identity inside Jokuh isn't a username or a handle. It's you. Your voice, your relationships, your rhythms, your boundaries, the way you show up differently with your mom than with your team.",
       "OO understands all of it. Not by watching you. By being yours.",
-      "The more you live, the deeper it knows — and the more effortlessly everything around you bends to fit who you actually are.",
+      "The more you live, the deeper it knows, and the more effortlessly everything around you bends to fit who you actually are.",
     ],
   },
   vortex: {
@@ -117,7 +117,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
     summary: "Antagonists that sharpen your thinking.",
     body: [
       "V1llains are adversarial agents that stress-test your ideas, strategies, and decisions before the real world does.",
-      "They argue the other side, find the holes, and force clarity—not to tear things down, but to make what survives stronger.",
+      "They argue the other side, find the holes, and force clarity, not to tear things down, but to make what survives stronger.",
       "Think of them as the sparring partner every builder needs but rarely has access to.",
     ],
   },
@@ -127,7 +127,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
     summary: "Step inside your bubble. Where your people live.",
     body: [
       "A Realm is more than a group chat. It's a place where conversations turn into companies, ideas turn into launches, friendships turn into collaborations. Livestream together. Build together. Joke together. Ship together.",
-      "OO holds the whole room — remembering what was said, who said it, what needs doing next — so the energy of the conversation never gets lost in the work that follows.",
+      "OO holds the whole room, remembering what was said, who said it, and what needs doing next, so the energy of the conversation never gets lost in the work that follows.",
       "The fun stays. The work happens. Everyone moves forward.",
     ],
   },

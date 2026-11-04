@@ -530,7 +530,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "spine-today-brief",
           eyebrow: "Today Brief",
           title: "OO reads your day before you do.",
-          body: "A conversational morning layer — greeting, counts, action queue, and what needs you today. Optional push lands you here each morning.",
+          body: "A conversational morning layer: greeting, counts, action queue, and what needs you today. Optional push lands you here each morning.",
           media: { kind: "spineHighlight", variant: "todayBrief" },
         },
         {
@@ -544,13 +544,13 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "spine-memories",
           eyebrow: "Lifelog",
           title: "Calls, captures, and moments land automatically.",
-          body: "Thirty-plus memory kinds — transcripts, screenshots, wallet moves, Arcade sessions, browser visits, and Profile Live streams write back to Spine.",
+          body: "Thirty-plus memory kinds (transcripts, screenshots, wallet moves, Arcade sessions, browser visits, and Profile Live streams) write back to Spine.",
           media: { kind: "spineHighlight", variant: "memories" },
         },
         {
           id: "spine-planner",
           eyebrow: "Planner",
-          title: "Notes, tasks, reminders, and files — per day.",
+          title: "Notes, tasks, reminders, and files, per day.",
           body: "Five planner tabs on every expanded day: sticky notes with OO autocomplete, checklists, timed reminders, and a file library synced to the cloud.",
           media: { kind: "spineHighlight", variant: "planner" },
         },
@@ -558,13 +558,13 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "spine-mood-sky",
           eyebrow: "Wellbeing",
           title: "Mood, Sky Lens, and ambient signals.",
-          body: "Log how you feel on an eight-mood rail. Daily Sky Lens readings, weather, hydration nudges, and rhythm hints stay on your timeline — patterns, not forecasts.",
+          body: "Log how you feel on an eight-mood rail. Daily Sky Lens readings, weather, hydration nudges, and rhythm hints stay on your timeline: patterns, not forecasts.",
           media: { kind: "spineHighlight", variant: "moodSky" },
         },
         {
           id: "spine-lifelog",
           eyebrow: "Import",
-          title: "Calendar and photos sync — local first.",
+          title: "Calendar and photos, on the right day.",
           body: "Mirror Apple or Google calendar, backfill PhotoKit moments onto the right days, and capture screenshots with a press-and-hold. Your manifest syncs when you sign in.",
           media: { kind: "spineHighlight", variant: "lifelog" },
         },
@@ -578,7 +578,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "spine-brief-orientation",
           label: "Today Brief",
           title: "Start on what needs you.",
-          body: "Spine opens with today expanded — not a blank calendar. OO surfaces greeting copy, inline counts, quick-action pills, and optional Morning Brief push before you touch the timeline.",
+          body: "Spine opens with today expanded, not a blank calendar. OO surfaces greeting copy, inline counts, quick-action pills, and optional Morning Brief push before you touch the timeline.",
           media: { kind: "spineHighlight", variant: "todayBrief" },
         },
         {
@@ -592,21 +592,21 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "spine-day-planner",
           label: "Day planner",
           title: "Five tabs on every day.",
-          body: "Notes with OO autocomplete, tasks, timed reminders, a per-day file library, and a centered Memories tab. Sticky notes accept voice and file attachments — same manifest syncs to every device.",
+          body: "Notes with OO autocomplete, tasks, timed reminders, a per-day file library, and a centered Memories tab. Sticky notes accept voice and file attachments, and the same manifest syncs to every device.",
           media: { kind: "spineHighlight", variant: "planner" },
         },
         {
           id: "spine-memory-lifelog",
           label: "Lifelog",
           title: "Thirty-plus memory kinds.",
-          body: "Call transcripts, meetings, screenshots, wallet moves, browser visits, Arcade sessions, and Profile Live streams append to your timeline automatically — each with Pattern Library chips you can search and reopen.",
+          body: "Call transcripts, meetings, screenshots, wallet moves, browser visits, Arcade sessions, and Profile Live streams append to your timeline automatically, each with Pattern Library chips you can search and reopen.",
           media: { kind: "spineHighlight", variant: "memories" },
         },
         {
           id: "spine-mood-sky",
           label: "Mood + Sky",
           title: "Feelings and ephemeris on the rail.",
-          body: "Eight vertical emotion pills flank Today Brief. Log mood with an optional because note, then read Daily Sky Lens transits beside weather, hydration, and rhythm hints — patterns from your timeline, not forecasts.",
+          body: "Eight vertical emotion pills flank Today Brief. Log mood with an optional because note, then read Daily Sky Lens transits beside weather, hydration, and rhythm hints: patterns from your timeline, not forecasts.",
           media: { kind: "spineHighlight", variant: "moodSky" },
         },
         {
@@ -627,7 +627,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "spine-retention",
           label: "Retention",
           title: "Archive, not erase.",
-          body: "Day 14 streaks, three-years-ago memories, and month-in-review stats — top mood, busiest day, tasks done — so Spine compounds like a second memory instead of another feed.",
+          body: "Day 14 streaks, three-years-ago memories, and month-in-review stats (top mood, busiest day, tasks done), so Spine compounds like a second memory instead of another feed.",
           media: { kind: "spineHighlight", variant: "recap" },
         },
       ],
@@ -635,7 +635,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
     centerpiece: {
       eyebrow: "Spine",
       title: "Your operating timeline.",
-      body: "Spine is the long-term home for structured personal context — data, files, memories, and activity. Not a feed that erases context. A history OO can actually work with.",
+      body: "Spine is the long-term home for structured personal context: data, files, memories, and activity. Not a feed that erases context. A history OO can actually work with.",
       ctaLabel: "Download beta",
       ctaTo: TESTFLIGHT_JOIN_URL,
       items: [
@@ -668,7 +668,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
     reveal: {
       eyebrow: "Timeline reveal",
       title: "Your whole life, one scroll away.",
-      body: "Highlights show the surfaces. Closer look walks the workflows — brief, planner, lifelog, mood, import, and recall — with the same UI you get in the app.",
+      body: "Highlights show the surfaces. Closer look walks the workflows (brief, planner, lifelog, mood, import, and recall) with the same UI you get in the app.",
       media: { kind: "spineHighlight", variant: "timeline" },
     },
   },
@@ -681,7 +681,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           eyebrow: "Room",
           title: "Close while the room is live.",
           titleTone: "light",
-          body: "HD voice and video native to Jokuh — deal rooms, guest knock queues, host moderation, and in-call reactions while E2EE keeps the room yours.",
+          body: "HD voice and video native to Jokuh: deal rooms, guest knock queues, host moderation, and in-call reactions, all in one room.",
           media: {
             kind: "blurbCallScene",
             panelPlacement: "center",
@@ -734,7 +734,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           eyebrow: "Captions",
           title: "Read every word.\nIn any language.",
           titleTone: "light",
-          body: "Live captions roll in-call — translation on demand so global rooms stay fluid without losing nuance or privacy.",
+          body: "Live captions roll in-call, with translation on demand so global rooms stay fluid without losing nuance.",
           media: {
             kind: "blurbCallScene",
             panelPlacement: "center",
@@ -769,7 +769,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
               },
               {
                 speaker: "Host",
-                text: "Yes — send terms before six.",
+                text: "Yes, send terms before six.",
               },
               {
                 speaker: "OO",
@@ -782,7 +782,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "calls-moments",
           eyebrow: "Moments",
           title: "Pull up what matters.",
-          body: "Infinity Dialog tier lets you ask from call context — OO returns the decision, blocker, and next move without replaying the room.",
+          body: "Infinity Dialog tier lets you ask from call context. OO returns the decision, blocker, and next move without replaying the room.",
           media: {
             kind: "promptBar",
             turns: [
@@ -810,7 +810,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           eyebrow: "Action",
           title: "Move after the call.",
           titleTone: "light",
-          body: "Host recording, moderation, and post-call Spine writeback — transcript, action items, and follow-up drafts land while context is still warm.",
+          body: "Host recording, moderation, and post-call Spine writeback: transcript, action items, and follow-up drafts land while context is still warm.",
           media: {
             kind: "image",
             src: "/product-hero/calls-move-after-call.webp",
@@ -822,13 +822,13 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "calls-spine",
           eyebrow: "Spine",
           title: "Every call\nwrites itself back.",
-          body: "When the room ends, OO files the transcript to your Spine timeline — searchable alongside messages, blurbs, and calendar.",
+          body: "When the room ends, OO files the transcript to your Spine timeline, searchable alongside messages, blurbs, and calendar.",
           media: {
             kind: "promptBar",
             turns: [
               {
                 prompt: "Save this call to Spine",
-                response: "Done — Sterling close is on your timeline with transcript, decisions, and three follow-ups attached.",
+                response: "Done. Sterling close is on your timeline with transcript, decisions, and three follow-ups attached.",
               },
               {
                 prompt: "What changed in the deal room?",
@@ -842,7 +842,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           eyebrow: "Schedule",
           title: "Invite from a DM.\nShow up on time.",
           titleTone: "light",
-          body: "Schedule calls from any thread — invite-via-DM, calendar holds, and native reminders so nobody hunts a link.",
+          body: "Schedule calls with calendar holds and native reminders, and pull people into a live call straight from a DM, so nobody hunts a link.",
           media: {
             kind: "blurbCallScene",
             panelPlacement: "center",
@@ -895,7 +895,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "calls-live",
           label: "Live",
           title: "Stay present.",
-          body: "HD voice and video, guest knock queue, and in-call chat — end-to-end encrypted so the room feels like a call, not a webinar.",
+          body: "HD voice and video, guest knock queue, and in-call chat, so the room feels like a call, not a webinar.",
           media: {
             kind: "blurbCallScene",
             panelPlacement: "closerLookRight",
@@ -908,7 +908,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
               { src: "/aliens/alien-0032.jpg", borderColor: "#FF00E5", alt: "OO listening" },
             ],
             subtitles: [
-              { speaker: "Host", text: "Recording on — moderation active." },
+              { speaker: "Host", text: "Recording on, moderation active." },
               { speaker: "Guest", text: "Knock queue cleared." },
             ],
           },
@@ -917,7 +917,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "calls-recap",
           label: "Recap",
           title: "Return to the signal.",
-          body: "Live captions and translation feed Infinity Dialog — ask what was decided without scrubbing an hour of video.",
+          body: "Live captions and translation feed Infinity Dialog, so you can ask what was decided without scrubbing an hour of video.",
           media: {
             kind: "promptBar",
             turns: [
@@ -936,7 +936,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "calls-followups",
           label: "Follow-ups",
           title: "Keep promises visible.",
-          body: "Post-call Spine writeback keeps action items attached to the conversation that created them — not lost in a separate notes app.",
+          body: "Post-call Spine writeback keeps action items attached to the conversation that created them, not lost in a separate notes app.",
           media: {
             kind: "image",
             src: "/product-hero/calls-move-after-call.webp",
@@ -948,7 +948,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "calls-sharing",
           label: "Sharing",
           title: "Share the right amount.",
-          body: "Send recap clips, transcript excerpts, or the full room context — scoped to who was in the call and what they are allowed to see.",
+          body: "Send recap clips, transcript excerpts, or the full room context, scoped to who was in the call and what they are allowed to see.",
           media: {
             kind: "image",
             src: "/product-hero/calls-room-deal.webp",
@@ -961,7 +961,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
     centerpiece: {
       eyebrow: "Calls",
       title: "Conversation with memory.",
-      body: "Calls gives live conversation a durable shape — crisp HD rooms, native reminders, and automatic Spine writeback so the best parts do not vanish when the room closes.",
+      body: "Calls gives live conversation a durable shape: crisp HD rooms, native reminders, and automatic Spine writeback so the best parts do not vanish when the room closes.",
       ctaLabel: "Download beta",
       ctaTo: TESTFLIGHT_JOIN_URL,
       items: [
@@ -1031,11 +1031,11 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
     reveal: {
       eyebrow: "Call memory",
       title: "Let the conversation open up.",
-      body: "A short recap expands into full transcript, captions, and Spine timeline entries — the same UI you get after every live room.",
+      body: "A short recap expands into full transcript, captions, and Spine timeline entries, the same UI you get after every live room.",
       media: {
         kind: "image",
         src: "/product-hero/calls.webp",
-        alt: "Calls hero — live rooms with memory.",
+        alt: "Calls hero: live rooms with memory.",
         objectPosition: "center center",
       },
     },
@@ -1048,42 +1048,42 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "messages-inbox",
           eyebrow: "Inbox",
           title: "One place\nfor every thread.",
-          body: "OO pinned at the top, customer stories, and E2EE DMs — tap a person and the full thread opens without hunting apps or channels.",
+          body: "OO pinned at the top, customer stories, and E2EE DMs. Tap a person and the full thread opens without hunting apps or channels.",
           media: { kind: "messagesHighlight", variant: "inbox" },
         },
         {
           id: "messages-e2ee",
           eyebrow: "Private",
           title: "Only you two\ncan read this.",
-          body: "Peer-to-peer encryption by default. Read receipts and link previews stay inside the thread — nothing aggregated server-side.",
+          body: "Direct messages are end-to-end encrypted by default. OO is on in chats and reads along so it can help; you can turn it off in Settings.",
           media: { kind: "messagesHighlight", variant: "e2ee" },
         },
         {
           id: "messages-oo",
           eyebrow: "OO",
           title: "Your agent\nin every chat.",
-          body: "@oo in any thread with suggestion pills — drafts, memory lookups, and module help without leaving the conversation.",
+          body: "@oo in any thread with suggestion pills: drafts, memory lookups, and module help without leaving the conversation.",
           media: { kind: "messagesHighlight", variant: "ooAgent" },
         },
         {
           id: "messages-mentions",
           eyebrow: "Mentions",
           title: "@people and @oo\nin one composer.",
-          body: "Typeahead for connections and your agent — loop someone in or ask OO to draft without breaking flow.",
+          body: "Typeahead for connections and OO. Loop someone in or ask OO to draft without breaking flow.",
           media: { kind: "messagesHighlight", variant: "mentions" },
         },
         {
           id: "messages-attachments",
           eyebrow: "Rich media",
           title: "GIFs, photos,\nand files.",
-          body: "GIF picker, resumable uploads, voice messages, and doc vault cards — rich attachments with previews in-thread.",
+          body: "GIF picker, voice messages, and doc vault cards: rich attachments with previews in-thread.",
           media: { kind: "messagesHighlight", variant: "attachments" },
         },
         {
           id: "messages-spine",
           eyebrow: "Spine",
           title: "Unified transcript\nacross calls and texts.",
-          body: "Messages and calls land on one Spine timeline — searchable, shared with Together, and ready for OO context.",
+          body: "Messages and calls land on one Spine timeline: searchable, shared with Together, and ready for OO context.",
           media: { kind: "messagesHighlight", variant: "spineLink" },
         },
       ],
@@ -1095,35 +1095,35 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "messages-threads",
           label: "Threads",
           title: "Threads stay readable.",
-          body: "Long-running DMs compress into the moments that need attention — Joki reactions, read receipts, and voice notes included.",
+          body: "Long-running DMs compress into the moments that need attention, with Joki reactions, read receipts, and voice notes included.",
           media: { kind: "messagesHighlight", variant: "inbox" },
         },
         {
           id: "messages-memory",
           label: "Memory",
           title: "Context comes back.",
-          body: "Unified transcript ties messages to calls and Spine — past details resurface when they explain the message in front of you.",
+          body: "Unified transcript ties messages to calls and Spine, so past details resurface when they explain the message in front of you.",
           media: { kind: "messagesHighlight", variant: "spineLink" },
         },
         {
           id: "messages-next",
           label: "OO",
           title: "Agent when you want it.",
-          body: "Suggestion pills, @oo mentions, and private agent threads — OO sees only what you allow, on-device first.",
+          body: "Suggestion pills, @oo mentions, and agent threads. OO reads along in your chats by default, and you can turn it off in Settings.",
           media: { kind: "messagesHighlight", variant: "ooAgent" },
         },
         {
           id: "messages-private",
           label: "Private",
           title: "Keep boundaries clear.",
-          body: "E2EE DMs with lock badges in-thread — personal conversations stay scoped to the devices that hold the keys.",
+          body: "E2EE DMs with lock badges in-thread. OO is a member of the chat and reads along unless you turn it off.",
           media: { kind: "messagesHighlight", variant: "e2ee" },
         },
         {
           id: "messages-compose",
           label: "Compose",
           title: "Rich attachments.",
-          body: "GIF picker, photo uploads, and doc vault cards in the composer — resumable uploads and link previews before you send.",
+          body: "GIF picker, photo uploads, and doc vault cards in the composer, with link previews before you send.",
           media: { kind: "messagesHighlight", variant: "attachments" },
         },
       ],
@@ -1131,7 +1131,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
     centerpiece: {
       eyebrow: "Texts",
       title: "Threads with memory.",
-      body: "Texts makes communication feel less scattered — E2EE DMs, @oo in-thread, and Spine writeback so every exchange keeps its human context.",
+      body: "Texts makes communication feel less scattered: E2EE DMs, @oo in-thread, and Spine writeback so every exchange keeps its human context.",
       ctaLabel: "Download beta",
       ctaTo: TESTFLIGHT_JOIN_URL,
       items: [
@@ -1164,7 +1164,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
     reveal: {
       eyebrow: "Thread reveal",
       title: "Let the context widen.",
-      body: "A single message opens into inbox history, OO suggestions, and Spine timeline entries — the same surfaces you get in the app.",
+      body: "A single message opens into inbox history, OO suggestions, and Spine timeline entries, the same surfaces you get in the app.",
       media: { kind: "messagesHighlight", variant: "mentions" },
     },
   },
@@ -1176,42 +1176,42 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "profile-identity",
           eyebrow: "Identity",
           title: "Your anchor.\nOO reads who you are.",
-          body: "Photo, display name, and @handle — identity you own, not lease. OO treats this row as your anchor: the first signal of who you are as a person, carried into every chat, call, and connection.",
+          body: "Photo, display name, and @handle: identity you own, not lease. OO treats this row as your anchor: the first signal of who you are as a person, carried into every chat, call, and connection.",
           media: { kind: "profileHighlight", variant: "identity" },
         },
         {
           id: "profile-biography",
           eyebrow: "Biography",
           title: "Your story,\nnot a character limit.",
-          body: "The biography pod holds the long-form you — links, references, tone, and context a 160-character bio could never carry. OO learns your voice from what you write here, so advice and replies sound like you, not a template.",
+          body: "The biography pod holds the long-form you: links, references, tone, and context a 160-character bio could never carry. OO learns your voice from what you write here, so advice and replies sound like you, not a template.",
           media: { kind: "profileHighlight", variant: "biography" },
         },
         {
           id: "profile-network",
           eyebrow: "Network",
           title: "Real connections.\nOO helps you navigate them.",
-          body: "The network strip shows people you actually know — mutual connections, not vanity metrics. OO uses your orbit to understand relationships: who to loop in, how to show up, and what context matters when you reach out.",
+          body: "The network strip shows people you actually know: mutual connections, not vanity metrics. OO uses your orbit to understand relationships: who to loop in, how to show up, and what context matters when you reach out.",
           media: { kind: "profileHighlight", variant: "network" },
         },
         {
           id: "profile-context",
           eyebrow: "Personality",
           title: "Profile feeds OO.\nSmarter, not generic.",
-          body: "Profile ties into Spine so OO remembers your personality, boundaries, interests, and rhythms. You are not reintroducing yourself in every surface — the identity layer compounds, and AI meets you as a person, not a blank prompt.",
+          body: "Profile ties into Spine so OO remembers your personality, boundaries, interests, and rhythms. You are not reintroducing yourself in every surface. The identity layer compounds, and OO meets you as a person, not a blank prompt.",
           media: { kind: "profileHighlight", variant: "personality" },
         },
         {
           id: "profile-customize",
           eyebrow: "Customize",
           title: "Make it feel\nlike home.",
-          body: "Wallpaper, status, interests, and which blurbs appear on your profile. Every choice teaches OO how you want to be seen — public, private, or shared with a smaller circle — without breaking Jokuh's visual language.",
+          body: "Wallpaper, status, interests, and which blurbs appear on your profile. Every choice teaches OO how you want to be seen (public, private, or shared with a smaller circle) without breaking Jokuh's visual language.",
           media: { kind: "profileHighlight", variant: "customize" },
         },
         {
           id: "profile-claim",
           eyebrow: "Claim",
           title: "Claim yours.\nOO starts learning.",
-          body: "Replace the placeholder with your name, your photo, and the people in your orbit. Download Jokuh, pick a handle, and your profile goes live — OO begins building context about who you are from day one.",
+          body: "Replace the placeholder with your name, your photo, and the people in your orbit. Download Jokuh, pick a handle, and your profile goes live. OO begins building context about who you are from day one.",
           media: { kind: "profileHighlight", variant: "claim" },
         },
       ],
@@ -1223,7 +1223,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "profile-biography-pod",
           label: "Biography",
           title: "The biography pod.",
-          body: "Write the long-form story behind your squircle — links, references, tone, and context cards visitors can actually read. Edit inline and reorder sections without rebuilding the page from scratch.",
+          body: "Write the long-form story behind your squircle: links, references, tone, and context cards visitors can actually read. Edit inline and reorder sections without rebuilding the page from scratch.",
           media: {
             kind: "image",
             src: "/story-art/story-office-focus.webp",
@@ -1235,7 +1235,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "profile-network-strip",
           label: "Network",
           title: "Your real orbit.",
-          body: "The network strip surfaces mutual connections — people you know, not follower counts. Connect and message from the same identity surface without sending visitors to another app.",
+          body: "The network strip surfaces mutual connections: people you know, not follower counts. Connect and message from the same identity surface without sending visitors to another app.",
           media: {
             kind: "image",
             src: "/story-art/story-office-collab.png",
@@ -1259,7 +1259,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "profile-spine-context",
           label: "Context",
           title: "Remembered across the OS.",
-          body: "Profile connects to Spine so agents and surfaces carry your identity forward — boundaries, relationships, and rhythms — without you repeating yourself in every conversation.",
+          body: "Profile connects to Spine so agents and surfaces carry your identity forward (boundaries, relationships, and rhythms) without you repeating yourself in every conversation.",
           media: {
             kind: "image",
             src: "/story-art/story-office-collab.png",
@@ -1271,7 +1271,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
     },
     centerpiece: {
       title: "Identity, your way.",
-      body: "Compose biography, network, and pods into one sovereign surface — then share a link that still feels personal.",
+      body: "Compose biography, network, and pods into one page, then share a link that still feels personal.",
       ctaLabel: "Claim yours",
       ctaTo: "/download?intent=identity",
       items: [
@@ -1323,7 +1323,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
     },
     reveal: {
       title: "A profile that grows with you.",
-      body: "Start with a name and a photo. Add biography, connections, blurbs, and pods as your story asks for more room — without rebuilding from scratch on every platform.",
+      body: "Start with a name and a photo. Add biography, connections, blurbs, and pods as your story asks for more room, without rebuilding from scratch on every platform.",
       media: {
         kind: "gradient",
         variant: "screen",

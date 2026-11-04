@@ -90,11 +90,11 @@ function E2eeHighlightMockup() {
             />
           </div>
           <p className="messages-highlight-visual__e2ee-note">
-            Only you and Maya can read this thread.
+            Sealed on your devices. OO reads along unless you turn it off.
           </p>
         </div>
       </div>
-      <OoContextChip>E2EE DMs. Keys stay on your devices.</OoContextChip>
+      <OoContextChip>E2EE direct messages, with OO in the chat.</OoContextChip>
     </div>
   );
 }
@@ -123,7 +123,7 @@ function OoAgentHighlightMockup({ active }: { active: boolean }) {
           </div>
         </div>
       </div>
-      <OoContextChip>@oo in any thread — suggestion pills when you need a nudge</OoContextChip>
+      <OoContextChip>@oo in any thread, with suggestion pills when you need a nudge</OoContextChip>
     </div>
   );
 }
@@ -173,7 +173,7 @@ function MentionsHighlightMockup({ active }: { active: boolean }) {
           </div>
         </div>
       </div>
-      <OoContextChip>@mentions and @oo — people and agent in one composer</OoContextChip>
+      <OoContextChip>@mentions and @oo: people and OO in one composer</OoContextChip>
     </div>
   );
 }
@@ -236,7 +236,7 @@ function SpineLinkHighlightMockup() {
         <div className="messages-highlight-visual__spine-chip">
           <span className="messages-highlight-visual__spine-chip-label">Spine · unified transcript</span>
           <p className="messages-highlight-visual__spine-chip-body">
-            Sterling close — message + call notes on one timeline
+            Sterling close: message + call notes on one timeline
           </p>
         </div>
       </div>

@@ -91,15 +91,15 @@ const PRODUCT_HERO_CTA: Record<ProductId, { label: string; action: string }> = {
 
 const PRODUCT_FAQ_SUMMARIES: Partial<Record<ProductId, string>> = {
   blurbs:
-    "Blurbs are Jokuh's native short-form unit: thoughts, links, snippets, and prompts captured in seconds and instantly searchable across your timeline.",
+    "Blurbs are Jokuh's native short-form unit: thoughts, links, snippets, and prompts captured in seconds and shared with the people you choose.",
   spine:
-    "Spine is Jokuh's long-term home for structured personal context: a year timeline with Today Brief, day planner (notes, tasks, reminders, files, memories), mood logging, Sky Lens, calendar and photo import, memory search, streaks, and automatic lifelogging from calls, captures, wallet, and more — synced local-first across your devices.",
+    "Spine is Jokuh's long-term home for structured personal context: a year timeline with Today Brief, day planner (notes, tasks, reminders, files, memories), mood logging, Sky Lens, calendar and photo import, memory search, streaks, and automatic lifelogging from calls, captures, wallet, and more, synced across your devices.",
   calls:
-    "Calls are end-to-end-encrypted HD voice and video native to Jokuh — live captions, translation, Infinity Dialog tier, guest knock queue, host recording and moderation, in-call reactions and chat, scheduled calls with invite-via-DM, and automatic post-call Spine transcript writeback.",
+    "Calls are HD voice and video native to Jokuh: live captions, translation, Infinity Dialog tier, guest knock queue, host recording and moderation, in-call reactions and chat, scheduled calls, and automatic post-call Spine transcript writeback. One-on-one calls between Jokuh accounts are end-to-end encrypted; group and Meet calls are not.",
   messages:
-    "Texts are E2EE peer-to-peer DMs with @mentions, @oo agent threads, suggestion pills, GIF picker, rich attachments with resumable uploads, voice messages, link previews, read receipts, Joki reactions, doc vault cards, and a unified Spine transcript shared with calls — your agent sees only what you allow, on-device first.",
+    "Texts are end-to-end encrypted DMs with @mentions, @oo agent threads, suggestion pills, GIF picker, rich attachments, voice messages, link previews, read receipts, Joki reactions, doc vault cards, and a unified Spine transcript shared with calls. OO is on in chats by default and reads along so it can help; you can turn it off in Settings.",
   profile:
-    "Profile is your sovereign identity surface: photo, @handle, biography pod, network strip, and composable pods you customize — tied to Spine so the rest of Jokuh remembers who you are.",
+    "Profile is your identity page: photo, @handle, biography pod, network strip, and composable pods you customize, tied to Spine so the rest of Jokuh remembers who you are.",
   vortex:
     "Vortex is the agent workspace where models work for you in parallel: researching, drafting, comparing, and synthesizing across your private memory layer.",
   passport:

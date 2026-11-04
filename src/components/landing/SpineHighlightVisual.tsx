@@ -111,7 +111,7 @@ function PlannerHighlight() {
           }
         />
       </div>
-      <OoContextChip>Notes, tasks, reminders, and files — per day</OoContextChip>
+      <OoContextChip>Notes, tasks, reminders, and files, per day</OoContextChip>
     </div>
   );
 }
@@ -135,7 +135,7 @@ function LifelogHighlight() {
       <div className="spine-highlight-visual__timeline-wrap">
         <SpineTimeline events={events} />
       </div>
-      <OoContextChip>Calendar, photos, and captures sync local-first</OoContextChip>
+      <OoContextChip>Calendar, photos, and captures land on the right day</OoContextChip>
     </div>
   );
 }

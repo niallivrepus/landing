@@ -47,11 +47,11 @@ function ProfileImmersiveShellInner() {
           <ProfilePodsDemo />
 
           <p className="mt-5 text-center font-sans text-[clamp(1.5rem,5vw,2.5rem)] md:mt-7 font-semibold tracking-[-0.02em] text-light-space light:text-zinc-950">
-            Your identity, your keys
+            Your identity, your page
           </p>
           <p className="mx-auto mt-2 max-w-[460px] text-center font-sans text-[15px] leading-relaxed text-white/55 light:text-zinc-600">
             Snap together pods for your music, photos, links and bookings.
-            <span className="max-md:hidden"> You sign in with a passkey that never leaves your device.</span>
+            <span className="max-md:hidden"> You sign in with a passkey, so there is no password to steal.</span>
           </p>
           <div className="mt-4 flex justify-center md:mt-6">
             <ClaimIdentityCta href="/download?intent=identity">Claim your identity</ClaimIdentityCta>
