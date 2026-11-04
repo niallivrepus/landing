@@ -70,8 +70,9 @@ export function SupportPage() {
                 Settings → Privacy on your device to confirm Jokuh has both.
               </li>
               <li>
-                <strong className="text-light-space light:text-zinc-950">OO (your private AI).</strong>{" "}
-                Optional. It can use context from your Spine and conversations you choose to include.
+                <strong className="text-light-space light:text-zinc-950">OO (the intelligence inside Jokuh).</strong>{" "}
+                On in chats by default; you can turn it off in Settings. It reads along in chats it is on in
+                and can use context from your Spine.
                 It can be wrong. Do not paste passwords or recovery codes into chat.
               </li>
               <li>
