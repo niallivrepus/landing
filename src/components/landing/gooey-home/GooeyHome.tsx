@@ -200,7 +200,7 @@ function GooFooter() {
         <div className="gh-footer__base">
           <p>© {new Date().getFullYear()} Jokuh</p>
           <div className="gh-footer__social">
-            <a href="https://x.com/jokuh" target="_blank" rel="noopener noreferrer">
+            <a href="https://x.com/J0KUH" target="_blank" rel="noopener noreferrer">
               X
             </a>
             <a href="https://www.youtube.com/@jokuh" target="_blank" rel="noopener noreferrer">
