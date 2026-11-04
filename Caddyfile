@@ -49,6 +49,14 @@
 			redir https://app.jokuh.com{uri} 308
 		}
 
+		# Single-item promise links `/p/<token>` (jokuh-live docs/meeting-promises.md): never indexed, never cached.
+		@promiseItem path /p/*
+		handle @promiseItem {
+			header X-Robots-Tag "noindex, nofollow"
+			header Referrer-Policy no-referrer
+			redir https://app.jokuh.com{uri} 302
+		}
+
 		handle {
 			try_files {path} /index.html
 			file_server

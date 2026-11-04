@@ -102,6 +102,11 @@
       "permanent": true
     },
     {
+      "source": "/p/:token",
+      "destination": "https://app.jokuh.com/p/:token",
+      "permanent": false
+    },
+    {
       "source": "/join/:path*",
       "destination": "https://app.jokuh.com/join/:path*",
       "permanent": true

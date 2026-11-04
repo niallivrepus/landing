@@ -73,6 +73,8 @@ type RedirectRule = {
   match: (path: string) => boolean;
   location: (path: string, search: string) => string;
   status?: number;
+  /** Adds `X-Robots-Tag: noindex, nofollow`, `Referrer-Policy: no-referrer` and `no-store` to the hop. */
+  noindex?: boolean;
 };
 
 /**
@@ -126,15 +128,28 @@ function buildRedirectRules(appOrigin: string): RedirectRule[] {
         path.startsWith("/peer/"),
       location: (path, search) => `${app}${path}${search}`,
     },
+    // Single-item promise links `jokuh.com/p/<token>` (jokuh-live `docs/meeting-promises.md`): one item for one
+    // person outside Jokuh, served by the app's public page. 302 (never cached), never indexed, and the token never
+    // rides a Referer. **Parity:** `services/www/Caddyfile` `@promiseItem` and `frontend/Caddyfile` in `jokuh-live`.
+    {
+      match: (path) => /^\/p\/[^/]+\/?$/.test(path),
+      location: (path, search) => `${app}${path}${search}`,
+      noindex: true,
+    },
   ];
 }
 
 
 /** 302/301/308 with security headers so HSTS applies on protocol/host hops too. */
-function redirect(res: ServerResponse, location: string, status = 302) {
+function redirect(res: ServerResponse, location: string, status = 302, noindex = false) {
   res.statusCode = status;
   res.setHeader("Location", location);
   applySecurityHeaders(res);
+  if (noindex) {
+    res.setHeader("X-Robots-Tag", "noindex, nofollow");
+    res.setHeader("Referrer-Policy", "no-referrer");
+    res.setHeader("Cache-Control", "no-store");
+  }
   res.end();
 }
 
@@ -410,7 +425,7 @@ export function createStaticMiddleware(options: {
 
     for (const rule of redirectRules) {
       if (rule.match(pathname)) {
-        redirect(resNode, rule.location(pathname, url.search), rule.status ?? 302);
+        redirect(resNode, rule.location(pathname, url.search), rule.status ?? 302, rule.noindex === true);
         return;
       }
     }
