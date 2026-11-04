@@ -2,6 +2,54 @@
   "firstWeekStart": "2025-06-02",
   "weeks": [
     {
+      "slug": "2026-w45",
+      "kind": "week",
+      "week": 75,
+      "start": "2026-11-02",
+      "end": "2026-11-08",
+      "publishedAt": "2026-11-08",
+      "headline": "Agents go social, OO always answers",
+      "dek": "Agents get a Social section with X and LinkedIn on the web, and OO no longer comes back empty. Meeting reminders get quieter, too.",
+      "items": [
+        {
+          "area": "Agents",
+          "title": "A Social section for your agents",
+          "body": "When you pick apps for an agent, X and LinkedIn now sit together in their own Social section. If an agent needs X, its card in OOpolis says Connect X, and one tap opens the sign in. Nothing posts until you tap Post.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Agents",
+          "title": "Connecting apps just works",
+          "body": "Connecting an app from the web now brings you straight back to Jokuh on the web. If an app can't be connected yet, you get a clear message instead of a dead page.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "OO",
+          "title": "OO always answers",
+          "body": "OO no longer comes back with an empty reply or a half finished one. If an answer stops partway, your other devices stop saying OO is still answering there.",
+          "platforms": [
+            "iOS",
+            "Mac",
+            "Web"
+          ]
+        },
+        {
+          "area": "Meetings",
+          "title": "One reminder per meeting",
+          "body": "You now get a single reminder before a meeting starts, not two in a row. The reminder email only goes to people who don't have the app yet.",
+          "platforms": [
+            "iOS",
+            "Mac",
+            "Web"
+          ]
+        }
+      ]
+    },
+    {
       "slug": "2026-w44",
       "kind": "week",
       "week": 74,

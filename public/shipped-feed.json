@@ -1,10 +1,59 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-02T01:05:20.338Z",
-  "totalCommits": 5688,
+  "generatedAt": "2026-11-04T21:22:36.870Z",
+  "totalCommits": 5863,
   "since": "2023-12-08",
   "url": "https://www.jokuh.com/shipped",
   "weeks": [
+    {
+      "slug": "2026-w45",
+      "week": 75,
+      "start": "2026-11-02",
+      "end": "2026-11-08",
+      "publishedAt": "2026-11-08",
+      "headline": "Agents go social, OO always answers",
+      "dek": "Agents get a Social section with X and LinkedIn on the web, and OO no longer comes back empty. Meeting reminders get quieter, too.",
+      "commits": 162,
+      "url": "https://www.jokuh.com/shipped/2026-w45",
+      "items": [
+        {
+          "area": "Agents",
+          "title": "A Social section for your agents",
+          "body": "When you pick apps for an agent, X and LinkedIn now sit together in their own Social section. If an agent needs X, its card in OOpolis says Connect X, and one tap opens the sign in. Nothing posts until you tap Post.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Agents",
+          "title": "Connecting apps just works",
+          "body": "Connecting an app from the web now brings you straight back to Jokuh on the web. If an app can't be connected yet, you get a clear message instead of a dead page.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "OO",
+          "title": "OO always answers",
+          "body": "OO no longer comes back with an empty reply or a half finished one. If an answer stops partway, your other devices stop saying OO is still answering there.",
+          "platforms": [
+            "iOS",
+            "Mac",
+            "Web"
+          ]
+        },
+        {
+          "area": "Meetings",
+          "title": "One reminder per meeting",
+          "body": "You now get a single reminder before a meeting starts, not two in a row. The reminder email only goes to people who don't have the app yet.",
+          "platforms": [
+            "iOS",
+            "Mac",
+            "Web"
+          ]
+        }
+      ]
+    },
     {
       "slug": "2026-w44",
       "week": 74,
@@ -13,7 +62,7 @@
       "publishedAt": "2026-11-01",
       "headline": "OO does it, mail sorts itself",
       "dek": "Ask OO to do something and it does it, waiting for your tap before anything goes out. Mail now groups by person and tells you what needs you.",
-      "commits": 237,
+      "commits": 250,
       "url": "https://www.jokuh.com/shipped/2026-w44",
       "items": [
         {
@@ -738,61 +787,6 @@
           "area": "Wallet",
           "title": "A cleaner wallet",
           "body": "A new wallet header and simpler token rows.",
-          "platforms": [
-            "iOS",
-            "Mac"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "2026-w31",
-      "week": 61,
-      "start": "2026-07-27",
-      "end": "2026-08-02",
-      "publishedAt": "2026-08-02",
-      "headline": "Blurbs on your profile",
-      "dek": "Your blurbs get a home on your ID, and OO learns to look after the people and pets in your life.",
-      "commits": 25,
-      "url": "https://www.jokuh.com/shipped/2026-w31",
-      "items": [
-        {
-          "area": "Blurbs",
-          "title": "A Blurbs pod for your profile",
-          "body": "A chat-bubble thumbnail with little floaters, and a sheet with your latest blurbs.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web",
-            "Android"
-          ]
-        },
-        {
-          "area": "Blurbs",
-          "title": "A rainbow identity",
-          "body": "Blurbs gets its own dark-rainbow look, with a bit of game to it.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web",
-            "Android"
-          ]
-        },
-        {
-          "area": "OO",
-          "title": "Pet care, partners and a daily check-in",
-          "body": "OO can help with pet care, there's a new bond for partners, and Spine asks how your day went.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web",
-            "Android"
-          ]
-        },
-        {
-          "area": "Spine",
-          "title": "Months open where you stop",
-          "body": "Scroll Spine and the month you settle on opens by itself.",
           "platforms": [
             "iOS",
             "Mac"
