@@ -1282,7 +1282,7 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
             </span>
             <strong className="gds-score">
               <N b={DB.arcade!} a={0.4} d={1.2} from={2} to={3} />
-              <span>–</span>2
+              <span>-</span>2
             </strong>
             <span>
               <Face name="leo" size={56} ring />

@@ -16,7 +16,7 @@ import { SiteLink } from "../../SiteLink";
 import "../../../styles/gooey-home.css";
 
 export const GOOEY_HOME_VALUE_LINE =
-  "Calls, texts, your memories and your money, in one private app. OO, your own AI, helps with all of it.";
+  "Calls, texts, your memories and your money, in one private app. OO, the intelligence inside Jokuh, helps with all of it.";
 
 /** Adds `is-in` to `.gh-reveal` children as they enter (one observer for the page). Reduce Motion: shown at once (CSS). */
 function useReveal(root: React.RefObject<HTMLElement | null>) {
@@ -128,8 +128,8 @@ function FeatureSection({ f, index, scheme }: { f: GooFeature; index: number; sc
 const TRUST = [
   {
     icon: <Lock size={20} strokeWidth={1.8} aria-hidden />,
-    title: "End-to-end encrypted messages",
-    body: "Direct and group chats are sealed from the first message. Only the people in the chat can read them.",
+    title: "End-to-end encrypted direct messages",
+    body: "Direct messages are sealed on your device. OO is on in chats by default and reads along so it can help; you can turn it off in Settings.",
   },
   {
     icon: <Fingerprint size={20} strokeWidth={1.8} aria-hidden />,
@@ -139,7 +139,7 @@ const TRUST = [
   {
     icon: <ShieldCheck size={20} strokeWidth={1.8} aria-hidden />,
     title: "A privacy-first wallet",
-    body: "Zcash and Monero come first, and your private balance stays hidden until you choose to see it.",
+    body: "Zcash comes first, and your private balance stays hidden until you choose to see it.",
   },
 ];
 
@@ -263,7 +263,7 @@ export function GooeyHome() {
           ))}
         </div>
         <p className="gh-trust__fine gh-reveal">
-          End-to-end encryption covers direct and group messages. See exactly what is and isn't covered on our{" "}
+          End-to-end encryption covers direct messages. Group calls and Meet calls are not end-to-end encrypted. See exactly what is and isn't covered on our{" "}
           <SiteLink href="/security">security</SiteLink> and <SiteLink href="/privacy">privacy</SiteLink> pages.
         </p>
       </section>

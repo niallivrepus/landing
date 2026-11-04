@@ -1,7 +1,7 @@
 /**
  * **Purpose:** Copy + screen sources for the Gooey homepage feature sections.
- * **Claims (keep accurate, same rules as `data/defense.ts`):** E2EE covers direct and group messages only (no claim
- * for calls, Mail or Spine); wallet copy names only coins the wallet shows; agents "ask before they act" = the
+ * **Claims (keep accurate, same rules as `data/defense.ts`):** E2EE is claimed for direct messages only, and OO reads
+ * along in DMs (no claim for group/Meet calls, Mail or Spine); wallet copy names only coins that work today (no Monero); agents "ask before they act" = the
  * Agents inbox approvals.
  * **Screens:** every frame is the app's own Gooey web component rendered on demo fixtures — the jokuh-live Goo Lab
  * "Goo" views (`/gooey/labs/<lab>`, dev server, `?canvasDevUnlock=1`), captured by `scripts/capture-goo-lab.mjs`
@@ -51,8 +51,8 @@ export const GOO_FEATURES: GooFeature[] = [
     corner: "Text",
     accent: "#ff4f9a",
     title: "Messages, sealed.",
-    body: "Chat with one person or a whole group. Messages are end-to-end encrypted from the first one, and a live call shows up right in the chat with a Join button.",
-    points: ["End-to-end encrypted", "Voice notes and photos", "Join a call from the chat"],
+    body: "Chat with one person or a whole group. Direct messages are end-to-end encrypted, OO reads along so it can help, and a live call shows up right in the chat with a Join button.",
+    points: ["Encrypted direct messages", "Voice notes and photos", "Join a call from the chat"],
     shots: [{ name: "text-call", alt: "A chat with Malik: three messages and a live call card with a green Join button" }],
     learnMore: { href: "/messages", label: "More about Text" },
   },
@@ -82,7 +82,7 @@ export const GOO_FEATURES: GooFeature[] = [
     corner: "Wallet",
     accent: "#21dc11",
     title: "Money, privately.",
-    body: "A privacy-first wallet with Zcash and Monero up front, plus Bitcoin, Solana, Avalanche and USDC. Your private balance stays frosted until you wipe it.",
+    body: "A privacy-first wallet with Zcash up front, plus Bitcoin, Solana, Avalanche and USDC. Your private balance stays frosted until you wipe it.",
     points: ["Private balance", "Pay and receive", "Swap in a few taps"],
     shots: [
       { name: "wallet-home", alt: "The Gooey wallet: total balance with a live chart, Pay, Receive, Swap and Fuel, a frosted private balance and a list of coins" },
@@ -95,8 +95,8 @@ export const GOO_FEATURES: GooFeature[] = [
     corner: "OO",
     accent: "#9dff2a",
     title: "OO, and a city of helpers.",
-    body: "OO is your own AI. It remembers what matters across your calls, chats and files without giving that context to anyone else. In OOpolis, your agents take on tasks and ask you before they act.",
-    points: ["Your own AI", "Agents that ask first", "Works with the apps you use"],
+    body: "OO is the intelligence inside Jokuh. It remembers what matters across your calls, chats and files, so you never start from zero. In OOpolis, your agents take on tasks and ask you before they act.",
+    points: ["Remembers for you", "Agents that ask first", "Works with the apps you use"],
     shots: [{ name: "agents-city", alt: "OOpolis, live: Queen OO hands out tasks and baby OOs walk to Spine, Text, Wallet, Calls, Flights and Calendar, then pop what they finished" }],
     live: "oopolis",
     learnMore: { href: "/agents", label: "More about agents" },
