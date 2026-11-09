@@ -7,12 +7,12 @@
     <atom:link href="https://www.jokuh.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>Latest Jokuh newsroom articles and stories.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 04 Nov 2026 21:22:36 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 09 Nov 2026 01:07:54 GMT</lastBuildDate>
     <item>
-      <title>Week 75: Agents go social, OO always answers</title>
+      <title>Week 75: OO keeps your promises</title>
       <link>https://www.jokuh.com/shipped/2026-w45</link>
       <guid isPermaLink="true">https://www.jokuh.com/shipped/2026-w45</guid>
-      <description>Agents get a Social section with X and LinkedIn on the web, and OO no longer comes back empty. Meeting reminders get quieter, too.</description>
+      <description>OO now keeps track of what was promised in calls and chats, and on the web you can hand a job to Queen OO. Notifications get quieter, too.</description>
       <category>Shipped</category>
       <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
     </item>
