@@ -56,7 +56,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
     title: "Calls",
     summary: "Talk freely. Truly private.",
     body: [
-      "HD voice and video native to Jokuh — deal rooms, live captions, translation, guest knock queues, host recording, and in-call reactions. Every room is end-to-end encrypted.",
+      "HD voice and video native to Jokuh: deal rooms, live captions, translation, guest knock queues, host recording, and in-call reactions. Every room is private to your account.",
       "Infinity Dialog tier lets you ask from call context: who decided what, what you owe, and what happens next — without replaying an hour of video.",
       "When the room ends, OO writes transcript, action items, and follow-up drafts back to your Spine timeline. Schedule from a DM, invite via thread, and show up on time with native reminders.",
     ],
@@ -64,7 +64,7 @@ export const PRODUCTS: Record<ProductId, Product> = {
   messages: {
     id: "messages",
     title: "Texts",
-    summary: "Messages only you two can see. Private. Actually private.",
+    summary: "Messages sealed on your device. OO reads along unless you turn it off.",
     body: [
       "E2EE DMs with read receipts, link previews, voice messages, and rich attachments — GIF picker, resumable uploads, and doc vault cards in-thread.",
       "@mentions and @oo in one composer: loop people in, tap suggestion pills, and let your private agent draft without leaving the chat.",

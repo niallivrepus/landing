@@ -31,7 +31,7 @@ export const DEFENSE_HERO = {
   eyebrow: "Defense",
   title: "Defense technology for free people",
   subtitle:
-    "Jokuh is a secure communications and identity platform with a private AI workspace: end-to-end encrypted messages, voice and video calls, and phishing-resistant passkey sign-in, in one app on the devices people already carry.",
+    "Jokuh is a secure communications and identity platform with a private workspace and OO intelligence: end-to-end encrypted messages, voice and video calls private to your account, and phishing-resistant passkey sign-in, in one app on the devices people already carry.",
   primary: { label: "Talk to our team", href: "/support" },
   secondary: { label: "Read our security approach", href: "/security" },
 } as const;
@@ -45,7 +45,7 @@ export const DEFENSE_SOLUTION = {
   },
   solution: {
     label: "Our solution",
-    body: "One app that combines encrypted messaging and calling, an identity backed by keys on the user's device, and a private workspace with an AI assistant, all behind a single passkey sign-in. Direct and group messages are encrypted on the sender's device and opened on the devices in the chat. OO, on in chats by default, can read the chats it is in unless you turn it off.",
+    body: "One app that combines sealed messaging, calls private to your account, and a private workspace with OO intelligence, all behind a single passkey sign-in. Direct and group messages are encrypted on the sender's device and opened on the devices in the chat. OO, on in chats by default, can read the chats it is in unless you turn it off.",
   },
 } as const;
 
@@ -59,7 +59,7 @@ export const DEFENSE_USE_CASES = {
     {
       id: "team-coordination",
       title: "Secure team coordination",
-      body: "Encrypted group messages and calls for distributed teams, on personal or issued phones and laptops.",
+      body: "Sealed group messages and private calls for distributed teams, on personal or issued phones and laptops.",
     },
     {
       id: "phishing-resistant-identity",
@@ -97,8 +97,8 @@ export const DEFENSE_PRINCIPLES: DefensePrinciple[] = [
   {
     id: "keys-on-device",
     icon: "key",
-    title: "Keys stay on your device",
-    body: "You sign in with a passkey that stays on your device, so there is no password to phish. Your identity key stays on your device.",
+    title: "Passkey sign-in",
+    body: "You sign in with a passkey that stays on your device, so there is no password to phish.",
   },
   {
     id: "speech-not-altered",
@@ -121,9 +121,8 @@ export const DEFENSE_BUILT_TODAY = {
     "End-to-end encrypted direct and group messages.",
     "Voice and video calls.",
     "Passkey sign-in. No passwords to phish, and the passkey stays on your device.",
-    "An identity key that stays on your device.",
-    "Spine, a private timeline and workspace for you and your AI.",
-    "OO, an assistant that works only with the context you choose to share. It runs on third-party cloud models today.",
+    "Spine, a private timeline and workspace for you and OO. Private to your account, not end-to-end encrypted.",
+    "OO, intelligence that reads the chats it's in, unless you turn it off, and the context you share. It runs on third-party cloud models today.",
     "Native apps for iPhone, iPad, Mac, Android, and the web.",
     "Report and block tools to keep communities safe.",
   ],
@@ -181,7 +180,7 @@ export const DEFENSE_SYSTEM_NODES: Record<DefenseNodeId, { label: string; sub: s
   calls: { label: "Calls", sub: "Voice and video" },
   spine: { label: "Spine", sub: "Shared memory" },
   docs: { label: "Docs", sub: "Lives in Spine" },
-  oo: { label: "OO", sub: "AI assistant" },
+  oo: { label: "OO", sub: "Intelligence" },
   bubbles: { label: "Bubbles", sub: "Teams and huddles" },
 };
 
@@ -500,13 +499,13 @@ export const DEFENSE_MAP = {
   } satisfies Record<DefenseMapBoundary, string>,
   statusLabels: { built: "Built today", roadmap: "On our roadmap" } satisfies Record<DefenseMapStatus, string>,
   nodes: [
-    { id: "identity", label: "Identity", sub: "Passkey on device", status: "built", boundary: "sealed", body: "Sign in with a passkey that stays on your device. Your identity key stays on your device.", fit: "Phishing-resistant sign-in for teams that can't afford shared passwords.", surface: "signin", x: 50, y: 46, energy: "var(--color-purple-4, #9327ff)" },
+    { id: "identity", label: "Identity", sub: "Passkey on device", status: "built", boundary: "sealed", body: "Sign in with a passkey that stays on your device.", fit: "Phishing-resistant sign-in for teams that can't afford shared passwords.", surface: "signin", x: 50, y: 46, energy: "var(--color-purple-4, #9327ff)" },
     { id: "messages", label: "Messages", sub: "End-to-end encrypted", status: "built", boundary: "sealed", body: "Direct and group messages are encrypted on the sender's device and opened on the recipient's. OO can read the chats it is in unless you turn it off.", fit: "Encrypted coordination for distributed teams.", surface: "texts", x: 50, y: 12, energy: "var(--color-red-4, #ff0700)" },
     { id: "calls", label: "Calls", sub: "Voice and video", status: "built", boundary: "neutral", body: "Voice and video calls start from the roster and connect through a real-time media provider. We make no end-to-end encryption claim for calls.", fit: "One-tap reach to the person you need.", surface: "calls", x: 14, y: 36, energy: "var(--color-green-4, #21dc11)" },
     { id: "bubbles", label: "Bubbles", sub: "Teams and huddles", status: "built", boundary: "account", body: "A space for a team, with a huddle for each part of the work and a view of who's live in voice.", fit: "A working space a team can stand up in minutes.", surface: "drawer", x: 16, y: 72, energy: "#2c81ff" },
     { id: "spine", label: "Spine", sub: "Shared memory", status: "built", boundary: "account", body: "A private timeline for the day. Spine is private to the account and stored on our servers; it is not end-to-end encrypted.", fit: "One record of what happened, in order.", surface: "spine", x: 86, y: 36, energy: "var(--color-yellow-4, #ffb800)" },
     { id: "docs", label: "Docs", sub: "Lives in Spine", status: "built", boundary: "account", body: "Briefings and notes written in Docs live on the Spine day. Private to the account, not end-to-end encrypted.", fit: "Handover briefings and running logs that stay attached to the day.", surface: "docs", x: 84, y: 72, energy: "#ff4d00" },
-    { id: "oo", label: "OO", sub: "AI assistant", status: "built", boundary: "ai", body: "An assistant that works only with the context you choose to share. It runs on third-party cloud AI models today.", fit: "A private workspace assistant. Not for classified or controlled information today.", surface: "oo", x: 50, y: 80, energy: "#8c73ff" },
+    { id: "oo", label: "OO", sub: "Intelligence", status: "built", boundary: "ai", body: "Intelligence that reads the chats it's in, unless you turn it off, and the context you share. It runs on third-party cloud models today.", fit: "Intelligence for a private workspace. Not for classified or controlled information today.", surface: "oo", x: 50, y: 80, energy: "#8c73ff" },
     { id: "deploy", label: "Self-hosted", sub: "Dedicated deployment", status: "roadmap", boundary: "roadmap", body: "Not available yet. We're building toward deployments an organization can run on infrastructure it controls.", fit: "For programs that need to keep infrastructure in their own hands.", x: 28, y: 92, energy: "var(--color-blue-4, #0066ff)" },
     { id: "usonly", label: "US-only", sub: "Data processing", status: "roadmap", boundary: "roadmap", body: "Not available yet. We're building toward an option that keeps data processing inside the United States.", fit: "For programs with data-residency requirements.", x: 72, y: 92, energy: "var(--color-blue-4, #0066ff)" },
   ] satisfies DefenseMapNode[],

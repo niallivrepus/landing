@@ -93,11 +93,11 @@ const PRODUCT_FAQ_SUMMARIES: Partial<Record<ProductId, string>> = {
   blurbs:
     "Blurbs are Jokuh's native short-form unit: thoughts, links, snippets, and prompts captured in seconds and instantly searchable across your timeline.",
   spine:
-    "Spine is Jokuh's long-term home for structured personal context: a year timeline with Today Brief, day planner (notes, tasks, reminders, files, memories), mood logging, Sky Lens, calendar and photo import, memory search, streaks, and automatic lifelogging from calls, captures, wallet, and more — synced local-first across your devices.",
+    "Spine is Jokuh's long-term home for structured personal context: a year timeline with Today Brief, day planner (notes, tasks, reminders, files, memories), mood logging, Sky Lens, calendar and photo import, memory search, streaks, and automatic lifelogging from calls, captures, wallet, and more, synced across your devices.",
   calls:
-    "Calls are end-to-end-encrypted HD voice and video native to Jokuh — live captions, translation, Infinity Dialog tier, guest knock queue, host recording and moderation, in-call reactions and chat, scheduled calls with invite-via-DM, and automatic post-call Spine transcript writeback.",
+    "Calls are HD voice and video native to Jokuh, private to your account: live captions, translation, Infinity Dialog tier, guest knock queue, host recording and moderation, in-call reactions and chat, scheduled calls with invite-via-DM, and automatic post-call Spine transcript writeback.",
   messages:
-    "Texts are E2EE peer-to-peer DMs with @mentions, @oo agent threads, suggestion pills, GIF picker, rich attachments with resumable uploads, voice messages, link previews, read receipts, Joki reactions, doc vault cards, and a unified Spine transcript shared with calls — your agent sees only what you allow, on-device first.",
+    "Texts are sealed DMs with @mentions, @oo agent threads, suggestion pills, GIF picker, rich attachments with resumable uploads, voice messages, link previews, read receipts, Joki reactions, doc vault cards, and a unified Spine transcript shared with calls. OO reads the chats it's in unless you turn it off.",
   profile:
     "Profile is your sovereign identity surface: photo, @handle, biography pod, network strip, and composable pods you customize — tied to Spine so the rest of Jokuh remembers who you are.",
   vortex:
@@ -105,7 +105,7 @@ const PRODUCT_FAQ_SUMMARIES: Partial<Record<ProductId, string>> = {
   passport:
     "Passport is your portable, cryptographically verifiable identity for Jokuh and the wider network: prove who you are without handing over your data.",
   realms:
-    "Realms are private communities and shared spaces inside Jokuh, encrypted by default, with their own agents, memory, and economy.",
+    "Realms are private communities and shared spaces inside Jokuh, with their own agents, memory, and economy.",
   orb:
     "Orb is Jokuh's wallet and settlement layer: native multi-chain custody, payments, and on-chain actions executed by agents you authorize.",
 };
@@ -181,11 +181,11 @@ export function ProductPage({ productId }: { productId: ProductId }) {
             },
             {
               question: "What platforms are supported?",
-              answer: "iOS today via TestFlight, with macOS and additional platforms on the roadmap. Because Jokuh is local-first, your data and identity travel with you across every platform we ship.",
+              answer: "iOS today via TestFlight, with macOS and additional platforms on the roadmap. Your account, data and identity travel with you across every platform we ship.",
             },
             {
               question: "How does Jokuh handle my data?",
-              answer: `Your ${product.title} data is local-first and encrypted on your device. Jokuh doesn't aggregate it server-side, and you hold the keys. Peer sync is opt-in, model calls run on data you explicitly authorize, and nothing is sold or fed into ad systems.`,
+              answer: `1:1 and group messages are sealed; OO reads chats it's in; calls, Spine and Docs are private to your account. Nothing is sold or fed into ad systems.`,
             },
           ]}
         />

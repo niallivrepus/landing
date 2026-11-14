@@ -223,7 +223,7 @@ const CURATED: SiteArticleHit[] = [
   {
     href: "/defense",
     title: "Defense",
-    snippet: "Defense technology for free people. Encrypted messages, an identity you control, and a private workspace for you and your AI.",
+    snippet: "Defense technology for free people. Sealed messages, passkey sign-in, and a private workspace for you and OO.",
     meta: "Company",
     external: false,
   },

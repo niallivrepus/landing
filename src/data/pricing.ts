@@ -17,9 +17,9 @@ export const PRICING_CARDS = [
     price: "Free",
     detail: "While we are in beta",
     points: [
-      "Your handle, keys, and identity on your machine",
+      "Your handle and identity, with passkey sign-in",
       "Texts, Calls, Spine, Blurbs, and OO on the devices we ship",
-      "End-to-end encryption by default — we do not sell your data",
+      "Sealed messages by default. We do not sell your data",
     ],
     cta: { label: "Get started", href: "/" },
   },

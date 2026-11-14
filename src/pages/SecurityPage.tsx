@@ -35,10 +35,10 @@ export function SecurityPage() {
       <section id="keys">
         <h2>Sign-in and keys</h2>
         <p>
-          You sign in with a passkey, using Face ID, Touch ID or your device passcode. Your identity key stays on your
-          device, so there is no password to steal or phish.
+          You sign in with a passkey, using Face ID, Touch ID or your device passcode, so there is no password to steal
+          or phish.
         </p>
-        <p>The keys that unlock your messages are kept on your devices.</p>
+        <p>Messages are opened on the devices in the chat, and by OO in the chats it&apos;s in.</p>
       </section>
 
       <section id="encrypted">
@@ -65,8 +65,8 @@ export function SecurityPage() {
       <section id="oo-answers">
         <h2>Where OO&apos;s answers come from</h2>
         <p>
-          OO&apos;s main models are open models that run inside secure hardware enclaves (TEEs). When those aren&apos;t
-          available, a backup provider may answer instead. A few features use other model providers, for example to make
+          OO&apos;s main models are open models, set up to run inside secure hardware enclaves (TEEs) when that service is
+          available. When it isn&apos;t, a backup provider that does not use enclaves answers instead. A few features use other model providers, for example to make
           your profile portrait. The <SiteLink href="/privacy#ai-features">Privacy Policy</SiteLink> lists them.
         </p>
       </section>

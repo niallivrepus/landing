@@ -12,8 +12,8 @@ export function LandingEditorialSection() {
           Today&apos;s AI runs on you. Jokuh runs for you.
         </h2>
         <p className="mt-6 text-[15px] leading-relaxed text-light-space/70 light:text-zinc-600 md:text-base">
-          Most AI products log and retain what you tell them. Jokuh is built the other way: content encrypted,
-          keys scoped to you, and access designed to be verified, not assumed.
+          Most AI products log and retain what you tell them. Jokuh says plainly what it does: 1:1 and group
+          messages are sealed; OO reads chats it&apos;s in; calls, Spine and Docs are private to your account.
         </p>
       </div>
     </section>

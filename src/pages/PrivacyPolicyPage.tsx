@@ -191,8 +191,8 @@ export function PrivacyPolicyPage() {
         </p>
         <p>
           OO’s main models are open-weight models hosted by Chutes, which runs them inside secure
-          hardware enclaves (TEEs) on the Bittensor network. When those are unavailable, requests
-          may go to backup providers that do not use enclaves. Other features use model providers
+          hardware enclaves (TEEs) on the Bittensor network. When those are unavailable or not in use,
+          requests go to backup providers that do not use enclaves. Other features use model providers
           reached through OpenRouter (which may route to vendors such as Anthropic) and OpenAI
           (for example, for portraits).
         </p>

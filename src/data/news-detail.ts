@@ -126,7 +126,7 @@ const NEWSROOM_BRIEF_BY_SLUG: Record<
     ],
     bodyTitle: "What we are showing",
     bodyParagraphs: [
-      "The Miami sessions will walk through three demonstrations. First, **Spine**, encrypted personal memory, with keys held by the user and computation verified through the Trusted Execution Environment, Zero-Knowledge Proofs, and Fully Homomorphic Encryption layer. Second, **Sigil**, the living digital identity object surfaced through Profile. Third, the **ARC Terminal**, the desktop interface where Sidekick executes on the user's behalf with scoped permissions and reviewable audit trails.",
+      "The Miami sessions will walk through three demonstrations. First, **Spine**, personal memory that is private to your account. Second, **Sigil**, the living digital identity object surfaced through Profile. Third, the **ARC Terminal**, the desktop interface where Sidekick executes on the user's behalf with scoped permissions and reviewable audit trails.",
       "We will also be running closed-door briefings on the agent runtime architecture, the wallet settlement layer, and the marketplace for agents, themes, and identities. These sessions are by request only.",
       "\"Consensus is where serious builders show their hand,\" said **Sean Rock**, Founder & CEO. \"We are not going to Miami to pitch a vision. We are going to demonstrate that the math works, that the product runs, and that sovereign agentic computing is not a thesis anymore, it is a thing you can install.\"",
       "Investors, partners, and press attending Consensus 2026 in Miami can request a slot via sean@sierri.com. Slots are limited and will be assigned by relevance to the round, the integration, or the story.",
@@ -137,12 +137,12 @@ const NEWSROOM_BRIEF_BY_SLUG: Record<
   "backing-redbeard-denarii": {
     subtitle: "Two operators with a long view on Web3 infrastructure are now on the cap table.",
     introParagraphs: [
-      "Jokuh has confirmed institutional backing from **Red Beard Ventures** and **Denarii Labs**. Both firms have invested into the company building the Sovereign Agentic Operating System, a private, local-first runtime for memory, identity, and agent workflows on mobile, desktop, and the SDK.",
-      "The backing follows months of technical diligence on the Spine memory layer, the agent runtime, and the privacy stack, Trusted Execution Environment, end-to-end encryption between identities, Zero-Knowledge Proofs verifying computation, and Fully Homomorphic Encryption for data in untrusted environments. Encryption keys are held by the user. The company cannot read user data. That is a design constraint, not a marketing line.",
+      "Jokuh has confirmed institutional backing from **Red Beard Ventures** and **Denarii Labs**. Both firms have invested into the company building the Sovereign Agentic Operating System, a private runtime for memory, identity, and agent workflows on mobile, desktop, and the SDK.",
+      "The backing follows months of technical diligence on the Spine memory layer, the agent runtime, and the privacy stack: 1:1 and group messages are sealed; OO reads chats it's in; calls, Spine and Docs are private to your account.",
     ],
     bodyTitle: "Why these two",
     bodyParagraphs: [
-      "Red Beard Ventures and Denarii Labs are not generalist tourists. They have stayed close to operators across multiple Web3 cycles and they invest where the architecture is doing the work. Jokuh is in the same posture. We are not asking the market to take privacy on faith. The math is auditable, and the surfaces, Spine, Blurbs, Calls, Messages, Profile, are designed so that the user, not the platform, holds the keys.",
+      "Red Beard Ventures and Denarii Labs are not generalist tourists. They have stayed close to operators across multiple Web3 cycles and they invest where the architecture is doing the work. Jokuh is in the same posture. We are not asking the market to take privacy on faith. Our Security page says plainly what is sealed and what is private to your account.",
       "\"We took the meeting because the architecture is real,\" said a representative familiar with the diligence process. **Sean Rock**, Founder & CEO of Jokuh, added: \"Red Beard and Denarii were not buying a deck. They reviewed the runtime, the encryption stack, and the live MVP in TestFlight. The backing reflects what is already shipping, not what we are promising.\"",
       "Capital from this backing supports continued engineering across the live MVP in TestFlight, the ARC Terminal desktop interface, the Chrome capture plugin, and the marketplace surface for agents, themes, and identities. It also supports security work and audit prep ahead of broader public availability.",
       "Jokuh, operating company, is structured to be insulated from token and accelerator obligations. Investors deal with Jokuh.",
@@ -151,16 +151,16 @@ const NEWSROOM_BRIEF_BY_SLUG: Record<
     ],
   },
   "spine-ships-testflight": {
-    subtitle: "The encrypted memory layer at the core of Jokuh is now in the hands of active users.",
+    subtitle: "The personal memory layer at the core of Jokuh is now in the hands of active users.",
     introParagraphs: [
-      "Spine, Jokuh's encrypted personal memory and storage layer, is now live for active TestFlight users on iOS. Spine is the substrate beneath every other surface in the Sovereign Agentic Operating System: Blurbs are scoped from it, Calls and Messages sync into it, Sidekick reads from it under user-granted permission, and Sigil is anchored to it. If Jokuh is the operating system, Spine is the disk.",
+      "Spine, Jokuh's personal memory and storage layer, is now live for active TestFlight users on iOS. Spine is the substrate beneath every other surface in the Sovereign Agentic Operating System: Blurbs are scoped from it, Calls and Messages sync into it, Sidekick reads from it under user-granted permission, and Sigil is anchored to it. If Jokuh is the operating system, Spine is the disk.",
     ],
     bodyTitle: "What ships",
     bodyParagraphs: [
-      "This release puts the full privacy stack into production for early-access users: **Trusted Execution Environment (TEE)** at the core of computation; **end-to-end encryption** between identities, with no server-side break-glass; **Zero-Knowledge Proofs** verifying that computation ran as specified; **Fully Homomorphic Encryption** protecting data in untrusted environments; and **user-held keys**. Jokuh the company cannot read user data. The math holds whether you trust us or not.",
-      "Spine integrates with the Chrome capture plugin so meeting transcripts flow into the Knowledge Pool without ever transiting an unencrypted store. From there, Blurbs are generated against the user's own corpus, scoped, attributable, and revocable.",
-      "Spine reframes what \"memory\" means inside an AI workspace. Most products treat your conversation history as their inventory. Jokuh treats it as your property. Active users in TestFlight can already feel the difference: continuity across surfaces, recall without leakage, and a Knowledge Pool that grows on the device, not in a vendor's training pipeline.",
-      "\"Spine is the part of Jokuh that decides whether the rest of the product is honest,\" said **Hyke Vlas**, Web3 / AI Lead and UX/UI. \"We designed it so that the moment a user opens Calls, runs a Blurb, or hands a task to Sidekick, the trust contract is already settled in cryptography, not in a privacy policy. The interface is quiet. The architecture is the loud part.\"",
+      "This release brings Spine to early-access users. Spine is private to your account and stored on our servers. It is not end-to-end encrypted, and we say so plainly.",
+      "Spine integrates with the browser capture plugin so meeting transcripts flow into the Knowledge Pool. From there, Blurbs are generated against the user's own corpus, scoped, attributable, and revocable.",
+      "Spine reframes what \"memory\" means inside an AI workspace. Most products treat your conversation history as their inventory. Jokuh treats it as your property. Active users in TestFlight can already feel the difference: continuity across surfaces, recall across surfaces, and a Knowledge Pool that is private to your account.",
+      "\"Spine is the part of Jokuh that decides whether the rest of the product is honest,\" said **Hyke Vlas**, Web3 / AI Lead and UX/UI. \"The interface is quiet. The architecture is the loud part.\"",
       "The team is staging the desktop ARC Terminal connection to Spine, expanding Knowledge Pool sync into Calls and Messages, and preparing third-party verification work that will be communicated through the AUDIT tag when ready.",
       "Jokuh is in early access. Access, features, availability, and offers may change and may vary by region, device, account, or plan.",
       "Jokuh. The Sovereign Agentic Operating System. Verify ↔ Trust.",
@@ -174,11 +174,11 @@ const NEWSROOM_BRIEF_BY_SLUG: Record<
     bodyTitle: "What each grant supports",
     bodyParagraphs: [
       "**Avalanche** supports settlement-layer integration for the native multi-chain wallet and the marketplace surface where agents, themes, and identities are exchanged.",
-      "**RunPod** supports compute for the agent runtime that executes on the user's behalf, with Trusted Execution Environment isolation and signed action logs.",
-      "**Hume AI** supports voice intelligence for Calls, Jokuh's encrypted voice product with Knowledge Pool sync.",
+      "**RunPod** supports compute for the agent runtime that executes on the user's behalf.",
+      "**Hume AI** supports voice intelligence for Calls, Jokuh's private voice product with Knowledge Pool sync.",
       "**Kihew** supports regional infrastructure and onboarding, aligning with the staged availability rollout described in our company updates.",
       "The grants are non-dilutive and arrived after technical reviews specific to each layer. We are publishing them together because, read as a stack, they describe the product more honestly than any single benchmark.",
-      "Jokuh is not a thin wrapper on a public API. The product runs across encrypted memory, an agent runtime, a privacy stack (TEE, ZKP, FHE), a wallet, and a marketplace. Each of those layers has its own correctness bar. When four independent ecosystems back four independent layers, the conclusion is simple: the architecture survives outside its own marketing.",
+      "Jokuh is not a thin wrapper on a public API. The product runs across private memory, an agent runtime, sealed messaging, a wallet, and a marketplace. Each of those layers has its own correctness bar. When four independent ecosystems back four independent layers, the conclusion is simple: the architecture survives outside its own marketing.",
       "\"Grants are not press points for us. They are receipts,\" said **Sean Rock**, Founder & CEO. \"Avalanche reviewed settlement. RunPod reviewed compute. Hume AI reviewed voice. Kihew reviewed our regional rollout posture. None of them needed to like our slides, they needed the engineering to hold. It does.\"",
       "The team continues to ship across mobile, the ARC Terminal desktop, and the SDK. Future updates on integration depth, including any third-party verification work, will be communicated under the AUDIT and PARTNERSHIP tags as appropriate.",
       "Jokuh is in early access. Access, features, availability, and offers may change and may vary by region, device, account, or plan.",

@@ -54,7 +54,7 @@ export const AGENT_COURT_STEPS: AgentCourtStep[] = [
     title: "Dispute",
     plain: "It isn't what you asked for, so you say so. That's it.",
     layer:
-      "OO files the dispute. Only the agreement and the files you chose go out; your Spine and chats stay encrypted.",
+      "OO files the dispute. Only the agreement and the files you chose go out; your Spine and chats stay private.",
     corner: "text",
     stage: "messages",
     dwellMs: 3400,

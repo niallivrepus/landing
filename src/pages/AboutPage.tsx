@@ -230,7 +230,7 @@ export default function AboutPage() {
               {
                 question: "Is Jokuh a product or a platform?",
                 answer:
-                  "Both. The first surface users touch is ARC Terminal, but the underlying system is an OS layer: a local-first memory layer, agent runtime, multi-chain wallet, and decentralized identity stack that other applications and agents can build on.",
+                  "Both. The first surface users touch is ARC Terminal, but the underlying system is an OS layer: a memory layer, agent runtime, multi-chain wallet, and identity stack that other applications and agents can build on.",
               },
               {
                 question: "Who is Jokuh for?",

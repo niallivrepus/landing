@@ -178,7 +178,7 @@ export const STORY_DETAILS: Record<string, StoryDetail> = {
       {
         kind: "prose",
         paragraphs: [
-          "Sean Rock is Founder & CEO of Jokuh. Spine is the encrypted memory layer at the center of the Sovereign Agentic Operating System—where your conversations, creations, and history live in one place you control.",
+          "Sean Rock is Founder & CEO of Jokuh. Spine is the memory layer at the center of the Sovereign Agentic Operating System, where your conversations, creations, and history live in one place you control.",
         ],
       },
     ],
@@ -242,7 +242,7 @@ export const STORY_DETAILS: Record<string, StoryDetail> = {
         subtitle:
           "A few of my clients have joined me on Jokuh. The others still feel the difference.",
         paragraphs: [
-          "They share a private tile with me, encrypted between us, where everything we make together lives: sketches, photos from their wardrobe, the dresses I've made them, the trips they're packing for.",
+          "They share a private tile with me, kept between us, where everything we make together lives: sketches, photos from their wardrobe, the dresses I've made them, the trips they're packing for.",
           "When one of them messages me from Mexico City asking what to wear to a friend's wedding in Cartagena, I can see her whole closet, every piece I've ever made her, and our last three conversations. I answer her in two minutes.",
           "The other clients, the ones who aren't on the platform yet, still feel the difference. They notice that I remember the small things. They notice that the second dress fits better than the first, and the third better than the second.",
         ],
@@ -339,7 +339,7 @@ export const STORY_DETAILS: Record<string, StoryDetail> = {
         subtitle:
           "A few of my clients have joined me on Jokuh. The others still feel the difference.",
         paragraphs: [
-          "They share a private tile with me, encrypted between us, where everything we make together lives: sketches, photos from their wardrobe, the dresses I've made them, the trips they're packing for.",
+          "They share a private tile with me, kept between us, where everything we make together lives: sketches, photos from their wardrobe, the dresses I've made them, the trips they're packing for.",
           "When one of them messages me from Mexico City asking what to wear to a friend's wedding in Cartagena, I can see her whole closet, every piece I've ever made her, and our last three conversations. I answer her in two minutes.",
           "The other clients, the ones who aren't on the platform yet, still feel the difference. They notice that I remember the small things. They notice that the second dress fits better than the first, and the third better than the second.",
         ],
@@ -420,7 +420,7 @@ export const STORY_DETAILS: Record<string, StoryDetail> = {
         kind: "prose",
         paragraphs: [
           "What used to live in fading ink and unreliable recall now lives in sealed, dated, queryable tiles. Past dreams, prescribed medications, the names of the dead and the years they died, the patient's own words from a session in 2019. Aaron can reference any of it instantly without ever leaving the room. Day to day, the workflow runs on the fifty minutes between sessions: a session ends, the recording is sealed and tagged, the next patient's history is surfaced before they knock. Voice mode handles most of it. The clock the patient is not supposed to see no longer counts down to lost detail.",
-          "Recent privilege and preservation rulings make the risk concrete enough to change behavior. With Jokuh, the intended data boundary is narrower: protected notes are designed to stay encrypted and outside routine company plaintext access. What used to require a locked drawer and a careful conscience now requires a workflow that makes access, retention, and review explicit.",
+          "Recent privilege and preservation rulings make the risk concrete enough to change behavior. With Jokuh, the intended data boundary is narrower: protected notes stay private to his account. What used to require a locked drawer and a careful conscience now requires a workflow that makes access, retention, and review explicit.",
           "In a profession where the difference between a useful session and a forgotten one is often a single remembered detail from years ago, that continuity is no longer something Aaron has to hold in his head. The room hasn't changed since he trained. The work hasn't changed. What has changed is how much of the patient he can keep with him, and how safely he can keep it.",
         ],
       },
@@ -438,7 +438,7 @@ export const STORY_DETAILS: Record<string, StoryDetail> = {
         kind: "prose",
         paragraphs: [
           "Session with Patient 07 just ended. Seal the recording, transcribe it, and tag it with today's themes inside her tile.",
-          "Sealed inside her private tile. Transcript complete. Tags added: recurring father dream, work anxiety, sister relationship. Encryption confirmed. Only your key can open this tile.",
+          "Saved to her private tile. Transcript complete. Tags added: recurring father dream, work anxiety, sister relationship. Private to your account.",
         ],
       },
       {
@@ -460,7 +460,7 @@ export const STORY_DETAILS: Record<string, StoryDetail> = {
         kind: "prose",
         paragraphs: [
           "Confirm the status of my patient data. Who can access this tile, and what logs are available for review?",
-          "Patient tiles are designed for encrypted storage and scoped key handling. Jokuh is designed not to retain plaintext patient tiles in company-accessible systems. Attestation and access logs can be reviewed where enabled for the workspace.",
+          "Patient tiles are private to the account and stored on Jokuh's servers. They are not end-to-end encrypted.",
         ],
       },
       {
@@ -525,7 +525,7 @@ export const STORY_DETAILS: Record<string, StoryDetail> = {
         small: {
           src: "/story-art/tomas-aldaz-silo-meter.png",
           alt: "Tomás Aldaz checking a control meter mounted on a grain silo",
-          caption: "Operational checks become part of the same encrypted history as voice memos, soil panels, and drone scans.",
+          caption: "Operational checks become part of the same private history as voice memos, soil panels, and drone scans.",
         },
       },
       {
@@ -539,7 +539,7 @@ export const STORY_DETAILS: Record<string, StoryDetail> = {
         large: {
           src: "/story-art/tomas-aldaz-handshake.png",
           alt: "Tomás Aldaz shaking hands with a member farmer beside a grain silo at sunset",
-          caption: "Trust between Tomás and member farmers is the human layer the cooperative's encrypted record is built to defend.",
+          caption: "Trust between Tomás and member farmers is the human layer the cooperative's private record is built to defend.",
         },
         small: {
           src: "/story-art/tomas-aldaz-savannah-field.png",
