@@ -85,19 +85,27 @@ function Flock({ top, dur, delay, count, size }: { top: number; dur: number; del
   );
 }
 
-/** The sky behind the town: stars (dark), the Earth's curve with its atmosphere, goo clouds and birds. */
-export function TownSky({ layout, scheme }: { layout: TownLayout; scheme: GooScheme }) {
+/**
+ * The sky behind the town, in two layers so night can fall on the world without dimming the lights:
+ * `base` = the Earth, goo clouds and birds (darkened by the night tint); `glow` = stars and the Earth's city lights
+ * (above the tint, faded in by `--gt-night`). The world is always drawn in its daytime colours; the town's clock
+ * (`GooTownLive`) tints it.
+ */
+export function TownSky({ layout, layer }: { layout: TownLayout; layer: "base" | "glow" }) {
   const uid = useId().replace(/[:]/g, "");
+  const scheme: GooScheme = "light";
   const { cx, cy, r } = layout.earth;
+  const wide = layout.w > layout.h;
+  const starLimit = wide ? 215 : 150;
   const stars = useMemo(() => {
     const rand = rng(42);
-    return Array.from({ length: 70 }, () => ({ x: rand() * layout.w, y: rand() * (cy - r + 40), s: 0.6 + rand() * 1.6, d: rand() * 4 }));
-  }, [layout.w, cy, r]);
+    return Array.from({ length: 80 }, () => ({ x: rand() * layout.w, y: rand() * starLimit, s: 0.6 + rand() * 1.7, d: rand() * 4 }));
+  }, [layout.w, starLimit]);
   const lights = useMemo(() => {
     const rand = rng(9);
     const out: { x: number; y: number }[] = [];
     for (const [x, y, rx, ry] of LAND) {
-      for (let i = 0; i < Math.round((rx * ry) / 220); i++) {
+      for (let i = 0; i < Math.round((rx * ry) / 200); i++) {
         const a = rand() * Math.PI * 2;
         const d = Math.sqrt(rand()) * 0.8;
         out.push({ x: x + Math.cos(a) * rx * d, y: y + Math.sin(a) * ry * d });
@@ -106,22 +114,34 @@ export function TownSky({ layout, scheme }: { layout: TownLayout; scheme: GooSch
     return out;
   }, []);
   const landSpec = useMemo(() => ({ ...splexSpec(scheme), alphaRow: "0 0 0 0 1" }), [scheme]);
-  const landFill = scheme === "dark" ? "#2b5b4a" : "#72b86a";
-  const tileY = 0;
-  const wide = layout.w > layout.h;
-  return (
-    <div className="gt-sky" aria-hidden>
-      {scheme === "dark" ? (
+
+  if (layer === "glow") {
+    return (
+      <div className="gt-glow-sky" aria-hidden>
         <div className="gt-stars">
-          {stars.map((s, i) => (
-            <span key={i} style={{ left: s.x, top: s.y, width: s.s, height: s.s, animationDelay: `${-s.d}s` }} />
+          {stars.map((st, i) => (
+            <span key={i} style={{ left: st.x, top: st.y, width: st.s, height: st.s, animationDelay: `${-st.d}s` }} />
           ))}
         </div>
-      ) : null}
-      <span className="gt-sun" style={{ left: layout.w * (wide ? 0.86 : 0.8), top: wide ? 54 : 40 }} />
+        <div className="gt-earth gt-earth--lights" style={{ left: cx - r, top: cy - r, width: r * 2, height: r * 2 }}>
+          <div className="gt-earth__spin" style={{ left: r - 700, top: 0 }}>
+            {[0, 1].map((k) => (
+              <svg key={k} width={1400} height={280} viewBox="0 0 1400 280" style={{ left: k * 1400 }}>
+                {lights.map((p, i) => (
+                  <circle key={i} cx={p.x} cy={p.y} r={1.4} className="gt-earth__light" style={{ animationDelay: `${-(i % 7) * 0.5}s` }} />
+                ))}
+              </svg>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
+  return (
+    <div className="gt-sky" aria-hidden>
       <div className="gt-earth" style={{ left: cx - r, top: cy - r, width: r * 2, height: r * 2 }}>
-        <div className="gt-earth__spin" style={{ left: r - 700, top: tileY }}>
+        <div className="gt-earth__spin" style={{ left: r - 700, top: 0 }}>
           {[0, 1].map((k) => (
             <svg key={k} width={1400} height={280} viewBox="0 0 1400 280" style={{ left: k * 1400 }}>
               <defs>
@@ -129,12 +149,9 @@ export function TownSky({ layout, scheme }: { layout: TownLayout; scheme: GooSch
               </defs>
               <g filter={`url(#gt-land-${uid}-${k})`}>
                 {LAND.map(([x, y, rx, ry], i) => (
-                  <ellipse key={i} cx={x} cy={y} rx={rx} ry={ry} fill={landFill} />
+                  <ellipse key={i} cx={x} cy={y} rx={rx} ry={ry} fill="#72b86a" />
                 ))}
               </g>
-              {scheme === "dark"
-                ? lights.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={1.3} className="gt-earth__light" style={{ animationDelay: `${-(i % 7) * 0.5}s` }} />)
-                : null}
               {[120, 470, 900, 1180].map((x, i) => (
                 <ellipse key={`w-${i}`} cx={x} cy={40 + (i % 2) * 70} rx={110} ry={9} className="gt-earth__wisp" />
               ))}
@@ -144,19 +161,10 @@ export function TownSky({ layout, scheme }: { layout: TownLayout; scheme: GooSch
         <span className="gt-earth__shade" />
       </div>
 
-      {scheme === "light" ? (
-        <>
       <GooCloud id={`gt-c1-${uid}`} scheme={scheme} w={150} x={-180} y={wide ? 70 : 40} dur={80} delay={-10} scale={1} />
       <GooCloud id={`gt-c2-${uid}`} scheme={scheme} w={110} x={-180} y={wide ? 150 : 120} dur={110} delay={-62} scale={0.8} />
       <GooCloud id={`gt-c3-${uid}`} scheme={scheme} w={190} x={-180} y={wide ? 24 : 10} dur={140} delay={-100} scale={0.9} />
       {wide ? <GooCloud id={`gt-c4-${uid}`} scheme={scheme} w={130} x={-180} y={200} dur={95} delay={-35} scale={0.7} /> : null}
-        </>
-      ) : (
-        <>
-          <span className="gt-mist" style={{ top: wide ? 60 : 40, animationDuration: "120s", animationDelay: "-30s" }} />
-          <span className="gt-mist" style={{ top: wide ? 170 : 120, animationDuration: "160s", animationDelay: "-90s" }} />
-        </>
-      )}
 
       <Flock top={wide ? 92 : 70} dur={26} delay={-6} count={5} size={11} />
       <Flock top={wide ? 170 : 130} dur={34} delay={-22} count={3} size={9} />

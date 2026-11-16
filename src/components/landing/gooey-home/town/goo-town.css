@@ -78,6 +78,9 @@
   inset: 0;
   pointer-events: none;
 }
+.gt-stars {
+  opacity: var(--gt-night, 0);
+}
 .gt-stars span {
   position: absolute;
   border-radius: 50%;
@@ -92,30 +95,16 @@
     opacity: 0.95;
   }
 }
-.gt-sun {
-  position: absolute;
-  width: 58px;
-  height: 58px;
-  margin-left: -29px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fff7d1, var(--gt-sun) 60%);
-  box-shadow: 0 0 70px 18px color-mix(in srgb, var(--gt-sun) 40%, transparent);
-}
-.gt[data-scheme="dark"] .gt-sun {
-  width: 42px;
-  height: 42px;
-  background: radial-gradient(circle at 38% 38%, #ffffff, #d8d3c4 70%);
-  box-shadow: 0 0 46px 8px rgba(230, 236, 255, 0.22), inset -9px -5px 0 0 rgba(160, 155, 140, 0.45);
-}
+
+
 
 /* The Earth: a slow turning planet under the town, with its blue atmosphere. */
 .gt-earth {
   position: absolute;
   border-radius: 50%;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 8%, var(--gt-ocean) 0%, var(--gt-ocean-deep) 30%);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gt-atmos) 55%, transparent), 0 0 60px 26px color-mix(in srgb, var(--gt-atmos) 45%, transparent),
-    0 0 160px 60px color-mix(in srgb, var(--gt-atmos) 22%, transparent);
+  background: radial-gradient(circle at 50% 8%, #3a8ef0 0%, #1e5fc4 30%);
+  box-shadow: 0 0 0 3px rgba(150, 210, 255, 0.6), 0 0 60px 26px rgba(150, 210, 255, 0.45), 0 0 160px 60px rgba(150, 210, 255, 0.22);
 }
 .gt-earth__spin {
   position: absolute;
@@ -144,14 +133,12 @@
   fill: rgba(255, 255, 255, 0.5);
   filter: blur(4px);
 }
-.gt[data-scheme="dark"] .gt-earth__wisp {
-  fill: rgba(200, 215, 255, 0.12);
-}
+
 .gt-earth__shade {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, transparent 97.4%, color-mix(in srgb, var(--gt-atmos) 70%, transparent) 99.6%),
+  background: radial-gradient(circle at 50% 50%, transparent 97.4%, rgba(170, 220, 255, 0.7) 99.6%),
     linear-gradient(180deg, transparent 2%, rgba(0, 0, 0, 0.28) 14%);
 }
 
@@ -907,23 +894,15 @@
 .gt-tuft--dark {
   stroke: #3a8541;
 }
-.gt[data-scheme="dark"] .gt-tuft {
-  stroke: #2b6e45;
-}
-.gt[data-scheme="dark"] .gt-tuft--light {
-  stroke: #5aa875;
-}
-.gt[data-scheme="dark"] .gt-tuft--dark {
-  stroke: #225a39;
-}
+
+
+
 .gt-stone {
   fill: #d9d4c8;
   stroke: rgba(0, 0, 0, 0.12);
   stroke-width: 0.8;
 }
-.gt[data-scheme="dark"] .gt-stone {
-  fill: #8d9aa6;
-}
+
 
 /* Your logo, on the plaque in the middle of town */
 .gt-logo {
@@ -1138,4 +1117,108 @@
 .is-tall .gt-view button {
   font-size: 12px;
   padding: 6px 10px;
+}
+
+/* Town clock: night tint over the world, lights above it */
+.gt-night {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--gt-tint, #ffffff);
+  mix-blend-mode: multiply;
+}
+.gt-glow-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.gt-earth--lights {
+  background: none;
+  box-shadow: none;
+  opacity: var(--gt-night, 0);
+}
+.gt-lights {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: var(--gt-night, 0);
+}
+.gt-lights span {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 30%;
+  background: #ffe39a;
+  box-shadow: 0 0 10px 3px rgba(255, 210, 110, 0.55);
+}
+.gt-lights span.gt-lights__plaque {
+  border-radius: 30%;
+  background: transparent;
+  box-shadow: 0 0 40px 10px rgba(140, 190, 255, 0.35);
+}
+.gt-orb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.gt-orb:hover {
+  scale: 1.12;
+}
+.gt-orb:active {
+  scale: 0.9;
+}
+.gt-orb:focus-visible {
+  outline: 2px solid var(--gh-focus, #2c81ff);
+  outline-offset: 4px;
+}
+.gt-orb--sun {
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  background: radial-gradient(circle at 35% 35%, #fff7d1, #ffc23a 60%);
+  box-shadow: 0 0 70px 20px rgba(255, 190, 60, 0.45);
+}
+.gt-orb--moon {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  background: radial-gradient(circle at 38% 38%, #ffffff, #d8d3c4 70%);
+  box-shadow: 0 0 46px 10px rgba(230, 236, 255, 0.3), inset -9px -5px 0 0 rgba(160, 155, 140, 0.45);
+}
+.gt-sign {
+  z-index: 4;
+}
+.gt-sign__time {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gt-ink-2);
+}
+.gt-sign__name,
+.gt-sign__sub,
+.gt-sign__time {
+  color: var(--gt-sky-ink, var(--gt-ink));
+  transition: color 0.6s ease;
+}
+.gt-sign__sub,
+.gt-sign__time {
+  opacity: 0.72;
+}
+.gt-sign__name {
+  text-shadow: none;
+}
+.gt-skybg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--gt-sky-top), var(--gt-sky-mid) 40%, var(--gt-sky-low) 70%);
 }

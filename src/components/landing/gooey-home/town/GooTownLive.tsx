@@ -8,6 +8,7 @@ import { babyOOLook } from "../GooHeroSwarm";
 import { gooParams, prefersReducedMotion, splexSpec, GOO_ENV_PARAMS, type GooScheme } from "../goo-kit";
 import { useGooLoop } from "../use-goo-loop";
 import { TownSky } from "./TownSky";
+import { dayLook } from "./town-clock";
 import {
   AGENT_JOBS,
   OWNER_BRIEF,
@@ -47,6 +48,7 @@ const ICONS: Record<TownBuildingKind, LucideIcon> = {
 const AGENT_LOOKS = ["solar", "aether", "flame"] as const;
 const WALK_SPEED = 40;
 const AGENT_SPEED = 56;
+const DAY_SECONDS = 180;
 /** Buildings keep their shape: a tighter goo than the ground. */
 const BUILDING_GOO = gooParams(26, 64);
 
@@ -174,6 +176,65 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
   const [reduced] = useState(prefersReducedMotion);
   const [logo, setLogo] = useState<string | null>(null);
   const logoInput = useRef<HTMLInputElement>(null);
+  const rootEl = useRef<HTMLDivElement>(null);
+  const sunEl = useRef<HTMLButtonElement>(null);
+  const moonEl = useRef<HTMLButtonElement>(null);
+  const phaseEl = useRef<HTMLSpanElement>(null);
+  /** The town clock: 0 = midnight, 0.5 = noon. Starts at the visitor's own time of day. */
+  const clockRef = useRef<number>((() => {
+    const d = new Date();
+    return (d.getHours() + d.getMinutes() / 60) / 24;
+  })());
+  const clockTarget = useRef<number | null>(null);
+  const lastApplied = useRef(-1);
+  const jumpTo = (to: "day" | "night") => {
+    setTouched(true);
+    const t = clockRef.current;
+    const goal = to === "day" ? 0.5 : 0.94;
+    clockTarget.current = t < goal ? goal : goal + 1;
+    if (reduced) {
+      clockRef.current = goal;
+      clockTarget.current = null;
+      applyClock(goal, true);
+    } else wake();
+  };
+  const applyClock = (t: number, force = false) => {
+    if (!force && Math.abs(t - lastApplied.current) < 0.0015) return;
+    lastApplied.current = t;
+    const root = rootEl.current;
+    if (!root) return;
+    const l = layoutRef.current;
+    const v = dayLook(t);
+    root.style.setProperty("--gt-sky-top", v.skyTop);
+    root.style.setProperty("--gt-sky-mid", v.skyMid);
+    root.style.setProperty("--gt-sky-low", v.skyLow);
+    root.style.setProperty("--gt-tint", v.tint);
+    root.style.setProperty("--gt-night", v.night.toFixed(3));
+    root.style.setProperty("--gt-sky-ink", v.night > 0.45 ? "#ffffff" : "#111111");
+    const wide = l.w > l.h;
+    const horizon = wide ? 250 : 175;
+    const arc = wide ? 200 : 130;
+    const place = (el: HTMLElement | null, u: number, up: boolean) => {
+      if (!el) return;
+      const x = l.w * (0.06 + 0.88 * u);
+      const y = horizon - arc * Math.sin(Math.PI * u);
+      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      const vis = up ? Math.min(1, Math.sin(Math.PI * u) * 4) : 0;
+      el.style.opacity = vis.toFixed(2);
+      el.style.pointerEvents = vis > 0.3 ? "auto" : "none";
+    };
+    const sunU = (t - 0.25) / 0.5;
+    place(sunEl.current, Math.min(1, Math.max(0, sunU)), sunU > 0 && sunU < 1);
+    const mt = (t + 0.5) % 1;
+    const moonU = (mt - 0.25) / 0.5;
+    place(moonEl.current, Math.min(1, Math.max(0, moonU)), moonU > 0 && moonU < 1);
+    if (phaseEl.current) {
+      const h = t * 24;
+      const word = h < 5 ? "Night" : h < 11 ? "Morning" : h < 17 ? "Afternoon" : h < 21 ? "Evening" : "Night";
+      const text = `${word} in your town`;
+      if (phaseEl.current.textContent !== text) phaseEl.current.textContent = text;
+    }
+  };
 
   const builtRef = useRef(built);
   builtRef.current = built;
@@ -281,9 +342,23 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
 
   const { wake } = useGooLoop(frameEl, (dt, t) => {
     paint(dt, t);
+    // One town day every 3 minutes; tapping the sun or moon fast forwards (about 2 s).
+    const goal = clockTarget.current;
+    if (goal != null) {
+      const next = clockRef.current + dt * 0.25;
+      if (next >= goal) {
+        clockRef.current = goal % 1;
+        clockTarget.current = null;
+      } else clockRef.current = next;
+      applyClock(clockRef.current % 1);
+    } else if (!reduced) {
+      clockRef.current = (clockRef.current + dt / DAY_SECONDS) % 1;
+      applyClock(clockRef.current);
+    }
     return true;
   });
   useEffect(() => {
+    applyClock(clockRef.current, true);
     if (reduced) paint(0, 0);
     else wake();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -321,18 +396,20 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
   };
 
   const s = layout.scale;
-  const plaque = scheme === "dark" ? "#e9edf7" : "#ffffff";
+  /** The world is drawn in daytime colours; the town clock tints it into evening and night. */
+  const world = "light" as GooScheme;
+  const plaque = world === "dark" ? "#e9edf7" : "#ffffff";
   const logoPath = useMemo(() => createSquirclePath({ width: 84 * layout.scale - 2, height: 76 * layout.scale - 2, cornerRadius: 22 * layout.scale, cornerSmoothing: 1 }), [layout]);
   const grass = useMemo(() => grassFor(layout), [layout]);
-  const ground = scheme === "dark" ? "#3a8a5c" : "#a6e08f";
-  const groundLight = scheme === "dark" ? "#4a9c66" : "#bdeb9f";
-  const groundDark = scheme === "dark" ? "#2f7a50" : "#8fd27a";
-  const pathFill = scheme === "dark" ? "#86c08c" : "#f5ecd3";
-  const hedgeFill = scheme === "dark" ? "#24683f" : "#4cae5c";
+  const ground = world === "dark" ? "#3a8a5c" : "#a6e08f";
+  const groundLight = world === "dark" ? "#4a9c66" : "#bdeb9f";
+  const groundDark = world === "dark" ? "#2f7a50" : "#8fd27a";
+  const pathFill = world === "dark" ? "#86c08c" : "#f5ecd3";
+  const hedgeFill = world === "dark" ? "#24683f" : "#4cae5c";
   const unbuilt = BUILD_ORDER.filter((b) => !built.includes(b));
   const spec = TOWN_BUILDINGS[selected];
   const SelIcon = ICONS[selected];
-  const material = useMemo(() => ({ ...splexSpec(scheme), alphaRow: "0 0 0 0 1" }), [scheme]);
+  const material = useMemo(() => ({ ...splexSpec(world), alphaRow: "0 0 0 0 1" }), []);
   const visitor = view === "visitor";
   const owner = view === "owner";
   const locked = (b: TownBuildingKind) => visitor && TOWN_BUILDINGS[b].side === "back";
@@ -354,11 +431,12 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
   );
 
   return (
-    <div className="gt" data-scheme={scheme}>
+    <div className="gt" data-scheme={scheme} ref={rootEl}>
       <SquircleBox radius={layout === TALL ? 40 : 52} className="gt-frame-box" fillClassName="gt-frame" rimClassName="gt-frame__rim" style={{ height: layout.h * k }}>
         <div ref={frameEl} className={`gt-frame__inner${layout === TALL ? " is-tall" : ""}`}>
           <div className="gt-stage" style={{ width: layout.w, height: layout.h, transform: `scale(${k})`, "--gt-w": `${layout.w}px` } as CSSProperties}>
-            <TownSky layout={layout} scheme={scheme} />
+            <div className="gt-skybg" aria-hidden />
+            <TownSky layout={layout} layer="base" />
 
             <svg className="gt-goo" width={layout.w} height={layout.h} viewBox={`0 0 ${layout.w} ${layout.h}`} aria-hidden>
               <defs>
@@ -566,6 +644,37 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
               </div>
             ))}
 
+            {/* Night falls: a multiply tint over the world, then everything that glows sits above it. */}
+            <div className="gt-night" aria-hidden />
+            <TownSky layout={layout} layer="glow" />
+            <div className="gt-lights" aria-hidden>
+              {built
+                .filter((b) => b !== "gate" && b !== "townHall" && b !== "library")
+                .flatMap((b) =>
+                  [-22, -7, 8].map((dx) => (
+                    <span
+                      key={`${b}${dx}`}
+                      style={{ left: layout.lots[b].x + (dx + 7) * s, top: layout.lots[b].y - 5.5 * s, width: 14 * s, height: 9 * s }}
+                    />
+                  )),
+                )}
+              <span className="gt-lights__plaque" style={{ left: layout.lots.townHall.x, top: layout.lots.townHall.y - 48 * s, width: 104 * s, height: 96 * s }} />
+            </div>
+            <button
+              type="button"
+              ref={sunEl}
+              className="gt-orb gt-orb--sun"
+              onClick={() => jumpTo("night")}
+              aria-label="It's daytime. Tap to skip to night"
+            />
+            <button
+              type="button"
+              ref={moonEl}
+              className="gt-orb gt-orb--moon"
+              onClick={() => jumpTo("day")}
+              aria-label="It's night. Tap to skip to morning"
+            />
+
             <div
               className={`gt-frost${visitor ? " is-on" : ""}`}
               style={{ left: layout.back.x, top: layout.back.y, width: layout.back.w, height: layout.back.h, clipPath: `path('${frostPath}')` }}
@@ -578,6 +687,9 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
 
             <div className="gt-sign" style={{ left: layout.sign.x, top: layout.sign.y }}>
               <span className="gt-sign__name">{townName.trim() || "Your town"}</span>
+              <span className="gt-sign__time" ref={phaseEl}>
+                Daytime in your town
+              </span>
               <span className="gt-sign__sub">
                 {PEOPLE.filter((p) => p.side === "back").length} on the team · {PEOPLE.filter((p) => p.side === "front").length} in the community
               </span>
