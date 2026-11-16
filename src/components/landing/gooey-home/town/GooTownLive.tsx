@@ -1,5 +1,5 @@
 import { createSquirclePath } from "@jokuh/gooey";
-import { BookOpen, Briefcase, DoorOpen, Lock, MessageCircle, Mic, Plus, Sparkles, Ticket, Users, type LucideIcon } from "lucide-react";
+import { BookOpen, Briefcase, DoorOpen, ImagePlus, Lock, MessageCircle, Mic, Plus, Sparkles, Ticket, Users, type LucideIcon } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { JokuhOO } from "../../../brand/JokuhOO";
 import { SquircleBox } from "../../../system";
@@ -17,6 +17,7 @@ import {
   TOWN_BUILDINGS,
   WIDE,
   doorOf,
+  grassFor,
   pathLength,
   personById,
   placesFor,
@@ -73,10 +74,9 @@ function BuildingShape({ kind, x, y, s, fill }: { kind: TownBuildingKind; x: num
     case "townHall":
       return (
         <g>
-          {body(96, 62, 28)}
-          <circle cx={x} cy={y - r(36)} r={r(28)} fill={fill} />
-          <rect x={x - r(4)} y={y - r(84)} width={r(8)} height={r(30)} rx={r(4)} fill={fill} />
-          <circle cx={x} cy={y - r(86)} r={r(7)} fill={fill} />
+          <Sq x={x - r(52)} y={y - r(96)} w={r(104)} h={r(96)} r={r(30)} fill={fill} />
+          <rect x={x - r(16)} y={y - r(8)} width={r(32)} height={r(26)} rx={r(10)} fill={fill} />
+          <Sq x={x - r(58)} y={y + r(12)} w={r(116)} h={r(38)} r={r(19)} fill="#2c81ff" />
         </g>
       );
     case "plaza":
@@ -134,6 +134,7 @@ function BuildingShape({ kind, x, y, s, fill }: { kind: TownBuildingKind; x: num
 /** Crisp details on top of the goo: a door and two lit windows. */
 function BuildingFace({ kind, x, y, s }: { kind: TownBuildingKind; x: number; y: number; s: number }) {
   const r = (n: number) => n * s;
+  if (kind === "townHall") return null;
   if (kind === "gate") return <Sq x={x - r(20)} y={y - r(32)} w={r(40)} h={r(62)} r={r(14)} className="gt-door gt-door--open" />;
   return (
     <g>
@@ -170,6 +171,8 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
   const [touched, setTouched] = useState(false);
   const [townName, setTownName] = useState("Your town");
   const [reduced] = useState(prefersReducedMotion);
+  const [logo, setLogo] = useState<string | null>(null);
+  const logoInput = useRef<HTMLInputElement>(null);
 
   const builtRef = useRef(built);
   builtRef.current = built;
@@ -317,7 +320,12 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
   };
 
   const s = layout.scale;
+  const plaque = scheme === "dark" ? "#e9edf7" : "#ffffff";
+  const logoPath = useMemo(() => createSquirclePath({ width: 84 * layout.scale - 2, height: 76 * layout.scale - 2, cornerRadius: 22 * layout.scale, cornerSmoothing: 1 }), [layout]);
+  const grass = useMemo(() => grassFor(layout), [layout]);
   const ground = scheme === "dark" ? "#3a8a5c" : "#a6e08f";
+  const groundLight = scheme === "dark" ? "#4a9c66" : "#bdeb9f";
+  const groundDark = scheme === "dark" ? "#2f7a50" : "#8fd27a";
   const pathFill = scheme === "dark" ? "#86c08c" : "#f5ecd3";
   const hedgeFill = scheme === "dark" ? "#24683f" : "#4cae5c";
   const unbuilt = BUILD_ORDER.filter((b) => !built.includes(b));
@@ -328,7 +336,16 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
   const locked = (b: TownBuildingKind) => visitor && TOWN_BUILDINGS[b].side === "back";
   const scene = locked(selected) ? null : visitor && spec.visitorScene ? spec.visitorScene : spec.scene;
   const sceneAt = layout.lots[selected];
-  const sceneOnLeft = sceneAt.x > layout.w * 0.55;
+  // Bubbles float above their building (kept inside the frame); Town Hall's sits beside it so the logo stays clear.
+  const frameW = layout.w * k;
+  const sceneStyle = {
+    left:
+      selected === "townHall"
+        ? (sceneAt.x + 66 * s) * k
+        : Math.min(Math.max(sceneAt.x * k, 150), frameW - 150),
+    top: selected === "townHall" ? (sceneAt.y - 40 * s) * k : (sceneAt.y - 74 * s) * k,
+    "--gt-accent": spec.accent,
+  } as CSSProperties;
   const frostPath = useMemo(
     () => createSquirclePath({ width: layout.back.w, height: layout.back.h, cornerRadius: 64, cornerSmoothing: 1 }),
     [layout],
@@ -350,6 +367,9 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
                 {layout.island.map(([x, y, rx, ry], i) => (
                   <ellipse key={i} cx={x} cy={y} rx={rx} ry={ry} fill={ground} />
                 ))}
+                {grass.patches.map((p, i) => (
+                  <ellipse key={`gp-${i}`} cx={p.x} cy={p.y} rx={p.rx} ry={p.ry} fill={p.light ? groundLight : groundDark} />
+                ))}
                 {built
                   .filter((b) => b !== "townHall")
                   .map((b) => {
@@ -357,6 +377,26 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
                     const z = doorOf(layout, b);
                     return <line key={`p-${b}`} x1={a.x} y1={a.y + 16 * s} x2={z.x} y2={z.y} stroke={pathFill} strokeWidth={13 * s} strokeLinecap="round" />;
                   })}
+              </g>
+              <g className="gt-grass" aria-hidden>
+                {grass.stones.map((p, i) => (
+                  <ellipse key={`st-${i}`} cx={p.x} cy={p.y} rx={p.r * 1.4} ry={p.r} className="gt-stone" />
+                ))}
+                {grass.tufts.map((t, i) => (
+                  <path
+                    key={`tu-${i}`}
+                    d="M-4 0 Q-4.5 -5 -6.5 -8 M-1 0 Q-1 -7 0.5 -11 M2 0 Q2.5 -5 5 -8.5 M4.5 0 Q5.5 -3 8 -5"
+                    transform={`translate(${t.x.toFixed(1)} ${t.y.toFixed(1)}) scale(${(t.flip ? -t.s : t.s).toFixed(2)} ${t.s.toFixed(2)})`}
+                    className={t.tone > 0.66 ? "gt-tuft gt-tuft--light" : t.tone > 0.33 ? "gt-tuft" : "gt-tuft gt-tuft--dark"}
+                  />
+                ))}
+                {grass.flowers.map((f, i) => (
+                  <g key={`fl-${i}`} transform={`translate(${f.x.toFixed(1)} ${f.y.toFixed(1)})`}>
+                    <path d="M0 0 L0 -6" className="gt-tuft gt-tuft--dark" />
+                    <circle cx={0} cy={-7} r={2.6 * s} fill={f.c} />
+                    <circle cx={0} cy={-7} r={1 * s} fill="#ffcf3a" />
+                  </g>
+                ))}
               </g>
               <g filter={`url(#gt-b-${uid})`}>
                 {layout.hedge.map((p, i) => (
@@ -372,7 +412,7 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
                   const p = layout.lots[b];
                   return (
                     <g key={b} className={`gt-bldg${fresh === b ? " is-fresh" : ""}${selected === b && !person ? " is-picked" : ""}`} style={{ transformOrigin: `${p.x}px ${p.y + 30 * s}px` }}>
-                      <BuildingShape kind={b} x={p.x} y={p.y} s={s} fill={TOWN_BUILDINGS[b].accent} />
+                      <BuildingShape kind={b} x={p.x} y={p.y} s={s} fill={b === "townHall" ? plaque : TOWN_BUILDINGS[b].accent} />
                     </g>
                   );
                 })}
@@ -390,10 +430,47 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
             </svg>
 
             {built.includes("townHall") ? (
-              <div className="gt-hall-oo" style={{ left: layout.lots.townHall.x, top: layout.lots.townHall.y - 36 * s }}>
-                <JokuhOO size={Math.round(38 * s)} label="OO at Town Hall" />
-              </div>
+              <>
+                <button
+                  type="button"
+                  className={`gt-logo${logo ? " has-logo" : ""}`}
+                  style={{ left: layout.lots.townHall.x, top: layout.lots.townHall.y - 48 * s, width: 84 * s, height: 76 * s }}
+                  onClick={() => logoInput.current?.click()}
+                  aria-label={logo ? "Change your logo" : "Add your logo"}
+                >
+                  {logo ? (
+                    <img src={logo} alt="" />
+                  ) : (
+                    <>
+                      <svg className="gt-logo__dash" viewBox={`0 0 ${84 * s} ${76 * s}`} aria-hidden>
+                        <path d={logoPath} />
+                      </svg>
+                      <ImagePlus size={Math.round(20 * s)} strokeWidth={2} aria-hidden />
+                      <span>Your logo</span>
+                    </>
+                  )}
+                </button>
+                <span className="gt-askoo" style={{ left: layout.lots.townHall.x, top: layout.lots.townHall.y + 31 * s, fontSize: 15 * s }} aria-hidden>
+                  <JokuhOO size={Math.round(24 * s)} />
+                  Ask OO
+                </span>
+              </>
             ) : null}
+            <input
+              ref={logoInput}
+              type="file"
+              accept="image/*"
+              hidden
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (!f) return;
+                setLogo((old) => {
+                  if (old) URL.revokeObjectURL(old);
+                  return URL.createObjectURL(f);
+                });
+                pick("townHall");
+              }}
+            />
 
             {built.map((b) => {
               const p = layout.lots[b];
@@ -408,7 +485,7 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
                   aria-pressed={selected === b && !person}
                   onClick={() => pick(b)}
                 >
-                  <span className="gt-hit__word">
+                  <span className={`gt-hit__word${b === "townHall" ? " is-hidden" : ""}`}>
                     <Icon size={13} strokeWidth={2.4} aria-hidden />
                     {TOWN_BUILDINGS[b].plain}
                   </span>
@@ -494,10 +571,10 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
             <SquircleBox
               key={`${selected}-${view}`}
               radius={22}
-              className={`gt-scene${sceneOnLeft ? " is-left" : ""}`}
+              className={`gt-scene${selected === "townHall" ? " is-beside" : " is-above"}`}
               fillClassName="gt-scene__fill"
               rimClassName="gt-scene__rim"
-              style={{ left: (sceneAt.x + (sceneOnLeft ? -62 : 62) * s) * k, top: (sceneAt.y - 18 * s) * k, "--gt-accent": spec.accent } as CSSProperties}
+              style={sceneStyle}
             >
               {scene.lines.map((l, i) => (
                 <div key={i} className={`gt-scene__line${l.strong ? " is-strong" : ""}${l.who === "oo" ? " is-oo" : ""}`} style={{ animationDelay: `${i * 0.35}s` }}>

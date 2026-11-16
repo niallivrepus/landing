@@ -221,7 +221,8 @@ export const TALL: TownLayout = {
 /** The door a person stops at (just below the building). */
 export function doorOf(l: TownLayout, k: TownBuildingKind): Pt {
   const p = l.lots[k];
-  return { x: p.x, y: p.y + 46 * l.scale };
+  // Town Hall's door is below the Ask OO pill, so people never stand on it.
+  return { x: p.x, y: p.y + (k === "townHall" ? 96 : 46) * l.scale };
 }
 
 /** A seeded random so the town looks the same on every visit. */
@@ -239,11 +240,11 @@ export function rng(seed: number): () => number {
 /** Path through the square: from → Town Hall's door ring → to (never through a building). */
 export function route(l: TownLayout, from: Pt, to: Pt): Pt[] {
   const hall = doorOf(l, "townHall");
-  const off = 60 * l.scale;
-  const side = (p: Pt) => (l.w > l.h ? (p.x < hall.x ? -1 : 1) : 0);
-  const vside = (p: Pt) => (l.w > l.h ? 0 : p.y < hall.y ? -1 : 1);
-  const a = { x: hall.x + side(from) * off, y: hall.y + 18 * l.scale + vside(from) * off };
-  const b = { x: hall.x + side(to) * off, y: hall.y + 18 * l.scale + vside(to) * off };
+  // Walk around the Town Hall plaque, never over it: the ring sits left or right of its door.
+  const off = (l.w > l.h ? 60 : 82) * l.scale;
+  const side = (p: Pt) => (p.x < hall.x ? -1 : 1);
+  const a = { x: hall.x + side(from) * off, y: hall.y - 12 * l.scale };
+  const b = { x: hall.x + side(to) * off, y: hall.y - 12 * l.scale };
   return a.x === b.x && a.y === b.y ? [from, a, to] : [from, a, b, to];
 }
 
@@ -280,3 +281,49 @@ export const AGENT_JOBS: readonly { to: TownBuildingKind; done: string }[] = [
   { to: "library", done: "Filed the deck" },
   { to: "townHall", done: "Waiting on your yes" },
 ];
+
+/* ── Grass: tufts, flowers, stones and light/dark patches, scattered on the island away from buildings + paths ── */
+
+export type Grass = {
+  tufts: { x: number; y: number; s: number; flip: boolean; tone: number }[];
+  flowers: { x: number; y: number; c: string }[];
+  stones: { x: number; y: number; r: number }[];
+  patches: { x: number; y: number; rx: number; ry: number; light: boolean }[];
+};
+
+const FLOWER_COLORS = ["#ffffff", "#ffd84d", "#ff8fc1", "#b9a4ff", "#ff9b5e"];
+
+function segDist(p: Pt, a: Pt, b: Pt): number {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(p.x - (a.x + dx * t), p.y - (a.y + dy * t));
+}
+
+export function grassFor(l: TownLayout): Grass {
+  const rand = rng(l.w * 31 + l.h);
+  const inside = (p: Pt, margin: number) =>
+    l.island.some(([cx, cy, rx, ry]) => ((p.x - cx) / (rx - margin)) ** 2 + ((p.y - cy) / (ry - margin * 0.7)) ** 2 < 1);
+  const hall = doorOf(l, "townHall");
+  const clear = (p: Pt, pad: number) =>
+    BUILD_ORDER.every((k) => {
+      const c = l.lots[k];
+      if (Math.hypot((p.x - c.x) * 0.9, p.y - (c.y - 10 * l.scale)) < (k === "townHall" ? 92 : 58) * l.scale + pad) return false;
+      return k === "townHall" || segDist(p, { x: hall.x, y: hall.y + 16 * l.scale }, doorOf(l, k)) > 13 * l.scale + pad;
+    }) && l.hedge.every((h) => Math.hypot(p.x - h.x, p.y - h.y) > 18 * l.scale);
+  const pick = (n: number, margin: number, pad: number) => {
+    const out: Pt[] = [];
+    for (let tries = 0; out.length < n && tries < n * 30; tries++) {
+      const p = { x: rand() * l.w, y: rand() * l.h };
+      if (inside(p, margin) && clear(p, pad)) out.push(p);
+    }
+    return out;
+  };
+  const area = l.w * l.h;
+  return {
+    patches: pick(Math.round(area / 30000), 30, -30).map((p) => ({ ...p, rx: (30 + rand() * 50) * l.scale, ry: (12 + rand() * 18) * l.scale, light: rand() > 0.45 })),
+    tufts: pick(Math.round(area / 4400), 10, 4).map((p) => ({ ...p, s: (0.7 + rand() * 0.6) * l.scale, flip: rand() > 0.5, tone: rand() })),
+    flowers: pick(Math.round(area / 11000), 14, 6).map((p) => ({ ...p, c: FLOWER_COLORS[Math.floor(rand() * FLOWER_COLORS.length)]! })),
+    stones: pick(Math.round(area / 40000), 16, 6).map((p) => ({ ...p, r: (2.5 + rand() * 3) * l.scale })),
+  };
+}
