@@ -1,5 +1,5 @@
 import { createSquirclePath } from "@jokuh/gooey";
-import { BookOpen, Briefcase, DoorOpen, ImagePlus, Lock, MessageCircle, Mic, Plus, Sparkles, Ticket, Users, type LucideIcon } from "lucide-react";
+import { BookOpen, Briefcase, ChevronRight, Crown, DoorOpen, ImagePlus, Lock, MessageCircle, Mic, Plus, Sparkles, Ticket, Users, type LucideIcon } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { JokuhOO } from "../../../brand/JokuhOO";
 import { SquircleBox } from "../../../system";
@@ -10,6 +10,7 @@ import { useGooLoop } from "../use-goo-loop";
 import { TownSky } from "./TownSky";
 import {
   AGENT_JOBS,
+  OWNER_BRIEF,
   BUILD_ORDER,
   PEOPLE,
   STARTER_TOWN,
@@ -290,7 +291,7 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
 
   // Until the visitor taps, the town shows itself one building at a time.
   useEffect(() => {
-    if (touched) return undefined;
+    if (touched || view === "owner") return undefined;
     const id = window.setInterval(() => {
       setSelected((s) => {
         const list = builtRef.current;
@@ -298,7 +299,7 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
       });
     }, 4600);
     return () => window.clearInterval(id);
-  }, [touched]);
+  }, [touched, view]);
 
   useEffect(() => {
     if (!fresh) return undefined;
@@ -333,8 +334,9 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
   const SelIcon = ICONS[selected];
   const material = useMemo(() => ({ ...splexSpec(scheme), alphaRow: "0 0 0 0 1" }), [scheme]);
   const visitor = view === "visitor";
+  const owner = view === "owner";
   const locked = (b: TownBuildingKind) => visitor && TOWN_BUILDINGS[b].side === "back";
-  const scene = locked(selected) ? null : visitor && spec.visitorScene ? spec.visitorScene : spec.scene;
+  const scene = owner ? null : locked(selected) ? null : visitor && spec.visitorScene ? spec.visitorScene : spec.scene;
   const sceneAt = layout.lots[selected];
   // Bubbles float above their building (kept inside the frame); Town Hall's sits beside it so the logo stays clear.
   const frameW = layout.w * k;
@@ -427,6 +429,30 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
                   );
                 })}
               </g>
+              {owner && built.includes("townHall") ? (
+                <g className="gt-streams">
+                  {built
+                    .filter((b) => b !== "townHall")
+                    .map((b, i) => {
+                      const from = layout.lots[b];
+                      const to = { x: layout.lots.townHall.x, y: layout.lots.townHall.y + 31 * s };
+                      const mx = (from.x + to.x) / 2;
+                      const my = Math.min(from.y, to.y) - 60 * s;
+                      const d = `M${from.x} ${from.y - 10 * s} Q${mx} ${my} ${to.x} ${to.y}`;
+                      const c = TOWN_BUILDINGS[b].accent;
+                      return (
+                        <g key={`st-${b}`}>
+                          <path d={d} className="gt-stream" stroke={c} style={{ animationDelay: `${-i * 0.4}s` }} />
+                          {[0, 1, 2].map((k) => (
+                            <circle key={k} r={4.5 * s} fill={c} className="gt-stream__drop">
+                              <animateMotion dur="2.4s" begin={`${-(k * 0.8 + i * 0.3)}s`} repeatCount="indefinite" path={d} keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.55 1" />
+                            </circle>
+                          ))}
+                        </g>
+                      );
+                    })}
+                </g>
+              ) : null}
             </svg>
 
             {built.includes("townHall") ? (
@@ -450,7 +476,7 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
                     </>
                   )}
                 </button>
-                <span className="gt-askoo" style={{ left: layout.lots.townHall.x, top: layout.lots.townHall.y + 31 * s, fontSize: 15 * s }} aria-hidden>
+                <span className={`gt-askoo${owner ? " is-listening" : ""}`} style={{ left: layout.lots.townHall.x, top: layout.lots.townHall.y + 31 * s, fontSize: 15 * s }} aria-hidden>
                   <JokuhOO size={Math.round(24 * s)} />
                   Ask OO
                 </span>
@@ -560,12 +586,67 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
 
           {/* Unscaled overlays: the view switch and the live moment stay readable at any size. */}
           <div className="gt-view" role="radiogroup" aria-label="See your town as">
-            {(["team", "visitor"] as const).map((v) => (
-              <button key={v} type="button" role="radio" aria-checked={view === v} className={view === v ? "is-on" : undefined} onClick={() => setView(v)}>
-                {v === "team" ? "Your team" : "A visitor"}
+            {(["team", "visitor", "owner"] as const).map((v) => (
+              <button
+                key={v}
+                type="button"
+                role="radio"
+                aria-checked={view === v}
+                className={view === v ? "is-on" : undefined}
+                onClick={() => {
+                  setView(v);
+                  setPerson(null);
+                  if (v === "owner") setSelected("townHall");
+                }}
+              >
+                {v === "owner" ? <Crown size={13} strokeWidth={2.4} aria-hidden /> : null}
+                {v === "team" ? "Your team" : v === "visitor" ? "A visitor" : "The owner"}
               </button>
             ))}
           </div>
+
+          {owner ? (
+            <SquircleBox key="brief" radius={26} className="gt-brief" fillClassName="gt-brief__fill" rimClassName="gt-brief__rim">
+              <div className="gt-brief__head">
+                <JokuhOO size={30} />
+                <div>
+                  <p className="gt-brief__title">Good morning. Here's your town.</p>
+                  <p className="gt-brief__sub">
+                    <Lock size={11} strokeWidth={2.6} aria-hidden /> Only you, and the people you pick, see this
+                  </p>
+                </div>
+              </div>
+              <ul className="gt-brief__list">
+                {OWNER_BRIEF.filter((l) => !l.needs || built.includes(l.needs)).map((l, i) => {
+                  const who = PEOPLE.find((p) => p.id === l.to);
+                  const kind = who ? null : (l.to as TownBuildingKind);
+                  const Icon = kind ? ICONS[kind] : null;
+                  return (
+                    <li key={l.text} style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
+                      <button
+                        type="button"
+                        style={{ "--gt-accent": kind ? TOWN_BUILDINGS[kind].accent : "#2c81ff" } as CSSProperties}
+                        onClick={() => {
+                          setTouched(true);
+                          if (who) setPerson(who);
+                          else if (kind) {
+                            setPerson(null);
+                            setSelected(kind);
+                          }
+                        }}
+                      >
+                        <span className="gt-brief__icon" aria-hidden>
+                          {who ? <img className="gt-face gt-face--sm" src={who.face} alt="" /> : Icon ? <Icon size={14} strokeWidth={2.4} /> : null}
+                        </span>
+                        <span className="gt-brief__text">{l.text}</span>
+                        <ChevronRight size={15} strokeWidth={2.2} aria-hidden className="gt-brief__go" />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </SquircleBox>
+          ) : null}
 
           {scene && !person ? (
             <SquircleBox
@@ -619,6 +700,27 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
             </dl>
             <p className="gt-card__instead">
               <span>Instead of</span> a name you have to search for in five apps
+            </p>
+          </SquircleBox>
+        ) : owner ? (
+          <SquircleBox radius={30} className="gt-card-box" fillClassName="gt-card gh-slab" rimClassName="gt-card__rim" style={{ "--gt-accent": "#2c81ff" } as CSSProperties}>
+            <div className="gt-card__head">
+              <span className="gt-card__icon" aria-hidden>
+                <JokuhOO size={30} />
+              </span>
+              <div>
+                <p className="gt-card__name">
+                  <Lock size={12} strokeWidth={2.6} aria-hidden /> Only you, and the people you pick
+                </p>
+                <h3 className="gt-card__plain">OO keeps you in the loop</h3>
+              </div>
+            </div>
+            <p className="gt-card__does">
+              Every room, call, ticket and agent in your town flows into one place. Each morning OO tells you what happened, what
+              you decided and what needs you. Tap a line to go there.
+            </p>
+            <p className="gt-card__instead">
+              <span>Fair to everyone</span> your team can always see when OO is in a room or on a call
             </p>
           </SquircleBox>
         ) : (

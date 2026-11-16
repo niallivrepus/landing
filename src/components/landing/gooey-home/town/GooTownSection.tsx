@@ -6,7 +6,7 @@ import GooTownLive from "./GooTownLive";
 const STEPS = [
   { n: 1, accent: "#ff5fa2", title: "The front is for everyone", body: "Your community walks in the front door, hangs out in the Main Square, comes to events and buys tickets." },
   { n: 2, accent: "#00b8a9", title: "The back is just your team", body: "Behind the hedge: your team room, your files and your agents. Visitors never see it." },
-  { n: 3, accent: "#2c81ff", title: "OO knows the whole town", body: "Ask OO what you decided, who promised what, or when the next meetup is. It answers each side only what they may see." },
+  { n: 3, accent: "#2c81ff", title: "OO keeps you in the loop", body: "Each morning OO tells the owner what happened across town: calls, decisions, promises, new people. Only you, and the people you pick, see it." },
 ] as const;
 
 const APPS = ["Team chat", "Community app", "Video calls", "Shared drive", "Event tickets", "Bots"] as const;

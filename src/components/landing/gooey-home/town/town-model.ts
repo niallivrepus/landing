@@ -9,7 +9,7 @@
 
 export type TownBuildingKind = "gate" | "plaza" | "stage" | "market" | "townHall" | "team" | "library" | "agents";
 export type TownSide = "front" | "back" | "both";
-export type TownView = "team" | "visitor";
+export type TownView = "team" | "visitor" | "owner";
 
 export type SceneLine = { who?: TownPersonId | "oo" | "baby"; text: string; strong?: boolean };
 export type TownScene = { lines: SceneLine[]; chips?: string[] };
@@ -327,3 +327,15 @@ export function grassFor(l: TownLayout): Grass {
     stones: pick(Math.round(area / 40000), 16, 6).map((p) => ({ ...p, r: (2.5 + rand() * 3) * l.scale })),
   };
 }
+
+/* ── The owner's morning: OO keeps you in the loop. Each line opens the place or person it is about. ── */
+
+export type BriefLine = { text: string; to: TownBuildingKind | TownPersonId; needs?: TownBuildingKind };
+export const OWNER_BRIEF: readonly BriefLine[] = [
+  { text: "3 calls yesterday. Notes and promises are saved.", to: "stage", needs: "stage" },
+  { text: "You decided to move launch to Thursday.", to: "townHall" },
+  { text: "Kenji's deck is due Friday. Want me to nudge him?", to: "kenji" },
+  { text: "12 new people came in the front door.", to: "gate" },
+  { text: "5 posts are waiting for your yes.", to: "agents", needs: "agents" },
+  { text: "24 people are going to Saturday's meetup.", to: "market", needs: "market" },
+];
