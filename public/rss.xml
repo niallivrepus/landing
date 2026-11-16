@@ -7,7 +7,15 @@
     <atom:link href="https://www.jokuh.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>Latest Jokuh newsroom articles and stories.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 09 Nov 2026 01:07:54 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 16 Nov 2026 01:05:06 GMT</lastBuildDate>
+    <item>
+      <title>Week 76: Say it once</title>
+      <link>https://www.jokuh.com/shipped/2026-w46</link>
+      <guid isPermaLink="true">https://www.jokuh.com/shipped/2026-w46</guid>
+      <description>Tell the Ask OO bar what you want to remember and it lands in your day. Ask OO for a hand in a chat, and open anyone&apos;s page to see what&apos;s open between you.</description>
+      <category>Shipped</category>
+      <pubDate>Sun, 15 Nov 2026 12:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Week 75: OO keeps your promises</title>
       <link>https://www.jokuh.com/shipped/2026-w45</link>

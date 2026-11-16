@@ -1,10 +1,63 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-09T01:07:54.783Z",
-  "totalCommits": 6578,
+  "generatedAt": "2026-11-16T01:05:06.902Z",
+  "totalCommits": 7169,
   "since": "2023-12-08",
   "url": "https://www.jokuh.com/shipped",
   "weeks": [
+    {
+      "slug": "2026-w46",
+      "week": 76,
+      "start": "2026-11-09",
+      "end": "2026-11-15",
+      "publishedAt": "2026-11-15",
+      "headline": "Say it once",
+      "dek": "Tell the Ask OO bar what you want to remember and it lands in your day. Ask OO for a hand in a chat, and open anyone's page to see what's open between you.",
+      "commits": 546,
+      "url": "https://www.jokuh.com/shipped/2026-w46",
+      "items": [
+        {
+          "area": "Home",
+          "title": "Say it once, it lands in your day",
+          "body": "The Ask OO bar now takes things you want to remember. Pick Note, Task, Reminder or Meeting, or leave it on Auto and let OO work it out. Paste a list and every line saves in one go. Each save comes with Undo, and View takes you to it on your Spine.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Chat",
+          "title": "Ask OO for a hand in a chat",
+          "body": "Mention @oo in a chat and it answers with a card instead of a wall of text. A task goes to the person it's for, who can accept it, move the time or mark it done. Chores show whose turn it is, and groceries go on a Home list you both keep.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "People",
+          "title": "See what's between you",
+          "body": "Open anyone's page for the things still open between you: promises either of you made, trips and events you share, your last call and its notes. It also shows a missed call to return, meetings coming up and the group chats you're both in.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Calls",
+          "title": "Recordings you can skim",
+          "body": "A recorded call now opens with who spoke and when, the topics, the key points and what was decided. Tap a point to jump to that moment in the full transcript, and tick off the to-dos as you go.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Chat",
+          "title": "Tap an address in a chat",
+          "body": "Street addresses in your chats are now tappable. Tap one to copy it or get directions. Shared locations get a Directions button too.",
+          "platforms": [
+            "Web"
+          ]
+        }
+      ]
+    },
     {
       "slug": "2026-w45",
       "week": 75,
@@ -13,7 +66,7 @@
       "publishedAt": "2026-11-08",
       "headline": "OO keeps your promises",
       "dek": "OO now keeps track of what was promised in calls and chats, and on the web you can hand a job to Queen OO. Notifications get quieter, too.",
-      "commits": 877,
+      "commits": 922,
       "url": "https://www.jokuh.com/shipped/2026-w45",
       "items": [
         {
@@ -759,49 +812,6 @@
           "body": "The web app skips the heavy background work until you need it.",
           "platforms": [
             "Web"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "2026-w34",
-      "week": 64,
-      "start": "2026-08-17",
-      "end": "2026-08-23",
-      "publishedAt": "2026-08-23",
-      "headline": "Under the hood",
-      "dek": "A quiet week on the surface. Underneath, we tightened the walls around your account.",
-      "commits": 7,
-      "url": "https://www.jokuh.com/shipped/2026-w34",
-      "items": [
-        {
-          "area": "Privacy",
-          "title": "Stronger account boundaries",
-          "body": "A full pass over sign-in, database access rules and our service gateway.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web",
-            "Android"
-          ]
-        },
-        {
-          "area": "Platform",
-          "title": "Recovers when things go wrong",
-          "body": "New crash and timeout recovery, so a bad network moment doesn't take the app down with it.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web"
-          ]
-        },
-        {
-          "area": "Wallet",
-          "title": "A cleaner wallet",
-          "body": "A new wallet header and simpler token rows.",
-          "platforms": [
-            "iOS",
-            "Mac"
           ]
         }
       ]

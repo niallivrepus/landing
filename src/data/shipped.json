@@ -2,6 +2,58 @@
   "firstWeekStart": "2025-06-02",
   "weeks": [
     {
+      "slug": "2026-w46",
+      "kind": "week",
+      "week": 76,
+      "start": "2026-11-09",
+      "end": "2026-11-15",
+      "publishedAt": "2026-11-15",
+      "headline": "Say it once",
+      "dek": "Tell the Ask OO bar what you want to remember and it lands in your day. Ask OO for a hand in a chat, and open anyone's page to see what's open between you.",
+      "items": [
+        {
+          "area": "Home",
+          "title": "Say it once, it lands in your day",
+          "body": "The Ask OO bar now takes things you want to remember. Pick Note, Task, Reminder or Meeting, or leave it on Auto and let OO work it out. Paste a list and every line saves in one go. Each save comes with Undo, and View takes you to it on your Spine.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Chat",
+          "title": "Ask OO for a hand in a chat",
+          "body": "Mention @oo in a chat and it answers with a card instead of a wall of text. A task goes to the person it's for, who can accept it, move the time or mark it done. Chores show whose turn it is, and groceries go on a Home list you both keep.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "People",
+          "title": "See what's between you",
+          "body": "Open anyone's page for the things still open between you: promises either of you made, trips and events you share, your last call and its notes. It also shows a missed call to return, meetings coming up and the group chats you're both in.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Calls",
+          "title": "Recordings you can skim",
+          "body": "A recorded call now opens with who spoke and when, the topics, the key points and what was decided. Tap a point to jump to that moment in the full transcript, and tick off the to-dos as you go.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Chat",
+          "title": "Tap an address in a chat",
+          "body": "Street addresses in your chats are now tappable. Tap one to copy it or get directions. Shared locations get a Directions button too.",
+          "platforms": [
+            "Web"
+          ]
+        }
+      ]
+    },
+    {
       "slug": "2026-w45",
       "kind": "week",
       "week": 75,
