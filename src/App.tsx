@@ -56,6 +56,8 @@ const StoriesPage = lazyNamed(() => import("./pages/StoriesPage"), "StoriesPage"
 const PitchDeckPage = lazyNamed(() => import("./pages/PitchDeckPage"), "PitchDeckPage");
 /** Unlisted concept for the GenLayer team; noindex, not in nav/search/sitemap. */
 const AgentCourtConceptPage = lazyNamed(() => import("./pages/AgentCourtConceptPage"), "AgentCourtConceptPage");
+/** Unlisted "Build your town" preview; noindex, not in nav/search/sitemap. */
+const TownConceptPage = lazyNamed(() => import("./pages/TownConceptPage"), "TownConceptPage");
 const ShippedPage = lazyNamed(() => import("./pages/ShippedPage"), "ShippedPage");
 const ShippedWeekPage = lazyNamed(() => import("./pages/ShippedPage"), "ShippedWeekPage");
 const ShippedSpinePage = lazyNamed(() => import("./pages/ShippedSpinePage"), "ShippedSpinePage");
@@ -206,6 +208,7 @@ export default function App() {
           <Route path="/invest" element={<InvestPage />} />
           <Route path="/pitchdeck" element={<PitchDeckPage />} />
           <Route path="/concepts/agent-court" element={<AgentCourtConceptPage />} />
+          <Route path="/concepts/town" element={<TownConceptPage />} />
           <Route path="/pitch-deck" element={<Navigate to="/pitchdeck" replace />} />
           <Route path="/charter" element={<Navigate to="/manifesto" replace />} />
           <Route path="/careers" element={<CareersPage />} />

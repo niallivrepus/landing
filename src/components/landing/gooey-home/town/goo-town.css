@@ -1,0 +1,615 @@
+/* "Build your town" section. Tokens follow the Gooey home (.gh) and switch with data-scheme. */
+.gt {
+  --gt-sky-top: #0b1630;
+  --gt-sky-bottom: #2a2350;
+  --gt-sun: #ffcf6b;
+  --gt-cloud: rgba(255, 255, 255, 0.14);
+  --gt-bird: rgba(255, 255, 255, 0.75);
+  --gt-ink: #ffffff;
+  --gt-ink-2: rgba(255, 255, 255, 0.66);
+  --gt-label-bg: rgba(10, 10, 14, 0.62);
+  --gt-lot: rgba(255, 255, 255, 0.5);
+  display: grid;
+  gap: 16px;
+  color: var(--gt-ink);
+}
+.gt[data-scheme="light"] {
+  --gt-sky-top: #8fd3ff;
+  --gt-sky-bottom: #e8f6ff;
+  --gt-sun: #ffb800;
+  --gt-cloud: rgba(255, 255, 255, 0.95);
+  --gt-bird: rgba(30, 40, 60, 0.7);
+  --gt-ink: #111111;
+  --gt-ink-2: rgba(17, 17, 17, 0.62);
+  --gt-label-bg: rgba(255, 255, 255, 0.85);
+  --gt-lot: rgba(40, 70, 30, 0.45);
+}
+
+.gt-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 36px;
+  background: linear-gradient(180deg, var(--gt-sky-top), var(--gt-sky-bottom) 55%, var(--gt-sky-bottom));
+  box-shadow: var(--gh-phone-shadow, 0 30px 60px -30px rgba(0, 0, 0, 0.6));
+  isolation: isolate;
+}
+.gt-stage {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform-origin: 0 0;
+}
+.gt-goo {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+/* Sky */
+.gt-sky {
+  position: absolute;
+  inset: 0 0 auto 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.gt-sun {
+  position: absolute;
+  right: 9%;
+  top: 34px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--gt-sun);
+  box-shadow: 0 0 60px 10px color-mix(in srgb, var(--gt-sun) 45%, transparent);
+}
+.gt[data-scheme="dark"] .gt-sun {
+  width: 44px;
+  height: 44px;
+  background: #f4f1e6;
+  box-shadow: 0 0 40px 6px rgba(244, 241, 230, 0.25), inset -10px -4px 0 0 #d9d3c0;
+}
+.gt-cloud {
+  position: absolute;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--gt-cloud);
+  animation: gt-drift linear infinite;
+}
+.gt-cloud::before,
+.gt-cloud::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+.gt-cloud::before {
+  width: 34px;
+  height: 34px;
+  left: 14px;
+  top: -16px;
+}
+.gt-cloud::after {
+  width: 26px;
+  height: 26px;
+  left: 42px;
+  top: -10px;
+}
+.gt-cloud--a {
+  width: 96px;
+  top: 52px;
+  animation-duration: 70s;
+  animation-delay: -20s;
+}
+.gt-cloud--b {
+  width: 76px;
+  top: 104px;
+  animation-duration: 95s;
+  animation-delay: -60s;
+}
+.gt-cloud--c {
+  width: 120px;
+  top: 30px;
+  animation-duration: 120s;
+  animation-delay: -5s;
+}
+@keyframes gt-drift {
+  from {
+    transform: translateX(-160px);
+  }
+  to {
+    transform: translateX(1260px);
+  }
+}
+
+.gt-bird {
+  position: absolute;
+  left: 0;
+  color: var(--gt-bird);
+  animation: gt-fly linear infinite;
+}
+.gt-bird__bob {
+  display: block;
+  animation: gt-bob 2.4s ease-in-out infinite alternate;
+}
+.gt-bird__wings {
+  display: block;
+  transform-origin: 50% 60%;
+  animation: gt-flap 0.42s ease-in-out infinite alternate;
+}
+@keyframes gt-fly {
+  from {
+    transform: translateX(-40px);
+  }
+  to {
+    transform: translateX(1140px);
+  }
+}
+@keyframes gt-bob {
+  from {
+    transform: translateY(-6px);
+  }
+  to {
+    transform: translateY(8px);
+  }
+}
+@keyframes gt-flap {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(-0.45);
+  }
+}
+
+/* Buildings (inside the goo filter) */
+.gt-bldg {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.gt-bldg.is-picked {
+  transform: scale(1.06);
+}
+.gt-bldg.is-fresh {
+  animation: gt-pop 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes gt-pop {
+  0% {
+    transform: scale(0.1, 0.1);
+  }
+  45% {
+    transform: scale(1.18, 0.86);
+  }
+  70% {
+    transform: scale(0.94, 1.08);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+.gt-tree {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: gt-sway 3.6s ease-in-out infinite alternate;
+}
+@keyframes gt-sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+/* Tap targets + roof words */
+.gt-hit,
+.gt-lot {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -58%);
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: #ffffff;
+  font: inherit;
+}
+.gt-hit__icon {
+  display: grid;
+  place-items: center;
+  margin-top: 18%;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
+.gt-hit__word {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--gt-ink);
+  background: var(--gt-label-bg);
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease;
+}
+.gt-hit:hover .gt-hit__word,
+.gt-hit.is-picked .gt-hit__word {
+  transform: translateX(-50%) scale(1.08);
+}
+.gt-hit.is-picked .gt-hit__word {
+  background: var(--gt-ink);
+  color: var(--gh-bg, #050505);
+}
+.gt-hit:focus-visible,
+.gt-lot:focus-visible,
+.gt-chip:focus-visible,
+.gt-build__input:focus-visible {
+  outline: 2px solid var(--gh-focus, #2c81ff);
+  outline-offset: 3px;
+  border-radius: 18px;
+}
+.gt-lot {
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px dashed var(--gt-lot);
+  color: var(--gt-lot);
+  animation: gt-breathe 2.4s ease-in-out infinite;
+}
+.gt-lot:hover {
+  color: var(--gt-ink);
+  border-color: var(--gt-ink);
+}
+@keyframes gt-breathe {
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+/* People + agents */
+.gt-person {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  margin: -20px 0 0 -10px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 4px 6px -2px rgba(0, 0, 0, 0.35);
+  will-change: transform;
+  pointer-events: none;
+}
+.gt-person--still {
+  position: absolute;
+  top: 0;
+  margin: 0 0 0 -10px;
+  animation: gt-talk 1.4s ease-in-out infinite alternate;
+}
+@keyframes gt-talk {
+  to {
+    transform: translateY(-3px);
+  }
+}
+.gt-oncall {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.gt-oncall__ring {
+  position: absolute;
+  left: -46px;
+  top: -10px;
+  width: 92px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #ff2d55;
+  opacity: 0;
+  animation: gt-ring 2.2s ease-out infinite;
+}
+@keyframes gt-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+.gt-chat {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.gt-chat__msg {
+  position: absolute;
+  top: 0;
+  width: 22px;
+  height: 14px;
+  border-radius: 8px 8px 8px 2px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  animation: gt-rise 3.9s ease-out infinite;
+}
+@keyframes gt-rise {
+  0% {
+    transform: translate(-50%, 10px) scale(0.4);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -46px) scale(0.9);
+    opacity: 0;
+  }
+}
+.gt-hall-oo {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+  animation: gt-talk 2s ease-in-out infinite alternate;
+}
+.gt-agent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: -30px 0 0 -14px;
+  will-change: transform;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 2;
+}
+.gt-agent__pop {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  transform: translate(-50%, 4px) scale(0.9);
+  white-space: nowrap;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #ff7a00;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.gt-agent__pop.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* Town sign */
+.gt-sign {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  pointer-events: none;
+}
+.gt-sign__name {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--gt-ink);
+  text-shadow: 0 2px 18px color-mix(in srgb, var(--gt-sky-bottom) 80%, transparent);
+}
+.gt-sign__sub {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gt-ink-2);
+}
+
+/* Card + build panel */
+.gt-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 16px;
+}
+@media (max-width: 720px) {
+  .gt-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.gt-card,
+.gt-build {
+  border-radius: 28px;
+  padding: 20px 22px;
+  min-width: 0;
+}
+.gt-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.gt-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: var(--gt-accent);
+  flex: none;
+}
+.gt-card__name {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gt-ink-2);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.gt-card__soon {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gt-accent) 22%, transparent);
+  color: var(--gt-accent);
+}
+.gt-card__plain {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.gt-card__does {
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 60ch;
+}
+.gt-card__swap {
+  margin: 14px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: baseline;
+  font-size: 14px;
+}
+.gt-card__was {
+  color: var(--gt-ink-2);
+}
+.gt-card__was-what {
+  font-weight: 700;
+  text-decoration: line-through;
+  text-decoration-color: var(--gt-accent);
+  text-decoration-thickness: 2px;
+}
+.gt-card__moment {
+  margin: 12px 0 0;
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--gt-accent) 16%, transparent);
+}
+.gt-build {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.gt-build__label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gt-ink-2);
+}
+.gt-build__input {
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gt-ink);
+  background: color-mix(in srgb, var(--gt-ink) 6%, transparent);
+  border: 0;
+  border-radius: 14px;
+  padding: 10px 14px;
+  min-width: 0;
+}
+.gt-build__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gt-ink);
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.gt-chip svg {
+  color: var(--gt-accent, currentColor);
+}
+.gt-chip:hover {
+  transform: scale(1.05);
+}
+.gt-chip:active {
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gt *,
+  .gt *::before,
+  .gt *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Section wrapper */
+.gts {
+  display: grid;
+  gap: 28px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-block: 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.gts .gh-intro {
+  margin-top: 0;
+  padding: 0;
+}
+.gts-eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.gts-swaps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+.gts-swaps li {
+  border-radius: 20px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.gts-swaps__was {
+  font-size: 13px;
+  color: var(--gh-ink-3);
+  text-decoration: line-through;
+}
+.gts-swaps__now {
+  font-size: 15px;
+  font-weight: 700;
+}
