@@ -1,198 +1,228 @@
 /**
- * **Purpose:** The "Build your town" section's model: the seven building kinds (the app's own plain words and
- * purposes from jokuh-live `frontend/src/bubbles/town/town-city-model.ts` `TOWN_KINDS`, plus the Agents building
- * from Depth lane H1), what each replaces in a team chat, two stage layouts (wide and phone), and the walkers'
- * routes. Pure, no React.
- * **Rules:** plain words, no dashes, OO is intelligence, never name another chat app.
+ * **Purpose:** The "Build your town" section's model. One town holds your community (the front, open to everyone)
+ * and your team (the back, behind the hedge). Building words follow the app's town kinds (jokuh-live
+ * `frontend/src/bubbles/town/town-city-model.ts` `TOWN_KINDS`), the front door follows `TownPublicFront`, the
+ * visitor view follows Town settings "See it as a visitor", the Workshop is Depth lane H1. Two stage layouts (wide,
+ * phone), the people (Agents of Chaos portraits) and their routes. Pure, no React. Demo data only.
+ * **Rules:** grandma words, no dashes, OO is intelligence, never name another chat app.
  */
 
-export type TownBuildingKind = "townHall" | "plaza" | "stage" | "library" | "agents" | "market" | "park";
+export type TownBuildingKind = "gate" | "plaza" | "stage" | "market" | "townHall" | "team" | "library" | "agents";
+export type TownSide = "front" | "back" | "both";
+export type TownView = "team" | "visitor";
+
+export type SceneLine = { who?: TownPersonId | "oo" | "baby"; text: string; strong?: boolean };
+export type TownScene = { lines: SceneLine[]; chips?: string[] };
 
 export type TownBuildingSpec = {
   kind: TownBuildingKind;
-  /** The big plain word on the roof (app parity). */
   plain: string;
-  /** The building's name in town. */
   name: string;
   accent: string;
+  side: TownSide;
   does: string;
-  /** What it stands in for in a team chat today. */
-  replaces: string;
-  /** A tiny live moment shown in the card. */
-  moment: string;
+  /** What this replaces today, in plain words. */
+  instead: string;
+  scene: TownScene;
+  /** A different moment when a visitor looks (Town Hall answers visitors too). */
+  visitorScene?: TownScene;
   soon?: boolean;
 };
 
+export type TownPersonId = "kenji" | "elara" | "rowan" | "lyra" | "june" | "sloane" | "malik" | "lekishon";
+export type TownPerson = {
+  id: TownPersonId;
+  name: string;
+  face: string;
+  side: "back" | "front";
+  shares: string;
+  promise: string;
+};
+
+const FACE = "/images/agents-of-chaos/thumbs";
+export const PEOPLE: readonly TownPerson[] = [
+  { id: "kenji", name: "Kenji Sato", face: `${FACE}/01-kenji-sato.jpg`, side: "back", shares: "48 messages · 3 calls · 5 files", promise: "Sends the deck Friday" },
+  { id: "elara", name: "Elara Vance", face: `${FACE}/02-elara-vance.jpg`, side: "back", shares: "62 messages · 4 calls · 2 files", promise: "Picks the launch day" },
+  { id: "rowan", name: "Rowan Kessler", face: `${FACE}/04-rowan-kessler.jpg`, side: "back", shares: "21 messages · 2 calls", promise: "Checks the venue Thursday" },
+  { id: "lyra", name: "Lyra Bloom", face: `${FACE}/05-lyra-bloom.jpg`, side: "back", shares: "33 messages · 1 call · 9 photos", promise: "Books the venue" },
+  { id: "june", name: "June Rossi", face: `${FACE}/06-june-rossi.jpg`, side: "front", shares: "Joined today", promise: "Going to Saturday's meetup" },
+  { id: "sloane", name: "Sloane Marigold", face: `${FACE}/07-sloane-marigold.jpg`, side: "front", shares: "12 messages · 1 booking", promise: "Going to Saturday's meetup" },
+  { id: "malik", name: "Malik Al Rashid", face: `${FACE}/08-malik-al-rashid.jpg`, side: "front", shares: "30 messages in the Main Square", promise: "Asked about the meetup" },
+  { id: "lekishon", name: "Lekishon", face: `${FACE}/03-lekishon.jpg`, side: "front", shares: "8 messages · 2 photos", promise: "Shared the meetup photos" },
+];
+export const personById = (id: TownPersonId) => PEOPLE.find((p) => p.id === id)!;
+
 export const TOWN_BUILDINGS: Record<TownBuildingKind, TownBuildingSpec> = {
+  gate: {
+    kind: "gate",
+    plain: "Front door",
+    name: "Welcome",
+    accent: "#ff5fa2",
+    side: "front",
+    does: "Where new people walk in. Your welcome and your town rules are right at the door.",
+    instead: "An invite link and a welcome post nobody reads",
+    scene: { lines: [{ who: "june", text: "June just walked in", strong: true }, { text: "She read the town rules and said hi in the Main Square." }], chips: ["Say welcome"] },
+  },
+  plaza: {
+    kind: "plaza",
+    plain: "Main Square",
+    name: "Chat",
+    accent: "#0066ff",
+    side: "front",
+    does: "Your community talks here. Anyone in town can join, and nobody needs a second app.",
+    instead: "A separate community app",
+    scene: { lines: [{ who: "malik", text: "Is the meetup still on Saturday?" }, { who: "kenji", text: "Yes! 6 PM at the Stage." }] },
+  },
+  stage: {
+    kind: "stage",
+    plain: "Stage",
+    name: "Calls",
+    accent: "#ff2d55",
+    side: "both",
+    does: "Calls and live events. Walk in to join. When it ends, the notes and who promised what are saved for you.",
+    instead: "A separate video app, and notes nobody writes",
+    scene: { lines: [{ text: "Call ended · 24 min · 6 people", strong: true }, { who: "kenji", text: "Kenji sends the deck Friday" }, { who: "lyra", text: "Lyra books the venue" }], chips: ["Notes are in the Library"] },
+  },
+  market: {
+    kind: "market",
+    plain: "Shop",
+    name: "Tickets",
+    accent: "#ffb800",
+    side: "front",
+    does: "Sell things and take bookings. Every booking lands on the right day for everyone.",
+    instead: "A store page and a calendar that never match",
+    scene: { lines: [{ who: "sloane", text: "Sloane booked a ticket", strong: true }, { text: "On your day: Saturday 6 PM, Meetup, 24 going" }] },
+  },
   townHall: {
     kind: "townHall",
     plain: "Ask OO",
     name: "Town Hall",
     accent: "#2c81ff",
-    does: "Ask OO for help, answers and summaries about your town. It reads the rooms you let it read.",
-    replaces: "Search, pinned messages and catch up threads",
-    moment: "“What did we decide about the launch date?”",
+    side: "both",
+    does: "Ask OO anything about your town. It remembers what you decided, and answers visitors' questions at the front.",
+    instead: "Scrolling back for an hour to find what you decided",
+    scene: { lines: [{ who: "elara", text: "What did we decide about launch day?" }, { who: "oo", text: "Thursday the 20th. You decided it in the Team room, Nov 12 at 3:12 PM." }] },
+    visitorScene: { lines: [{ who: "sloane", text: "When is the next meetup?" }, { who: "oo", text: "Saturday at 6 PM on the Stage. Want a reminder?" }], chips: ["Remind me"] },
   },
-  plaza: {
-    kind: "plaza",
-    plain: "Chat",
-    name: "Main Square",
-    accent: "#0066ff",
-    does: "Talk with everyone in the town. Add a building for every topic and walk in to join it.",
-    replaces: "Channels",
-    moment: "3 new in #launch",
-  },
-  stage: {
-    kind: "stage",
-    plain: "Calls",
-    name: "Call room",
-    accent: "#ff2d55",
-    does: "Video and voice calls. Walk in to join, and everyone on the call stands outside so you can see who is there.",
-    replaces: "Voice rooms and meeting links",
-    moment: "4 people on a call",
+  team: {
+    kind: "team",
+    plain: "Team room",
+    name: "Just your team",
+    accent: "#00b8a9",
+    side: "back",
+    does: "Your team's own room, behind the hedge. Visitors never see it. You walk between both sides in one tap.",
+    instead: "A second workspace just for the team",
+    scene: { lines: [{ who: "elara", text: "Can we move launch to Thursday?" }, { who: "rowan", text: "Works for me. I'll tell the venue." }] },
   },
   library: {
     kind: "library",
-    plain: "Files",
-    name: "Library",
+    plain: "Library",
+    name: "Files",
     accent: "#9327ff",
-    does: "Keep and share documents and photos. Every file the town shares lands on one shelf.",
-    replaces: "The shared drive and pinned files",
-    moment: "Pitch v4.pdf added",
+    side: "back",
+    does: "Every file and photo from every room and call, on one shelf, with who shared it and when.",
+    instead: "A shared drive nobody can search",
+    scene: { lines: [{ who: "kenji", text: "Launch deck v4", strong: true }, { text: "From Thursday's call in the Stage" }, { who: "lekishon", text: "Meetup photos · 38" }] },
   },
   agents: {
     kind: "agents",
-    plain: "Agents",
-    name: "Workshop",
+    plain: "Workshop",
+    name: "Agents",
     accent: "#ff7a00",
-    does: "Agents with desks doing jobs for the town: draft the week's posts, sort the inbox, take notes. They ask before they act.",
-    replaces: "Bots and add ons",
-    moment: "Writer drafted 5 posts. Waiting on your yes",
+    side: "back",
+    does: "Agents with desks doing jobs for the town: write the week's posts, welcome new people, take notes. They ask before they act.",
+    instead: "Bots that only answer when you ping them",
+    scene: { lines: [{ who: "baby", text: "I wrote this week's 5 posts for the Main Square. Post them?" }], chips: ["Yes", "Change"] },
     soon: true,
-  },
-  market: {
-    kind: "market",
-    plain: "Shop",
-    name: "Shop",
-    accent: "#ffb800",
-    does: "Offer things and take bookings, right inside your town.",
-    replaces: "A separate store page",
-    moment: "New booking: Thursday 3 PM",
-  },
-  park: {
-    kind: "park",
-    plain: "Quiet room",
-    name: "Park",
-    accent: "#21dc11",
-    does: "A calm place to talk, with fewer alerts.",
-    replaces: "Muting a busy channel",
-    moment: "Alerts: only mentions",
   },
 };
 
-/** Built when the section opens; the rest are empty lots the visitor builds. */
-export const STARTER_TOWN: readonly TownBuildingKind[] = ["townHall", "plaza", "stage", "library"];
-export const BUILD_ORDER: readonly TownBuildingKind[] = ["townHall", "plaza", "stage", "library", "agents", "market", "park"];
+export const STARTER_TOWN: readonly TownBuildingKind[] = ["gate", "plaza", "townHall", "team", "library"];
+export const BUILD_ORDER: readonly TownBuildingKind[] = ["gate", "plaza", "stage", "market", "townHall", "team", "library", "agents"];
 
 export type Pt = { x: number; y: number };
 export type TownLayout = {
   w: number;
   h: number;
-  /** Where the ground starts (sky above). */
-  horizon: number;
-  lots: Record<TownBuildingKind, Pt>;
-  /** Blobs (x, y, r) that make the goo island. */
-  island: readonly [number, number, number][];
-  trees: readonly Pt[];
   scale: number;
+  lots: Record<TownBuildingKind, Pt>;
+  island: readonly [number, number, number, number][];
+  hedge: readonly Pt[];
+  /** The team side, for the visitor frost (x, y, w, h). */
+  back: { x: number; y: number; w: number; h: number };
+  trees: readonly Pt[];
+  earth: { cx: number; cy: number; r: number };
+  sign: Pt;
 };
 
 export const WIDE: TownLayout = {
   w: 1100,
-  h: 600,
-  horizon: 200,
+  h: 660,
   scale: 1,
   lots: {
-    townHall: { x: 550, y: 330 },
-    plaza: { x: 335, y: 285 },
-    stage: { x: 765, y: 285 },
-    library: { x: 300, y: 465 },
-    agents: { x: 800, y: 465 },
-    market: { x: 550, y: 505 },
-    park: { x: 125, y: 375 },
+    gate: { x: 120, y: 395 },
+    plaza: { x: 300, y: 300 },
+    stage: { x: 285, y: 470 },
+    market: { x: 470, y: 500 },
+    townHall: { x: 550, y: 335 },
+    team: { x: 800, y: 290 },
+    library: { x: 800, y: 465 },
+    agents: { x: 975, y: 390 },
   },
   island: [
-    [550, 390, 230],
-    [330, 360, 190],
-    [770, 360, 190],
-    [160, 395, 140],
-    [940, 400, 130],
-    [420, 470, 150],
-    [680, 470, 150],
+    [550, 390, 250, 150],
+    [300, 375, 230, 140],
+    [810, 375, 240, 140],
+    [120, 410, 110, 80],
+    [985, 405, 115, 85],
+    [430, 480, 160, 80],
+    [690, 480, 160, 80],
   ],
+  hedge: [
+    { x: 680, y: 245 }, { x: 676, y: 290 }, { x: 684, y: 335 }, { x: 688, y: 460 }, { x: 680, y: 505 },
+  ],
+  back: { x: 668, y: 200, w: 432, h: 360 },
   trees: [
-    { x: 975, y: 345 },
-    { x: 1010, y: 400 },
-    { x: 960, y: 450 },
-    { x: 205, y: 290 },
-    { x: 450, y: 235 },
-    { x: 660, y: 230 },
+    { x: 205, y: 255 }, { x: 420, y: 250 }, { x: 70, y: 350 }, { x: 390, y: 410 }, { x: 900, y: 255 }, { x: 1030, y: 345 },
   ],
+  earth: { cx: 550, cy: 1720, r: 1260 },
+  sign: { x: 550, y: 96 },
 };
 
 export const TALL: TownLayout = {
   w: 400,
-  h: 650,
-  horizon: 150,
+  h: 880,
   scale: 0.78,
   lots: {
-    townHall: { x: 200, y: 370 },
-    plaza: { x: 95, y: 265 },
-    stage: { x: 305, y: 265 },
-    library: { x: 90, y: 480 },
-    agents: { x: 310, y: 480 },
-    market: { x: 200, y: 590 },
-    park: { x: 200, y: 200 },
+    agents: { x: 200, y: 200 },
+    team: { x: 88, y: 275 },
+    library: { x: 312, y: 275 },
+    townHall: { x: 200, y: 420 },
+    plaza: { x: 85, y: 520 },
+    stage: { x: 315, y: 520 },
+    market: { x: 115, y: 640 },
+    gate: { x: 290, y: 650 },
   },
   island: [
-    [200, 380, 175],
-    [200, 250, 135],
-    [110, 470, 115],
-    [290, 470, 115],
-    [200, 560, 120],
+    [200, 250, 175, 105],
+    [200, 420, 180, 115],
+    [200, 580, 180, 120],
   ],
-  trees: [
-    { x: 40, y: 360 },
-    { x: 362, y: 360 },
-    { x: 55, y: 580 },
-    { x: 345, y: 585 },
+  hedge: [
+    { x: 40, y: 345 }, { x: 72, y: 340 }, { x: 104, y: 338 }, { x: 136, y: 340 },
+    { x: 264, y: 340 }, { x: 296, y: 338 }, { x: 328, y: 340 }, { x: 360, y: 345 },
   ],
+  back: { x: 0, y: 130, w: 400, h: 222 },
+  trees: [{ x: 40, y: 450 }, { x: 362, y: 450 }, { x: 200, y: 700 }],
+  earth: { cx: 200, cy: 1330, r: 600 },
+  sign: { x: 200, y: 98 },
 };
 
-/** The door a walker stops at (just below the building). */
+/** The door a person stops at (just below the building). */
 export function doorOf(l: TownLayout, k: TownBuildingKind): Pt {
   const p = l.lots[k];
-  return { x: p.x, y: p.y + 44 * l.scale };
+  return { x: p.x, y: p.y + 46 * l.scale };
 }
-
-export const WALKERS = [
-  { name: "Maya", color: "#ff6b6b" },
-  { name: "Leo", color: "#ffb800" },
-  { name: "Ana", color: "#21c46b" },
-  { name: "Kai", color: "#2c81ff" },
-  { name: "Rae", color: "#9327ff" },
-  { name: "Jo", color: "#ff2d55" },
-  { name: "Sam", color: "#00b8d9" },
-  { name: "Ivy", color: "#ff7a00" },
-] as const;
-
-export const AGENT_JOBS: readonly { to: TownBuildingKind; doing: string; done: string }[] = [
-  { to: "library", doing: "Reading the brief", done: "Saved the notes" },
-  { to: "plaza", doing: "Reading #launch", done: "Drafted a summary" },
-  { to: "townHall", doing: "Checking with OO", done: "Asked you to approve" },
-  { to: "market", doing: "Checking bookings", done: "Sent you the list" },
-  { to: "stage", doing: "Taking call notes", done: "Notes are in the Library" },
-];
 
 /** A seeded random so the town looks the same on every visit. */
 export function rng(seed: number): () => number {
@@ -208,10 +238,13 @@ export function rng(seed: number): () => number {
 
 /** Path through the square: from → Town Hall's door ring → to (never through a building). */
 export function route(l: TownLayout, from: Pt, to: Pt): Pt[] {
-  const hall = l.lots.townHall;
-  const ring = { x: hall.x + (from.x < hall.x ? -1 : 1) * 70 * l.scale, y: hall.y + 70 * l.scale };
-  const ring2 = { x: hall.x + (to.x < hall.x ? -1 : 1) * 70 * l.scale, y: hall.y + 70 * l.scale };
-  return ring.x === ring2.x ? [from, ring, to] : [from, ring, ring2, to];
+  const hall = doorOf(l, "townHall");
+  const off = 60 * l.scale;
+  const side = (p: Pt) => (l.w > l.h ? (p.x < hall.x ? -1 : 1) : 0);
+  const vside = (p: Pt) => (l.w > l.h ? 0 : p.y < hall.y ? -1 : 1);
+  const a = { x: hall.x + side(from) * off, y: hall.y + 18 * l.scale + vside(from) * off };
+  const b = { x: hall.x + side(to) * off, y: hall.y + 18 * l.scale + vside(to) * off };
+  return a.x === b.x && a.y === b.y ? [from, a, to] : [from, a, b, to];
 }
 
 export function pathLength(pts: Pt[]): number {
@@ -220,7 +253,7 @@ export function pathLength(pts: Pt[]): number {
   return d;
 }
 
-export function pointAt(pts: Pt[], dist: number): Pt & { dir: number } {
+export function pointAt(pts: Pt[], dist: number): Pt {
   let left = dist;
   for (let i = 1; i < pts.length; i++) {
     const a = pts[i - 1]!;
@@ -228,10 +261,22 @@ export function pointAt(pts: Pt[], dist: number): Pt & { dir: number } {
     const seg = Math.hypot(b.x - a.x, b.y - a.y);
     if (left <= seg || i === pts.length - 1) {
       const t = seg ? Math.min(1, left / seg) : 1;
-      return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, dir: Math.sign(b.x - a.x) || 1 };
+      return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
     }
     left -= seg;
   }
-  const last = pts[pts.length - 1]!;
-  return { ...last, dir: 1 };
+  return pts[pts.length - 1]!;
 }
+
+/** Where each person may walk: your team goes everywhere, the community stays at the front. */
+export function placesFor(p: TownPerson, built: readonly TownBuildingKind[]): TownBuildingKind[] {
+  return built.filter((b) => b !== "agents" && (p.side === "back" || TOWN_BUILDINGS[b].side !== "back"));
+}
+
+export const AGENT_JOBS: readonly { to: TownBuildingKind; done: string }[] = [
+  { to: "plaza", done: "Drafted 5 posts" },
+  { to: "gate", done: "Welcomed June" },
+  { to: "stage", done: "Took the call notes" },
+  { to: "library", done: "Filed the deck" },
+  { to: "townHall", done: "Waiting on your yes" },
+];

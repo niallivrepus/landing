@@ -1,124 +1,160 @@
-import { BookOpen, Briefcase, Leaf, MessageCircle, Phone, Plus, ShoppingBag, Sparkles, type LucideIcon } from "lucide-react";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { createSquirclePath } from "@jokuh/gooey";
+import { BookOpen, Briefcase, DoorOpen, Lock, MessageCircle, Mic, Plus, Sparkles, Ticket, Users, type LucideIcon } from "lucide-react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { JokuhOO } from "../../../brand/JokuhOO";
+import { SquircleBox } from "../../../system";
 import { GooFilter } from "../GooFilter";
 import { babyOOLook } from "../GooHeroSwarm";
-import { GOO_ENV_PARAMS, gooParams, prefersReducedMotion, splexSpec, type GooScheme } from "../goo-kit";
+import { gooParams, prefersReducedMotion, splexSpec, GOO_ENV_PARAMS, type GooScheme } from "../goo-kit";
 import { useGooLoop } from "../use-goo-loop";
+import { TownSky } from "./TownSky";
 import {
   AGENT_JOBS,
   BUILD_ORDER,
+  PEOPLE,
   STARTER_TOWN,
   TALL,
   TOWN_BUILDINGS,
-  WALKERS,
   WIDE,
   doorOf,
   pathLength,
+  personById,
+  placesFor,
   pointAt,
-  rng,
   route,
   type Pt,
+  type SceneLine,
   type TownBuildingKind,
   type TownLayout,
+  type TownPerson,
+  type TownView,
 } from "./town-model";
 import "./goo-town.css";
 
 const ICONS: Record<TownBuildingKind, LucideIcon> = {
-  townHall: Sparkles,
+  gate: DoorOpen,
   plaza: MessageCircle,
-  stage: Phone,
+  stage: Mic,
+  market: Ticket,
+  townHall: Sparkles,
+  team: Users,
   library: BookOpen,
   agents: Briefcase,
-  market: ShoppingBag,
-  park: Leaf,
 };
 
 const AGENT_LOOKS = ["solar", "aether", "flame"] as const;
-const WALK_SPEED = 44;
-const AGENT_SPEED = 58;
-/** Buildings keep their shape: a tighter goo than the ground (house knobs 55/50 melt small roofs). */
-const BUILDING_GOO = gooParams(28, 62);
+const WALK_SPEED = 40;
+const AGENT_SPEED = 56;
+/** Buildings keep their shape: a tighter goo than the ground. */
+const BUILDING_GOO = gooParams(26, 64);
 
 type Mover = { path: Pt[]; len: number; dist: number; wait: number; at: TownBuildingKind; job: number };
 
-/** One goo building. Coordinates are in stage units around the lot centre; every part merges in the goo filter. */
+/** A squircle (Figma 100% smoothing, the app's shape) as an SVG path placed at (x, y). */
+function Sq({ x, y, w, h, r, fill, className }: { x: number; y: number; w: number; h: number; r: number; fill?: string; className?: string }) {
+  const d = useMemo(() => createSquirclePath({ width: w, height: h, cornerRadius: r, cornerSmoothing: 1 }), [w, h, r]);
+  return <path d={d} transform={`translate(${x} ${y})`} fill={fill} className={className} />;
+}
+
+/** One goo building, in stage units around its lot. Bodies are squircles; roofs, spires and awnings merge in the goo. */
 function BuildingShape({ kind, x, y, s, fill }: { kind: TownBuildingKind; x: number; y: number; s: number; fill: string }) {
   const r = (n: number) => n * s;
-  const body = <rect x={x - r(34)} y={y - r(28)} width={r(68)} height={r(56)} rx={r(16)} fill={fill} />;
+  const body = (w: number, h: number, top: number) => <Sq x={x - r(w / 2)} y={y - r(top)} w={r(w)} h={r(h)} r={r(22)} fill={fill} />;
   switch (kind) {
+    case "gate":
+      return (
+        <g>
+          <Sq x={x - r(40)} y={y - r(40)} w={r(20)} h={r(70)} r={r(9)} fill={fill} />
+          <Sq x={x + r(20)} y={y - r(40)} w={r(20)} h={r(70)} r={r(9)} fill={fill} />
+          <Sq x={x - r(44)} y={y - r(52)} w={r(88)} h={r(20)} r={r(10)} fill={fill} />
+          <circle cx={x} cy={y - r(60)} r={r(10)} fill={fill} />
+        </g>
+      );
     case "townHall":
       return (
         <g>
-          <rect x={x - r(44)} y={y - r(26)} width={r(88)} height={r(58)} rx={r(18)} fill={fill} />
-          <circle cx={x} cy={y - r(34)} r={r(28)} fill={fill} />
-          <rect x={x - r(4)} y={y - r(82)} width={r(8)} height={r(30)} rx={r(4)} fill={fill} />
-          <circle cx={x} cy={y - r(84)} r={r(7)} fill={fill} />
+          {body(96, 62, 28)}
+          <circle cx={x} cy={y - r(36)} r={r(28)} fill={fill} />
+          <rect x={x - r(4)} y={y - r(84)} width={r(8)} height={r(30)} rx={r(4)} fill={fill} />
+          <circle cx={x} cy={y - r(86)} r={r(7)} fill={fill} />
         </g>
       );
     case "plaza":
       return (
         <g>
-          {body}
-          <circle cx={x - r(14)} cy={y - r(34)} r={r(12)} fill={fill} />
-          <circle cx={x + r(12)} cy={y - r(40)} r={r(15)} fill={fill} />
+          {body(76, 58, 28)}
+          <circle cx={x - r(14)} cy={y - r(36)} r={r(12)} fill={fill} />
+          <circle cx={x + r(12)} cy={y - r(42)} r={r(15)} fill={fill} />
         </g>
       );
     case "stage":
       return (
         <g>
-          {body}
-          <rect x={x + r(10)} y={y - r(62)} width={r(7)} height={r(40)} rx={r(3.5)} fill={fill} />
-          <circle cx={x + r(13.5)} cy={y - r(64)} r={r(8)} fill={fill} />
-        </g>
-      );
-    case "library":
-      return (
-        <g>
-          <rect x={x - r(40)} y={y - r(4)} width={r(80)} height={r(32)} rx={r(12)} fill={fill} />
-          <rect x={x - r(32)} y={y - r(30)} width={r(64)} height={r(30)} rx={r(12)} fill={fill} />
-          <rect x={x - r(22)} y={y - r(52)} width={r(44)} height={r(26)} rx={r(11)} fill={fill} />
-        </g>
-      );
-    case "agents":
-      return (
-        <g>
-          <rect x={x - r(40)} y={y - r(26)} width={r(80)} height={r(54)} rx={r(16)} fill={fill} />
-          <rect x={x - r(28)} y={y - r(54)} width={r(14)} height={r(30)} rx={r(6)} fill={fill} />
-          <circle cx={x - r(21)} cy={y - r(60)} r={r(6)} fill={fill} />
+          {body(84, 52, 22)}
+          <ellipse cx={x} cy={y - r(26)} rx={r(46)} ry={r(16)} fill={fill} />
+          <rect x={x + r(22)} y={y - r(62)} width={r(7)} height={r(34)} rx={r(3.5)} fill={fill} />
+          <circle cx={x + r(25.5)} cy={y - r(64)} r={r(8)} fill={fill} />
         </g>
       );
     case "market":
       return (
         <g>
-          {body}
+          {body(74, 54, 26)}
           {[-27, -9, 9, 27].map((dx) => (
             <circle key={dx} cx={x + r(dx)} cy={y - r(30)} r={r(11)} fill={fill} />
           ))}
         </g>
       );
-    case "park":
+    case "team":
       return (
         <g>
-          <circle cx={x - r(22)} cy={y - r(6)} r={r(22)} fill={fill} />
-          <circle cx={x + r(18)} cy={y - r(16)} r={r(26)} fill={fill} />
-          <circle cx={x + r(4)} cy={y + r(16)} r={r(18)} fill={fill} />
+          {body(76, 58, 28)}
+          <Sq x={x - r(26)} y={y - r(56)} w={r(52)} h={r(34)} r={r(14)} fill={fill} />
+        </g>
+      );
+    case "library":
+      return (
+        <g>
+          <Sq x={x - r(42)} y={y - r(4)} w={r(84)} h={r(34)} r={r(14)} fill={fill} />
+          <Sq x={x - r(33)} y={y - r(30)} w={r(66)} h={r(32)} r={r(13)} fill={fill} />
+          <Sq x={x - r(23)} y={y - r(53)} w={r(46)} h={r(28)} r={r(12)} fill={fill} />
+        </g>
+      );
+    case "agents":
+      return (
+        <g>
+          {body(84, 56, 26)}
+          <Sq x={x - r(30)} y={y - r(56)} w={r(16)} h={r(32)} r={r(7)} fill={fill} />
+          <circle cx={x - r(22)} cy={y - r(62)} r={r(6)} fill={fill} />
         </g>
       );
   }
 }
 
-/** A small bird: two wings that flap (CSS), flown across the sky by CSS. */
-function Bird({ i, top }: { i: number; top: number }) {
+/** Crisp details on top of the goo: a door and two lit windows. */
+function BuildingFace({ kind, x, y, s }: { kind: TownBuildingKind; x: number; y: number; s: number }) {
+  const r = (n: number) => n * s;
+  if (kind === "gate") return <Sq x={x - r(20)} y={y - r(32)} w={r(40)} h={r(62)} r={r(14)} className="gt-door gt-door--open" />;
   return (
-    <span className="gt-bird" style={{ top: `${top}%`, animationDelay: `${-i * 4.3}s`, animationDuration: `${17 + (i % 3) * 4}s` }} aria-hidden>
-      <span className="gt-bird__bob" style={{ animationDelay: `${-i * 0.7}s` }}>
-        <svg width={22} height={12} viewBox="0 0 22 12" className="gt-bird__wings" style={{ animationDelay: `${-i * 0.13}s` }}>
-          <path d="M1 4 Q6 -1 11 7 Q16 -1 21 4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
-    </span>
+    <g>
+      <Sq x={x - r(9)} y={y + r(6)} w={r(18)} h={r(24)} r={r(7)} className="gt-door" />
+      {kind !== "library" ? (
+        <>
+          {[-22, -7, 8].map((dx) => (
+            <Sq key={dx} x={x + r(dx)} y={y - r(10)} w={r(14)} h={r(9)} r={r(3)} className="gt-window" />
+          ))}
+        </>
+      ) : null}
+    </g>
   );
+}
+
+function Who({ who, size = 24 }: { who: SceneLine["who"]; size?: number }) {
+  if (!who) return null;
+  if (who === "oo") return <JokuhOO size={size} />;
+  if (who === "baby") return <JokuhOO size={size} look={babyOOLook("solar")} />;
+  const p = personById(who);
+  return <img className="gt-face gt-face--sm" src={p.face} alt="" width={size * 0.8} height={size} />;
 }
 
 export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
@@ -129,6 +165,8 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
   const [built, setBuilt] = useState<TownBuildingKind[]>([...STARTER_TOWN]);
   const [fresh, setFresh] = useState<TownBuildingKind | null>(null);
   const [selected, setSelected] = useState<TownBuildingKind>("townHall");
+  const [person, setPerson] = useState<TownPerson | null>(null);
+  const [view, setView] = useState<TownView>("team");
   const [touched, setTouched] = useState(false);
   const [townName, setTownName] = useState("Your town");
   const [reduced] = useState(prefersReducedMotion);
@@ -138,14 +176,13 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
   const layoutRef = useRef(layout);
   layoutRef.current = layout;
 
-  const walkerEls = useRef<(HTMLDivElement | null)[]>([]);
+  const walkerEls = useRef<(HTMLButtonElement | null)[]>([]);
   const agentEls = useRef<(HTMLDivElement | null)[]>([]);
   const popEls = useRef<(HTMLSpanElement | null)[]>([]);
   const walkers = useRef<Mover[]>([]);
   const agents = useRef<Mover[]>([]);
   const popUntil = useRef<number[]>([-1, -1, -1]);
 
-  // Fit: phone layout under 640 px, wide above. ResizeObserver only, never read in the loop.
   useEffect(() => {
     const el = frameEl.current;
     if (!el) return undefined;
@@ -159,33 +196,20 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
     return () => ro.disconnect();
   }, []);
 
-  // (Re)seed people whenever the layout changes: each starts at a door, mid stroll.
   useEffect(() => {
-    const rand = rng(7);
-    walkers.current = WALKERS.map((_, i) => {
-      const from = STARTER_TOWN[i % STARTER_TOWN.length]!;
-      const to = STARTER_TOWN[(i + 1 + Math.floor(rand() * 3)) % STARTER_TOWN.length]!;
+    walkers.current = PEOPLE.map((p, i) => {
+      const places = placesFor(p, STARTER_TOWN);
+      const from = places[i % places.length]!;
+      const to = places[(i + 1) % places.length]!;
       const path = route(layout, doorOf(layout, from), doorOf(layout, to));
       const len = pathLength(path);
-      return { path, len, dist: rand() * len, wait: 0, at: to, job: 0 };
+      return { path, len, dist: ((i * 0.37) % 1) * len, wait: 0, at: to, job: 0 };
     });
     agents.current = AGENT_LOOKS.map((_, i) => {
       const home = doorOf(layout, "agents");
-      return { path: [home, home], len: 0, dist: 0, wait: 0.6 + i * 1.4, at: "agents", job: i };
+      return { path: [home, home], len: 0, dist: 0, wait: 0.4 + i * 1.5, at: "agents", job: i };
     });
   }, [layout]);
-
-  const nextWalk = (m: Mover, rand: number) => {
-    const l = layoutRef.current;
-    const options = builtRef.current.filter((b) => b !== m.at && b !== "agents");
-    const to = options[Math.floor(rand * options.length)] ?? "townHall";
-    const jitter = (rand - 0.5) * 30 * l.scale;
-    const end = doorOf(l, to);
-    m.path = route(l, m.path[m.path.length - 1]!, { x: end.x + jitter, y: end.y + Math.abs(jitter) * 0.3 });
-    m.len = pathLength(m.path);
-    m.dist = 0;
-    m.at = to;
-  };
 
   const paint = (dt: number, t: number) => {
     const l = layoutRef.current;
@@ -194,12 +218,19 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
       const m = ws[i]!;
       if (m.wait > 0) m.wait -= dt;
       else if (m.dist >= m.len) {
-        m.wait = 1.2 + ((i * 7919 + Math.floor(t)) % 9) * 0.35;
-        nextWalk(m, ((i * 0.618 + t * 0.37) % 1 + 1) % 1);
+        m.wait = 1.4 + ((i * 7919 + Math.floor(t)) % 9) * 0.4;
+        const places = placesFor(PEOPLE[i]!, builtRef.current).filter((b) => b !== m.at);
+        const to = places[Math.floor((((i * 0.618 + t * 0.37) % 1) + 1) % 1 * places.length)] ?? "townHall";
+        const end = doorOf(l, to);
+        const jitter = ((i % 5) - 2) * 9 * l.scale;
+        m.path = route(l, m.path[m.path.length - 1]!, { x: end.x + jitter, y: end.y + Math.abs(jitter) * 0.4 });
+        m.len = pathLength(m.path);
+        m.dist = 0;
+        m.at = to;
       } else m.dist += WALK_SPEED * l.scale * dt;
       const p = pointAt(m.path, Math.min(m.dist, m.len));
       const walking = m.wait <= 0 && m.dist < m.len;
-      const bob = walking ? Math.abs(Math.sin(t * 9 + i)) * -3 : 0;
+      const bob = walking ? Math.abs(Math.sin(t * 8 + i)) * -3 : 0;
       const el = walkerEls.current[i];
       if (el) el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${(p.y + bob).toFixed(1)}px, 0)`;
     }
@@ -209,11 +240,9 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
       const a = as[i]!;
       const el = agentEls.current[i];
       if (!el) continue;
-      if (!hasWorkshop) {
-        el.style.opacity = "0";
-        continue;
-      }
-      el.style.opacity = "1";
+      const vis = hasWorkshop ? "1" : "0";
+      if (el.style.opacity !== vis) el.style.opacity = vis;
+      if (!hasWorkshop) continue;
       if (a.wait > 0) a.wait -= dt;
       else if (a.dist >= a.len) {
         const home = doorOf(l, "agents");
@@ -222,7 +251,8 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
           a.job = (a.job + 1) % AGENT_JOBS.length;
           const job = AGENT_JOBS[a.job]!;
           const to = builtRef.current.includes(job.to) ? job.to : "townHall";
-          a.path = route(l, home, { ...doorOf(l, to), x: doorOf(l, to).x + (i - 1) * 16 * l.scale });
+          const d = doorOf(l, to);
+          a.path = route(l, home, { x: d.x + (i - 1) * 16 * l.scale, y: d.y });
           a.at = to;
         } else {
           const pop = popEls.current[i];
@@ -249,14 +279,13 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
     paint(dt, t);
     return true;
   });
-
   useEffect(() => {
     if (reduced) paint(0, 0);
     else wake();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduced, layout]);
 
-  // Until the visitor taps, the card walks the town by itself.
+  // Until the visitor taps, the town shows itself one building at a time.
   useEffect(() => {
     if (touched) return undefined;
     const id = window.setInterval(() => {
@@ -264,7 +293,7 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
         const list = builtRef.current;
         return list[(list.indexOf(s) + 1) % list.length]!;
       });
-    }, 4200);
+    }, 4600);
     return () => window.clearInterval(id);
   }, [touched]);
 
@@ -276,221 +305,295 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
 
   const build = (kind: TownBuildingKind) => {
     setTouched(true);
+    setPerson(null);
     setBuilt((b) => (b.includes(kind) ? b : [...b, kind]));
     setFresh(kind);
     setSelected(kind);
   };
   const pick = (kind: TownBuildingKind) => {
     setTouched(true);
+    setPerson(null);
     setSelected(kind);
   };
 
   const s = layout.scale;
-  const ground = scheme === "dark" ? "#3d8f5a" : "#9fdc8a";
-  const pathFill = scheme === "dark" ? "#8cc48a" : "#f3ead2";
-  const treeFill = scheme === "dark" ? "#2f7a46" : "#4fb85f";
+  const ground = scheme === "dark" ? "#3a8a5c" : "#a6e08f";
+  const pathFill = scheme === "dark" ? "#86c08c" : "#f5ecd3";
+  const hedgeFill = scheme === "dark" ? "#24683f" : "#4cae5c";
   const unbuilt = BUILD_ORDER.filter((b) => !built.includes(b));
   const spec = TOWN_BUILDINGS[selected];
   const SelIcon = ICONS[selected];
-  // Same Splex highlights and rim, but opaque so the town keeps its colours in dark mode too.
   const material = useMemo(() => ({ ...splexSpec(scheme), alphaRow: "0 0 0 0 1" }), [scheme]);
+  const visitor = view === "visitor";
+  const locked = (b: TownBuildingKind) => visitor && TOWN_BUILDINGS[b].side === "back";
+  const scene = locked(selected) ? null : visitor && spec.visitorScene ? spec.visitorScene : spec.scene;
+  const sceneAt = layout.lots[selected];
+  const sceneOnLeft = sceneAt.x > layout.w * 0.55;
+  const frostPath = useMemo(
+    () => createSquirclePath({ width: layout.back.w, height: layout.back.h, cornerRadius: 64, cornerSmoothing: 1 }),
+    [layout],
+  );
 
   return (
     <div className="gt" data-scheme={scheme}>
-      <div className="gt-frame" ref={frameEl} style={{ height: layout.h * k }}>
-        <div className="gt-stage" style={{ width: layout.w, height: layout.h, transform: `scale(${k})` }}>
-          <div className="gt-sky" style={{ height: layout.horizon + 80 }} aria-hidden>
-            <span className="gt-sun" />
-            <span className="gt-cloud gt-cloud--a" />
-            <span className="gt-cloud gt-cloud--b" />
-            <span className="gt-cloud gt-cloud--c" />
-            {[0, 1, 2, 3, 4].map((i) => (
-              <Bird key={i} i={i} top={10 + ((i * 37) % 45)} />
+      <SquircleBox radius={layout === TALL ? 40 : 52} className="gt-frame-box" fillClassName="gt-frame" rimClassName="gt-frame__rim" style={{ height: layout.h * k }}>
+        <div ref={frameEl} className={`gt-frame__inner${layout === TALL ? " is-tall" : ""}`}>
+          <div className="gt-stage" style={{ width: layout.w, height: layout.h, transform: `scale(${k})`, "--gt-w": `${layout.w}px` } as CSSProperties}>
+            <TownSky layout={layout} scheme={scheme} />
+
+            <svg className="gt-goo" width={layout.w} height={layout.h} viewBox={`0 0 ${layout.w} ${layout.h}`} aria-hidden>
+              <defs>
+                <GooFilter id={`gt-g-${uid}`} x={0} y={0} width={layout.w} height={layout.h} spec={material} params={GOO_ENV_PARAMS} />
+                <GooFilter id={`gt-b-${uid}`} x={0} y={0} width={layout.w} height={layout.h} spec={material} params={BUILDING_GOO} />
+              </defs>
+              <g className="gt-island" filter={`url(#gt-g-${uid})`}>
+                {layout.island.map(([x, y, rx, ry], i) => (
+                  <ellipse key={i} cx={x} cy={y} rx={rx} ry={ry} fill={ground} />
+                ))}
+                {built
+                  .filter((b) => b !== "townHall")
+                  .map((b) => {
+                    const a = doorOf(layout, "townHall");
+                    const z = doorOf(layout, b);
+                    return <line key={`p-${b}`} x1={a.x} y1={a.y + 16 * s} x2={z.x} y2={z.y} stroke={pathFill} strokeWidth={13 * s} strokeLinecap="round" />;
+                  })}
+              </g>
+              <g filter={`url(#gt-b-${uid})`}>
+                {layout.hedge.map((p, i) => (
+                  <circle key={`h-${i}`} cx={p.x} cy={p.y} r={13 * s} fill={hedgeFill} />
+                ))}
+                {layout.trees.map((p, i) => (
+                  <g key={`t-${i}`} className="gt-tree" style={{ animationDelay: `${-i * 0.9}s`, transformOrigin: `${p.x}px ${p.y + 14 * s}px` }}>
+                    <circle cx={p.x} cy={p.y} r={14 * s} fill={hedgeFill} />
+                    <circle cx={p.x + 9 * s} cy={p.y - 9 * s} r={10 * s} fill={hedgeFill} />
+                  </g>
+                ))}
+                {built.map((b) => {
+                  const p = layout.lots[b];
+                  return (
+                    <g key={b} className={`gt-bldg${fresh === b ? " is-fresh" : ""}${selected === b && !person ? " is-picked" : ""}`} style={{ transformOrigin: `${p.x}px ${p.y + 30 * s}px` }}>
+                      <BuildingShape kind={b} x={p.x} y={p.y} s={s} fill={TOWN_BUILDINGS[b].accent} />
+                    </g>
+                  );
+                })}
+              </g>
+              <g>
+                {built.map((b) => {
+                  const p = layout.lots[b];
+                  return (
+                    <g key={`f-${b}`} className={`gt-bldg${fresh === b ? " is-fresh" : ""}${selected === b && !person ? " is-picked" : ""}`} style={{ transformOrigin: `${p.x}px ${p.y + 30 * s}px` }}>
+                      <BuildingFace kind={b} x={p.x} y={p.y} s={s} />
+                    </g>
+                  );
+                })}
+              </g>
+            </svg>
+
+            {built.includes("townHall") ? (
+              <div className="gt-hall-oo" style={{ left: layout.lots.townHall.x, top: layout.lots.townHall.y - 36 * s }}>
+                <JokuhOO size={Math.round(38 * s)} label="OO at Town Hall" />
+              </div>
+            ) : null}
+
+            {built.map((b) => {
+              const p = layout.lots[b];
+              const Icon = locked(b) ? Lock : ICONS[b];
+              return (
+                <button
+                  key={`hit-${b}`}
+                  type="button"
+                  className={`gt-hit${selected === b && !person ? " is-picked" : ""}`}
+                  style={{ left: p.x, top: p.y, width: 116 * s, height: 124 * s, "--gt-accent": TOWN_BUILDINGS[b].accent } as CSSProperties}
+                  aria-label={`${TOWN_BUILDINGS[b].plain}: ${TOWN_BUILDINGS[b].does}`}
+                  aria-pressed={selected === b && !person}
+                  onClick={() => pick(b)}
+                >
+                  <span className="gt-hit__word">
+                    <Icon size={13} strokeWidth={2.4} aria-hidden />
+                    {TOWN_BUILDINGS[b].plain}
+                  </span>
+                </button>
+              );
+            })}
+
+            {unbuilt.map((b) => {
+              const p = layout.lots[b];
+              return (
+                <button key={`lot-${b}`} type="button" className="gt-lot" style={{ left: p.x, top: p.y, width: 66 * s, height: 66 * s }} onClick={() => build(b)} aria-label={`Build ${TOWN_BUILDINGS[b].plain} here`}>
+                  <Plus size={Math.round(22 * s)} strokeWidth={2.4} aria-hidden />
+                </button>
+              );
+            })}
+
+            {PEOPLE.map((p, i) => (
+              <button
+                key={p.id}
+                type="button"
+                className={`gt-person${person?.id === p.id ? " is-picked" : ""}${p.side === "back" ? " is-team" : ""}`}
+                ref={(el) => {
+                  walkerEls.current[i] = el;
+                }}
+                onClick={() => {
+                  setTouched(true);
+                  setPerson(p);
+                }}
+                aria-label={`${p.name}. Open their page`}
+              >
+                <img src={p.face} alt="" width={22} height={28} draggable={false} />
+              </button>
+            ))}
+
+            {AGENT_LOOKS.map((look, i) => (
+              <div
+                key={look}
+                className="gt-agent"
+                ref={(el) => {
+                  agentEls.current[i] = el;
+                }}
+                style={{ opacity: 0 }}
+                aria-hidden
+              >
+                <JokuhOO size={Math.round(28 * s)} look={babyOOLook(look)} />
+                <span
+                  className="gt-agent__pop"
+                  ref={(el) => {
+                    popEls.current[i] = el;
+                  }}
+                />
+              </div>
+            ))}
+
+            <div
+              className={`gt-frost${visitor ? " is-on" : ""}`}
+              style={{ left: layout.back.x, top: layout.back.y, width: layout.back.w, height: layout.back.h, clipPath: `path('${frostPath}')` }}
+              aria-hidden={!visitor}
+            >
+              <span className="gt-frost__tag">
+                <Lock size={14} strokeWidth={2.4} aria-hidden /> Just your team
+              </span>
+            </div>
+
+            <div className="gt-sign" style={{ left: layout.sign.x, top: layout.sign.y }}>
+              <span className="gt-sign__name">{townName.trim() || "Your town"}</span>
+              <span className="gt-sign__sub">
+                {PEOPLE.filter((p) => p.side === "back").length} on the team · {PEOPLE.filter((p) => p.side === "front").length} in the community
+              </span>
+            </div>
+          </div>
+
+          {/* Unscaled overlays: the view switch and the live moment stay readable at any size. */}
+          <div className="gt-view" role="radiogroup" aria-label="See your town as">
+            {(["team", "visitor"] as const).map((v) => (
+              <button key={v} type="button" role="radio" aria-checked={view === v} className={view === v ? "is-on" : undefined} onClick={() => setView(v)}>
+                {v === "team" ? "Your team" : "A visitor"}
+              </button>
             ))}
           </div>
 
-          <svg className="gt-goo" width={layout.w} height={layout.h} viewBox={`0 0 ${layout.w} ${layout.h}`} aria-hidden>
-            <defs>
-              <GooFilter id={`gt-g-${uid}`} x={0} y={0} width={layout.w} height={layout.h} spec={material} params={GOO_ENV_PARAMS} />
-              <GooFilter id={`gt-b-${uid}`} x={0} y={0} width={layout.w} height={layout.h} spec={material} params={BUILDING_GOO} />
-            </defs>
-            <g filter={`url(#gt-g-${uid})`}>
-              {layout.island.map(([x, y, r], i) => (
-                <ellipse key={i} cx={x} cy={y} rx={r} ry={r * 0.62} fill={ground} />
-              ))}
-              {built
-                .filter((b) => b !== "townHall")
-                .map((b) => {
-                  const a = doorOf(layout, "townHall");
-                  const z = doorOf(layout, b);
-                  return <line key={`p-${b}`} x1={a.x} y1={a.y} x2={z.x} y2={z.y} stroke={pathFill} strokeWidth={14 * s} strokeLinecap="round" />;
-                })}
-            </g>
-            <g filter={`url(#gt-b-${uid})`}>
-              {layout.trees.map((p, i) => (
-                <g key={`t-${i}`} className="gt-tree" style={{ animationDelay: `${-i * 0.9}s` }}>
-                  <circle cx={p.x} cy={p.y} r={14 * s} fill={treeFill} />
-                  <circle cx={p.x + 9 * s} cy={p.y - 8 * s} r={10 * s} fill={treeFill} />
-                </g>
-              ))}
-              {built.map((b) => {
-                const p = layout.lots[b];
-                return (
-                  <g key={b} className={`gt-bldg${fresh === b ? " is-fresh" : ""}${selected === b ? " is-picked" : ""}`}>
-                    <BuildingShape kind={b} x={p.x} y={p.y} s={s} fill={TOWN_BUILDINGS[b].accent} />
-                  </g>
-                );
-              })}
-            </g>
-          </svg>
-
-          {/* Call room: the people on the call stand outside it, like the app. */}
-          {built.includes("stage") ? (
-            <div className="gt-oncall" style={{ left: layout.lots.stage.x, top: layout.lots.stage.y + 58 * s }} aria-hidden>
-              <span className="gt-oncall__ring" />
-              {["#ff6b6b", "#2c81ff", "#21c46b", "#ffb800"].map((c, i) => (
-                <span key={c} className="gt-person gt-person--still" style={{ background: c, left: (i - 1.5) * 20 * s, animationDelay: `${i * 0.2}s` }}>
-                  {"MKAL"[i]}
-                </span>
-              ))}
-            </div>
-          ) : null}
-
-          {/* Chat: little messages rise from the square. */}
-          {built.includes("plaza") ? (
-            <div className="gt-chat" style={{ left: layout.lots.plaza.x, top: layout.lots.plaza.y - 56 * s }} aria-hidden>
-              {[0, 1, 2].map((i) => (
-                <span key={i} className="gt-chat__msg" style={{ animationDelay: `${i * 1.3}s`, left: (i - 1) * 18 }} />
-              ))}
-            </div>
-          ) : null}
-
-          {/* Town Hall: the real OO lives here. */}
-          <div className="gt-hall-oo" style={{ left: layout.lots.townHall.x, top: layout.lots.townHall.y + 2 * s }}>
-            <JokuhOO size={Math.round(40 * s)} label="OO at Town Hall" />
-          </div>
-
-          {built.map((b) => {
-            const p = layout.lots[b];
-            const Icon = ICONS[b];
-            return (
-              <button
-                key={`hit-${b}`}
-                type="button"
-                className={`gt-hit${selected === b ? " is-picked" : ""}`}
-                style={{ left: p.x, top: p.y, width: 110 * s, height: 120 * s }}
-                aria-label={`${TOWN_BUILDINGS[b].plain}: ${TOWN_BUILDINGS[b].does}`}
-                aria-pressed={selected === b}
-                onClick={() => pick(b)}
-              >
-                {b !== "townHall" && b !== "park" ? (
-                  <span className="gt-hit__icon" aria-hidden>
-                    <Icon size={Math.round(20 * s)} strokeWidth={2.2} />
-                  </span>
-                ) : null}
-                <span className="gt-hit__word">{TOWN_BUILDINGS[b].plain}</span>
-              </button>
-            );
-          })}
-
-          {unbuilt.map((b) => {
-            const p = layout.lots[b];
-            return (
-              <button
-                key={`lot-${b}`}
-                type="button"
-                className="gt-lot"
-                style={{ left: p.x, top: p.y, width: 64 * s, height: 64 * s }}
-                onClick={() => build(b)}
-                aria-label={`Build ${TOWN_BUILDINGS[b].plain} here`}
-              >
-                <Plus size={Math.round(22 * s)} strokeWidth={2.4} aria-hidden />
-              </button>
-            );
-          })}
-
-          {WALKERS.map((w, i) => (
-            <div
-              key={w.name}
-              className="gt-person"
-              ref={(el) => {
-                walkerEls.current[i] = el;
-              }}
-              style={{ background: w.color }}
-              aria-hidden
+          {scene && !person ? (
+            <SquircleBox
+              key={`${selected}-${view}`}
+              radius={22}
+              className={`gt-scene${sceneOnLeft ? " is-left" : ""}`}
+              fillClassName="gt-scene__fill"
+              rimClassName="gt-scene__rim"
+              style={{ left: (sceneAt.x + (sceneOnLeft ? -62 : 62) * s) * k, top: (sceneAt.y - 18 * s) * k, "--gt-accent": spec.accent } as CSSProperties}
             >
-              {w.name[0]}
-            </div>
-          ))}
-
-          {AGENT_LOOKS.map((look, i) => (
-            <div
-              key={look}
-              className="gt-agent"
-              ref={(el) => {
-                agentEls.current[i] = el;
-              }}
-              style={{ opacity: 0 }}
-              aria-hidden
-            >
-              <JokuhOO size={Math.round(28 * s)} look={babyOOLook(look)} />
-              <span
-                className="gt-agent__pop"
-                ref={(el) => {
-                  popEls.current[i] = el;
-                }}
-              />
-            </div>
-          ))}
-
-          <div className="gt-sign" style={{ left: layout.lots.townHall.x, top: layout.horizon - 40 }}>
-            <span className="gt-sign__name">{townName.trim() || "Your town"}</span>
-            <span className="gt-sign__sub">{built.length} buildings · {WALKERS.length} people</span>
-          </div>
+              {scene.lines.map((l, i) => (
+                <div key={i} className={`gt-scene__line${l.strong ? " is-strong" : ""}${l.who === "oo" ? " is-oo" : ""}`} style={{ animationDelay: `${i * 0.35}s` }}>
+                  <Who who={l.who} />
+                  <span>{l.text}</span>
+                </div>
+              ))}
+              {scene.chips ? (
+                <div className="gt-scene__chips" style={{ animationDelay: `${scene.lines.length * 0.35}s` }}>
+                  {scene.chips.map((c) => (
+                    <span key={c} className="gt-scene__chip">
+                      {c}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+            </SquircleBox>
+          ) : null}
         </div>
-      </div>
+      </SquircleBox>
 
       <div className="gt-panel">
-        <article className="gt-card gh-slab" style={{ "--gt-accent": spec.accent } as React.CSSProperties} aria-live="polite">
-          <div className="gt-card__head">
-            <span className="gt-card__icon" aria-hidden>
-              {selected === "townHall" ? <JokuhOO size={30} /> : <SelIcon size={18} strokeWidth={2.2} />}
-            </span>
-            <div>
-              <p className="gt-card__name">
-                {spec.name}
-                {spec.soon ? <span className="gt-card__soon">Soon</span> : null}
-              </p>
-              <h3 className="gt-card__plain">{spec.plain}</h3>
+        {person ? (
+          <SquircleBox radius={30} className="gt-card-box" fillClassName="gt-card gh-slab" rimClassName="gt-card__rim">
+            <div className="gt-card__head">
+              <img className="gt-face gt-face--lg" src={person.face} alt="" width={44} height={56} />
+              <div>
+                <p className="gt-card__name">{person.side === "back" ? "Your team" : "Your community"}</p>
+                <h3 className="gt-card__plain">{person.name}</h3>
+              </div>
             </div>
-          </div>
-          <p className="gt-card__does">{spec.does}</p>
-          <p className="gt-card__swap">
-            <span className="gt-card__was">In your team chat today</span>
-            <span className="gt-card__was-what">{spec.replaces}</span>
-          </p>
-          <p className="gt-card__moment">{spec.moment}</p>
-        </article>
+            <p className="gt-card__does">Tap anyone in your town and see everything you share with them, in one place.</p>
+            <dl className="gt-card__facts">
+              <div>
+                <dt>You share</dt>
+                <dd>{person.shares}</dd>
+              </div>
+              <div>
+                <dt>{person.side === "back" ? "Promised" : "Next"}</dt>
+                <dd>{person.promise}</dd>
+              </div>
+            </dl>
+            <p className="gt-card__instead">
+              <span>Instead of</span> a name you have to search for in five apps
+            </p>
+          </SquircleBox>
+        ) : (
+          <SquircleBox radius={30} className="gt-card-box" fillClassName="gt-card gh-slab" rimClassName="gt-card__rim" style={{ "--gt-accent": spec.accent } as CSSProperties}>
+            <div className="gt-card__head">
+              <span className="gt-card__icon" aria-hidden>
+                {selected === "townHall" ? <JokuhOO size={30} /> : <SelIcon size={20} strokeWidth={2.2} />}
+              </span>
+              <div>
+                <p className="gt-card__name">
+                  {spec.side === "back" ? (
+                    <>
+                      <Lock size={12} strokeWidth={2.6} aria-hidden /> Just your team
+                    </>
+                  ) : spec.side === "front" ? (
+                    "Open to everyone"
+                  ) : (
+                    "For your team and your community"
+                  )}
+                  {spec.soon ? <span className="gt-card__soon">Soon</span> : null}
+                </p>
+                <h3 className="gt-card__plain">{spec.plain}</h3>
+              </div>
+            </div>
+            <p className="gt-card__does">{locked(selected) ? "Visitors only see a hedge here. This part of town is just for your team." : spec.does}</p>
+            <p className="gt-card__instead">
+              <span>Instead of</span> {spec.instead}
+            </p>
+          </SquircleBox>
+        )}
 
-        <div className="gt-build gh-slab">
+        <SquircleBox radius={30} className="gt-card-box" fillClassName="gt-build gh-slab" rimClassName="gt-card__rim">
           <label className="gt-build__label" htmlFor={`gt-name-${uid}`}>
             Name your town
           </label>
-          <input
-            id={`gt-name-${uid}`}
-            className="gt-build__input"
-            value={townName}
-            maxLength={24}
-            onChange={(e) => setTownName(e.target.value)}
-            onFocus={(e) => e.currentTarget.select()}
-          />
-          <p className="gt-build__label">{unbuilt.length ? "Add a building" : "Your town is built. Tap any building."}</p>
+          <SquircleBox radius={16} className="gt-input-box" fillClassName="gt-input-fill">
+            <input
+              id={`gt-name-${uid}`}
+              className="gt-build__input"
+              value={townName}
+              maxLength={22}
+              onChange={(e) => setTownName(e.target.value)}
+              onFocus={(e) => e.currentTarget.select()}
+            />
+          </SquircleBox>
+          <p className="gt-build__label">{unbuilt.length ? "Add a building" : "Your town is built. Tap a building or a face."}</p>
           <div className="gt-build__chips">
             {unbuilt.map((b) => {
               const Icon = ICONS[b];
               return (
-                <button key={b} type="button" className="gt-chip gh-slab gh-slab--pill" style={{ "--gt-accent": TOWN_BUILDINGS[b].accent } as React.CSSProperties} onClick={() => build(b)}>
-                  <Icon size={15} strokeWidth={2.2} aria-hidden />
+                <button key={b} type="button" className="gt-chip" style={{ "--gt-accent": TOWN_BUILDINGS[b].accent } as CSSProperties} onClick={() => build(b)}>
+                  <Icon size={15} strokeWidth={2.4} aria-hidden />
                   {TOWN_BUILDINGS[b].plain}
                 </button>
               );
@@ -498,7 +601,7 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
             {!unbuilt.length ? (
               <button
                 type="button"
-                className="gt-chip gh-slab gh-slab--pill"
+                className="gt-chip"
                 onClick={() => {
                   setBuilt([...STARTER_TOWN]);
                   setSelected("townHall");
@@ -508,7 +611,7 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
               </button>
             ) : null}
           </div>
-        </div>
+        </SquircleBox>
       </div>
     </div>
   );
