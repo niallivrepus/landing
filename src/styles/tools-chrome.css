@@ -1,0 +1,155 @@
+/**
+ * **Purpose:** Light page chrome (top bar + footer) for directly loaded jokuh.com/tools pages. Those pages are
+ * prerendered and hydrated by the slim `src/tools/entry.tsx` (no full marketing bundle), so they use this chrome
+ * instead of `SiteTopBar` / `MegaFooter`. Inlined into the HTML by `scripts/prerender-tools.ts`.
+ * Heights match `SiteTopBar` (56 / 60 / 64 px) and `TertiaryPageChrome` padding (64 / 68 px).
+ * **Connects to:** `src/tools/ui/ToolsChrome.tsx`, `tools.css`, `jokuh-buttons.css`.
+ */
+
+html,
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+}
+
+html.light body {
+  background: #fff;
+  color: #09090b;
+}
+
+.tl-doc {
+  min-height: 100vh;
+  font-family: var(--font-sans, "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tl-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 56px;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+}
+
+html.light .tl-top {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+@media (min-width: 768px) {
+  .tl-top {
+    height: 60px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .tl-top {
+    height: 64px;
+  }
+}
+
+.tl-top__in {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+@media (min-width: 768px) {
+  .tl-top__in {
+    padding: 0 32px;
+  }
+}
+
+.tl-top__nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tl-top__nav a,
+.tl-foot a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tl-top__nav a:hover,
+.tl-foot a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tl-top__nav-extra {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .tl-top__nav-extra {
+    display: inline;
+  }
+}
+
+.tl-top__logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  color: inherit;
+  transform: translate(-50%, -50%);
+}
+
+.tl-top__pad {
+  padding-top: 64px;
+}
+
+@media (min-width: 768px) {
+  .tl-top__pad {
+    padding-top: 68px;
+  }
+}
+
+.tl-foot {
+  box-sizing: border-box;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 40px 16px 56px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@media (min-width: 768px) {
+  .tl-foot {
+    padding: 48px 32px 64px;
+  }
+}
+
+html.light .tl-foot {
+  border-top-color: rgba(0, 0, 0, 0.1);
+  color: #52525b;
+}
+
+.tl-foot__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.tl-foot__fine {
+  margin: 20px 0 0;
+  max-width: 640px;
+  font-size: 13px;
+}

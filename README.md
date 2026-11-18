@@ -86,6 +86,8 @@ Preview uses the same port settings as dev.
 | `pnpm preview`     | Serve `dist/` for smoke tests. |
 | `pnpm typecheck`   | Run the repo TypeScript check with `tsc --noEmit`. |
 | `pnpm sync:medium` | Fetch Medium RSS and write `src/data/medium-feed.json`. |
+| `pnpm sync:tools`  | Copy the Jokuh Tools registry from jokuh-live (`JOKUH_LIVE_DIR` or `JOKUH_TOOLS_REGISTRY`, else `../jokuh-live` / `~/jokuh-live`) into `src/data/tools-registry.json`. Keeps the committed copy when jokuh-live isn't there. Commit the result. |
+| `pnpm prerender:tools` | After `vite build`: write crawler-ready HTML for `/tools` and every tool page into `dist/tools/` and add them to `dist/sitemap.xml`. Runs as the last step of `build:landing`. |
 
 ---
 

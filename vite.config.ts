@@ -175,9 +175,19 @@ export default defineConfig(({ mode }) => {
       },
     ],
     build: {
+      /** `scripts/prerender-tools.ts` reads the manifest to wire the tools entry into the prerendered pages. */
+      manifest: true,
       rollupOptions: {
+        input: {
+          index: resolve(__dirname, "index.html"),
+          /** Slim hydration entry for prerendered jokuh.com/tools pages (no full marketing bundle). */
+          "tools-entry": resolve(__dirname, "src/tools/entry.tsx"),
+        },
         output: {
           manualChunks(id) {
+            // React in its own chunk: otherwise Rollup folds it into the recharts chunk (a manual chunk pulls in its
+            // dependencies), and every page — including the slim tools entry — downloads recharts to get React.
+            if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return "react";
             if (id.includes("node_modules/recharts")) return "recharts";
             if (id.includes("node_modules/three")) return "three";
           },
