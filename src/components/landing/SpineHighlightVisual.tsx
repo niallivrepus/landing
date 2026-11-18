@@ -43,7 +43,7 @@ function OoContextChip({ children }: { children: string }) {
 function TodayBriefHighlight() {
   return (
     <div className="spine-highlight-visual__stage">
-      <LandingSpineTodayBriefPreview savedMoodId="calm" />
+      <LandingSpineTodayBriefPreview savedMoodId="calm" cycle />
       <OoContextChip>OO reads your day before you do</OoContextChip>
     </div>
   );
@@ -120,7 +120,7 @@ function PlannerHighlight() {
 function MoodSkyHighlight() {
   return (
     <div className="spine-highlight-visual__stage">
-      <LandingSpineTodayBriefPreview focusMoodId="calm" savedMoodId="calm" />
+      <LandingSpineTodayBriefPreview focusMoodId="calm" savedMoodId="calm" cycle />
       <OoContextChip>Eight mood rings + Sky Lens on your timeline</OoContextChip>
     </div>
   );

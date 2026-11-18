@@ -5,12 +5,35 @@
  */
 
 import { cn } from "@jokuh/gooey";
+import { useEffect, useState } from "react";
 import {
   LANDING_SPINE_MOOD_DEFINITIONS,
   LANDING_SPINE_MOODS_LEFT,
   LANDING_SPINE_MOODS_RIGHT,
   type LandingSpineMoodId,
 } from "../../data/landing-spine-mood-catalog";
+
+/** All eight moods in rail order, for the quick color cycle. */
+const CYCLE_ORDER: LandingSpineMoodId[] = [...LANDING_SPINE_MOODS_LEFT, ...LANDING_SPINE_MOODS_RIGHT];
+const CYCLE_MS = 650;
+
+/**
+ * **Returns** the mood to show: cycles through every mood quickly when `enabled`,
+ * holds still for people who ask for reduced motion.
+ */
+function useCyclingMood(start: LandingSpineMoodId | null, enabled: boolean): LandingSpineMoodId | null {
+  const [index, setIndex] = useState(() => Math.max(0, start ? CYCLE_ORDER.indexOf(start) : 0));
+
+  useEffect(() => {
+    if (!enabled || typeof window === "undefined") return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setIndex((i) => (i + 1) % CYCLE_ORDER.length), CYCLE_MS);
+    return () => window.clearInterval(id);
+  }, [enabled]);
+
+  if (!enabled) return start;
+  return CYCLE_ORDER[index] ?? start;
+}
 import { LandingSpineEmotionPill } from "./LandingSpineEmotionPill";
 
 function MoodAdjacentRail({
@@ -91,6 +114,8 @@ type LandingSpineTodayBriefPreviewProps = {
   /** When set, carousel shows a focused mood page instead of the brief. */
   focusMoodId?: LandingSpineMoodId | null;
   savedMoodId?: LandingSpineMoodId | null;
+  /** Cycles through all eight moods and colors quickly. */
+  cycle?: boolean;
   className?: string;
 };
 
@@ -100,14 +125,23 @@ type LandingSpineTodayBriefPreviewProps = {
 export function LandingSpineTodayBriefPreview({
   focusMoodId = null,
   savedMoodId = "calm",
+  cycle = false,
   className,
 }: LandingSpineTodayBriefPreviewProps) {
-  if (focusMoodId) {
-    const mood = LANDING_SPINE_MOOD_DEFINITIONS[focusMoodId];
+  const cycledFocus = useCyclingMood(focusMoodId, cycle && focusMoodId != null);
+  const cycledSaved = useCyclingMood(savedMoodId, cycle && focusMoodId == null);
+
+  if (focusMoodId && cycledFocus) {
+    const mood = LANDING_SPINE_MOOD_DEFINITIONS[cycledFocus];
     return (
       <div className={cn("spine-today-mood-carousel landing-spine-brief-preview", className)}>
         <div className="spine-today-mood-carousel__mood-focus">
-          <LandingSpineEmotionPill mood={mood} selected={savedMoodId === focusMoodId} />
+          <LandingSpineEmotionPill
+            key={cycle ? "cycle" : cycledFocus}
+            mood={mood}
+            selected={cycle || savedMoodId === cycledFocus}
+            className={cycle ? "spine-emotion-pill--cycling" : undefined}
+          />
           <p className="spine-today-mood-carousel__hint">Tap to log how you feel today</p>
         </div>
       </div>
@@ -121,8 +155,8 @@ export function LandingSpineTodayBriefPreview({
           <div className="spine-today-mood-carousel__page spine-today-mood-carousel__page--brief">
             <div className="spine-today-mood-carousel__brief-page">
               <div className="spine-today-mood-carousel__brief-rails">
-                <MoodAdjacentRail moods={LANDING_SPINE_MOODS_LEFT} side="left" savedMoodId={savedMoodId} />
-                <MoodAdjacentRail moods={LANDING_SPINE_MOODS_RIGHT} side="right" savedMoodId={savedMoodId} />
+                <MoodAdjacentRail moods={LANDING_SPINE_MOODS_LEFT} side="left" savedMoodId={cycledSaved} />
+                <MoodAdjacentRail moods={LANDING_SPINE_MOODS_RIGHT} side="right" savedMoodId={cycledSaved} />
               </div>
               <div
                 className="spine-today-mood-carousel__brief-slot"

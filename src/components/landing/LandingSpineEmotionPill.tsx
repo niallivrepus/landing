@@ -85,13 +85,15 @@ export function LandingSpineEmotionPill({
       aria-label={`Feeling ${mood.label}`}
       aria-pressed={selected}
     >
-      <span className="spine-emotion-pill__emoji" aria-hidden>
+      <span key={mood.id} className="spine-emotion-pill__emoji" aria-hidden>
         {mood.emoji}
       </span>
       {!peek ? (
         <>
           <SpineEmotionPillIcon iconKey={mood.iconKey} />
-          <span className="spine-emotion-pill__label">{mood.label}</span>
+          <span key={`${mood.id}-label`} className="spine-emotion-pill__label">
+            {mood.label}
+          </span>
         </>
       ) : null}
     </button>
