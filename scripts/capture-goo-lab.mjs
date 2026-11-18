@@ -13,8 +13,6 @@ const JOBS = [
   { name: 'calls-live', lab: 'call', beat: 'In the call', wait: 3500 },
   { name: 'text-dm', lab: 'dm-cards', beat: null, wait: 10600, noStill: true },
   { name: 'text-call', lab: 'dm-cards', beat: null, wait: 1500, noStill: true, waitText: 'is calling' },
-  { name: 'id-page', lab: 'connect', beat: 'ID page', wait: 3000, themeLabel: 'Gooey ' },
-  { name: 'spine-day', lab: 'spine', beat: null, wait: 3500 },
   { name: 'wallet-home', lab: 'wallet', beat: 'Home', wait: 3000 },
   { name: 'wallet-swap', lab: 'wallet', beat: 'Swap', wait: 3200 },
   { name: 'agents-city', lab: 'agents', beat: null, wait: 3500 },

@@ -1118,6 +1118,32 @@
   color: var(--gh-ink-2);
 }
 
+/* ── ID: the real ID page (`GooIdProfile`, shared with the story) ── */
+
+.gh-idprof-wrap {
+  width: 100%;
+}
+
+.gh-idprof__hold {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  aspect-ratio: 608 / 670;
+}
+
+@media (max-width: 599px) {
+  .gh-idprof__hold {
+    aspect-ratio: 390 / 760;
+  }
+}
+
+.gh-spinelive__hold {
+  width: 100%;
+  max-width: 460px;
+  height: 820px;
+  margin: 0 auto;
+}
+
 /* ── Towns (`GooTownJourneySection`; the town itself styles in `town/goo-town.css`) ── */
 
 .gh-town__stage {

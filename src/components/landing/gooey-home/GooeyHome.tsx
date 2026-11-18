@@ -55,6 +55,41 @@ function Shot({ name, alt, eager }: { name: string; alt: string; eager?: boolean
 }
 
 const GooOopolisLive = lazy(() => import("./GooOopolisLive"));
+const GooIdProfile = lazy(() => import("./day-story/GooIdProfile"));
+const GooSpineLive = lazy(() => import("./day-story/GooSpineLive"));
+
+/**
+ * A live centerpiece (the real ID page shared with the story, or the Spine cord), loaded when its section is within
+ * ~600 px of the viewport; an empty box of the same shape holds the space until then.
+ */
+function LiveCenter({ scheme, kind }: { scheme: GooScheme; kind: "profile" | "spine" }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || near) return undefined;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        setNear(true);
+        io.disconnect();
+      }
+    }, { rootMargin: "600px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+  const hold = <div className={kind === "profile" ? "gh-idprof__hold" : "gh-spinelive__hold"} />;
+  return (
+    <div ref={ref} className="gh-idprof-wrap">
+      {near ? (
+        <Suspense fallback={hold}>
+          {kind === "profile" ? <GooIdProfile scheme={scheme} /> : <GooSpineLive scheme={scheme} />}
+        </Suspense>
+      ) : (
+        hold
+      )}
+    </div>
+  );
+}
 /**
  * "Off the grid": one centered column, the way the app focuses the middle of the screen. Eyebrow, headline, one-line
  * lede, then the People nearby goo radar (the page's only one, lazy) with the claim pills that light up as it plays,
@@ -139,14 +174,18 @@ function FeatureSection({ f, scheme }: { f: GooFeature; scheme: GooScheme }) {
         </ul>
       </div>
       <div className="gh-feature__media">
-        <div className={`gh-feature__shots gh-feature__shots--${f.shots.length}`}>
-          {f.shots.map((s, i) => (
-            <div key={s.name} className="gh-reveal gh-reveal--squish" style={{ transitionDelay: `${i * 90}ms` }}>
-              {f.live === "oopolis" ? <LiveOopolis scheme={scheme} name={s.name} alt={s.alt} /> : <Shot name={s.name} alt={s.alt} />}
-            </div>
-          ))}
-        </div>
-        <p className="gh-feature__caption">{f.live ? "Jokuh's Gooey design, animated with demo data." : "Jokuh's Gooey design, shown with demo data."}</p>
+        {f.live === "profile" || f.live === "spine" ? (
+          <LiveCenter scheme={scheme} kind={f.live} />
+        ) : (
+          <div className={`gh-feature__shots gh-feature__shots--${f.shots.length}`}>
+            {f.shots.map((s, i) => (
+              <div key={s.name} className="gh-reveal gh-reveal--squish" style={{ transitionDelay: `${i * 90}ms` }}>
+                {f.live === "oopolis" ? <LiveOopolis scheme={scheme} name={s.name} alt={s.alt} /> : <Shot name={s.name} alt={s.alt} />}
+              </div>
+            ))}
+          </div>
+        )}
+        <p className="gh-feature__caption">{f.live === "oopolis" || f.live === "spine" ? "Jokuh's Gooey design, animated with demo data." : "Jokuh's Gooey design, shown with demo data."}</p>
       </div>
     </section>
   );

@@ -24,9 +24,12 @@ export type GooFeature = {
   title: string;
   body: string;
   points: string[];
-  shots: [GooFeatureShot] | [GooFeatureShot, GooFeatureShot];
+  /** Captures; empty when `live` draws the real element itself. */
+  shots: [] | [GooFeatureShot] | [GooFeatureShot, GooFeatureShot];
   /** Render a live scene in place of the captures (the capture is its first-paint placeholder). */
-  live?: "oopolis";
+  /** `oopolis`: the live OOpolis over its capture. `profile`: the real ID page (`GooIdProfile`, shared with the story).
+   * `spine`: the Gooey Spine cord, live (`GooSpineLive`). */
+  live?: "oopolis" | "profile" | "spine";
   /** Device capture still wanted for this section (TODO-capture). Shown in no UI. */
   todoCapture?: string;
   learnMore?: { href: string; label: string };
@@ -63,7 +66,8 @@ export const GOO_FEATURES: GooFeature[] = [
     title: "One page that is you.",
     body: "Your photo, your music, your places and your people, in pods you arrange. Share it with one link, and connect with a tap.",
     points: ["Pods you arrange", "Your own link", "Connect in a tap"],
-    shots: [{ name: "id-page", alt: "A profile page: portrait, name, Connect button and pods for gallery, music, location, Spine, bubble and contact" }],
+    shots: [],
+    live: "profile",
   },
   {
     id: "spine",
@@ -72,8 +76,8 @@ export const GOO_FEATURES: GooFeature[] = [
     title: "Your day, remembered.",
     body: "Spine keeps your calls, notes, plans and moments on one line through the day, so you can find anything later. OO writes you a short brief each morning.",
     points: ["Hour by hour", "Search your memories", "Birthdays and plans"],
-    shots: [{ name: "spine-day", alt: "A Spine day: a short brief at the top, then voice memo, calls and plans along an hour-by-hour goo cord" }],
-    todoCapture: "iOS: the Gooey Spine rib-cage overview (memory spine) — not on web yet; this slot shows the web goo day cord.",
+    shots: [],
+    live: "spine",
   },
   {
     id: "wallet",

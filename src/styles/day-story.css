@@ -3260,3 +3260,196 @@
 .gds-pod.is-row.gds-pod--page .gds-page__text {
   display: none;
 }
+
+/* ── The ID section's static copy of the ID page (`GooIdProfile`): every piece shown, popping in once ── */
+
+.gh-idprof {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.gds--static {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform-origin: 50% 0;
+  text-align: left;
+}
+
+.gds--static .gds-i {
+  visibility: visible;
+  opacity: 0;
+}
+
+.gds--static.is-in .gds-i {
+  opacity: 1;
+  animation: gds-static-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.gds--static .gds-i .gds-i {
+  opacity: 1;
+  animation: none;
+}
+
+@keyframes gds-static-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gds--static .gds-i {
+    opacity: 1;
+    animation: none !important;
+  }
+}
+
+/* ── The homepage Spine section (`GooSpineLive`): day pill, Today brief, the centred cord, the mood check-in ── */
+
+.gh-spinelive {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  color: var(--gh-ink);
+}
+
+.gh-spinelive__day {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 26px;
+  line-height: 1.2;
+}
+
+.gh-spinelive__day strong {
+  font-size: 17px;
+}
+
+.gh-spinelive__day small {
+  font-size: 12.5px;
+  color: var(--gh-ink-2);
+}
+
+.gh-spinelive__brief {
+  width: 100%;
+  padding: 16px 20px 18px;
+  text-align: left;
+}
+
+.gh-spinelive__kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gh-ink-2);
+}
+
+.gh-spinelive__line {
+  margin: 8px 0 0;
+  font-size: 16.5px;
+  line-height: 1.4;
+}
+
+.gh-spinelive__cord {
+  position: relative;
+  width: 390px;
+  max-width: 100%;
+  height: 600px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 86%, transparent 100%);
+}
+
+.gh-spinelive__cord .dsp {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% 0;
+}
+
+/* The OO dangle and Spaces pill belong to the app's own top bar; the section shows the day under its brief instead. */
+.gh-spinelive__cord .dsp-oo,
+.gh-spinelive__cord .dsp-spaces {
+  display: none;
+}
+
+.gh-spinelive__mood {
+  position: absolute;
+  right: 4px;
+  bottom: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.gh-spinelive__moodbead {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #4b5320;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.18), inset 0 2px 1.5px rgba(255, 255, 255, 0.15), 0 8px 14px -8px rgba(0, 0, 0, 0.6);
+}
+
+.gh-spinelive.is-live .gh-spinelive__moodbead {
+  animation: gh-mood-breathe 3.2s ease-in-out infinite;
+}
+
+.gh[data-scheme="light"] .gh-spinelive__moodbead {
+  background: #c9cf8f;
+}
+
+/* The now marker breathes, like the app's (only while on screen). */
+.gh-spinelive.is-live .dsp-now {
+  animation: gh-now-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes gh-mood-breathe {
+  50% {
+    transform: scale(1.06, 0.96);
+  }
+}
+
+@keyframes gh-now-breathe {
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-spinelive .gh-spinelive__moodbead,
+  .gh-spinelive .dsp-now {
+    animation: none !important;
+  }
+}
+
+/* Gooey Light: the ID page's dark inner pills (track, town, Open page, the blurb caption) read as white paper wells with dark ink, and
+   the Network label takes the page ink, so nothing goes black on black (story and ID section alike). */
+.gh[data-scheme="light"] .gds-track,
+.gh[data-scheme="light"] .gds-bubblepill,
+.gh[data-scheme="light"] .gds-page__open,
+.gh[data-scheme="light"] .gds-orbits__bubble {
+  background: #f1eee8;
+  color: #111111;
+  box-shadow: inset 0 0 0 1px rgba(60, 45, 20, 0.14);
+}
+
+.gh[data-scheme="light"] .gds-network__label strong {
+  color: var(--gh-ink);
+}
+
+.gh[data-scheme="light"] .gds-network__label small {
+  color: #11690a;
+}

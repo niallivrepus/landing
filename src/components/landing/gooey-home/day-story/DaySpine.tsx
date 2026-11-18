@@ -12,7 +12,8 @@ import { CORD, cordInlineTop, cordLayout, cordScene, cordTotalHeight, type CordO
  * ribs retract as it opens, grow back as it closes) and the child level is revealed inside it from the top, pushing the
  * rows below down; closing runs it backwards. OO dangles under the Nexus with the Spaces pill.
  * **Modes:** `land` (8:06: today unfurls into hours, Maya's call lands at 8 AM, the hour opens its panel), `meet`
- * (10:30: the 10 AM hour opens on the violet meeting slab + the call note row), `fold` (11:40 pm: the day folds back
+ * (10:30: the 10 AM hour opens on the violet meeting slab + the call note row), `home` (the homepage Spine section:
+ * 7:30 am, today unfurls and its rows land, nothing opens), `fold` (11:40 pm: the day folds back
  * into "19 TODAY", then October folds back into its pill). `paint(mode, u)` is a pure function of time.
  * **Parity (jokuh-live):** `components/gooey/goo-spine/` (`GooSpineCordColumn` nested opens, `GooSpineRibDay` +
  * `goo-spine-rib-geometry.ts` RIB numbers, `goo-spine-hour-beads.ts` BEAD numbers, `goo-spine-palette.ts`, the open
@@ -20,7 +21,7 @@ import { CORD, cordInlineTop, cordLayout, cordScene, cordTotalHeight, type CordO
  * unfurl). References: 5207 `dev-spine.html` (month / day / hour open and fold states).
  */
 
-export type DaySpineMode = "land" | "meet" | "fold";
+export type DaySpineMode = "land" | "meet" | "fold" | "home";
 export type DaySpineHandle = { paint: (mode: DaySpineMode, u: number) => void };
 
 const W = 390;
@@ -85,8 +86,22 @@ const FOLD_HOURS: Hour[] = [
   { id: "f10p", n: "10", ap: "PM", phase: "past", quiet: true },
   { id: "f11p", n: "11", ap: "PM", phase: "now" },
 ];
-const HOURS: Record<DaySpineMode, Hour[]> = { land: LAND_HOURS, meet: MEET_HOURS, fold: FOLD_HOURS };
-const NOW_MIN: Record<DaySpineMode, string> = { land: "8:06", meet: "10:31", fold: "11:40" };
+/** The homepage Spine section (7:30 am, before the day's story): the morning so far and what is planned, nothing opened. */
+const HOME_HOURS: Hour[] = [
+  { id: "h6", n: "6", ap: "AM", phase: "past", right: [{ cat: "mood", icon: IC.moon, at: 0.55 }] },
+  { id: "h7", n: "7", ap: "AM", phase: "now", left: [{ cat: "health", icon: WALK, label: "Walk", at: 0.7 }] },
+  { id: "h8", n: "8", ap: "AM", phase: "future", quiet: true },
+  { id: "h9", n: "9", ap: "AM", phase: "future", quiet: true },
+  { id: "h10", n: "10", ap: "AM", phase: "future", right: [{ cat: "meeting", icon: IC.calendar, label: "Design sync", at: 1.0 }] },
+  { id: "h11", n: "11", ap: "AM", phase: "future", quiet: true },
+  { id: "h12", n: "12", ap: "PM", phase: "future", left: [{ cat: "plans", icon: IC.bell, label: "Lunch", at: 1.15 }] },
+  { id: "h1", n: "1", ap: "PM", phase: "future", quiet: true },
+  { id: "h3", n: "3", ap: "PM", phase: "future", right: [{ cat: "social", icon: IC.bubble, label: "Tulum trip", at: 1.3 }] },
+  { id: "h5", n: "5", ap: "PM", phase: "future", quiet: true },
+  { id: "h6p", n: "6", ap: "PM", phase: "future", left: [{ cat: "plans", icon: IC.bell, label: "June's birthday", at: 1.45 }] },
+];
+const HOURS: Record<DaySpineMode, Hour[]> = { land: LAND_HOURS, meet: MEET_HOURS, fold: FOLD_HOURS, home: HOME_HOURS };
+const NOW_MIN: Record<DaySpineMode, string> = { land: "8:06", meet: "10:31", fold: "11:40", home: "7:30" };
 
 /* The nested calendar: 2025 · 2026 (open) → Jan … Dec (Oct open) → Oct 1 … 31 (19 open). */
 const YEARS = ["2025", "2026"];
@@ -248,6 +263,11 @@ function buildFrame(mode: DaySpineMode, u: number, scheme: GooScheme): Frame {
     const pd = easeInOut((u - 0.1) / 0.75);
     const ph = easeInOut((u - 1.45) / 0.5);
     return spine(mode, u, scheme, 1, pd, ph, (today) => 236 - today, 66);
+  }
+  if (mode === "home") {
+    // The homepage Spine section: today unfurls into its hours and the day's rows land one by one. No hour opens.
+    const pd = easeInOut((u - 0.1) / 0.7);
+    return spine(mode, u, scheme, 1, pd, 0, (today) => 150 - today, 66);
   }
   if (mode === "meet") {
     // 10:30 (phone): the day is open; the 10 AM hour opens on the meeting slab and its call note.
