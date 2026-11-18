@@ -99,3 +99,27 @@ export const GOO_FEATURES: GooFeature[] = [
     live: "oopolis",
   },
 ];
+
+/**
+ * **The day, one person through Jokuh (Sean, 2026-11-18):** the homepage reads as one user journey. Each section is
+ * a moment in the same day, and a short thread line between sections hands off from one to the next with the same
+ * faces (`public/day-story/`: you, Malik from the Text capture, Maya from the Calls capture). The brief's model:
+ * People = who, Spine = when, Towns = where, OO does the work.
+ * **Claims:** every thread line uses only lines the sections already make or the brief's Live safe lines (People:
+ * "see everything you share"; errands: "It asks before it pays"). Never the call follow-up landing on Spine, Spine
+ * filling itself or anything behind a switch.
+ */
+export type JourneyStepId = GooFeature["id"] | "town" | "off-grid" | "trust";
+export type JourneyThread = { time: string; line: string; with?: string };
+
+export const JOURNEY: { id: JourneyStepId; thread: JourneyThread }[] = [
+  { id: "spine", thread: { time: "7:30 am", line: "Your day starts on Spine. OO wrote you a short brief." } },
+  { id: "text", thread: { time: "9:10 am", line: "Malik texts. Tap his name to see everything you share.", with: "malik" } },
+  { id: "calls", thread: { time: "12:30 pm", line: "Maya calls. You pick up.", with: "maya" } },
+  { id: "town", thread: { time: "6:00 pm", line: "Your town meets. Your community and your team, in one place." } },
+  { id: "oo", thread: { time: "7:15 pm", line: "Need groceries? Ask OO. It asks before it pays." } },
+  { id: "wallet", thread: { time: "8:40 pm", line: "Dinner with Maya. Pay her back, privately.", with: "maya" } },
+  { id: "id", thread: { time: "9:30 pm", line: "Meet someone new. Share your page with one link." } },
+  { id: "off-grid", thread: { time: "11:00 pm", line: "On the way home, the signal drops. You keep talking." } },
+  { id: "trust", thread: { time: "All day", line: "And all of it, private by design." } },
+];

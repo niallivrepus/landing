@@ -18,6 +18,10 @@ import {
   TALL,
   TOWN_BUILDINGS,
   WIDE,
+  JOURNEY_BUILDINGS,
+  JOURNEY_TALL,
+  JOURNEY_TOWN,
+  JOURNEY_WIDE,
   doorOf,
   grassFor,
   pathLength,
@@ -161,12 +165,17 @@ function Who({ who, size = 24 }: { who: SceneLine["who"]; size?: number }) {
   return <img className="gt-face gt-face--sm" src={p.face} alt="" width={size * 0.8} height={size} />;
 }
 
-export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
+/**
+ * `journey`: the homepage "where" section. Only Chat, Town Hall and Calls, no building, no view switch, owner brief,
+ * logo upload, side cards or person cards; scenes and labels from `JOURNEY_BUILDINGS` (claims the brief allows).
+ * Without it: the full `/concepts/town` draft.
+ */
+export default function GooTownLive({ scheme, journey = false }: { scheme: GooScheme; journey?: boolean }) {
   const uid = useId().replace(/[:]/g, "");
   const frameEl = useRef<HTMLDivElement>(null);
-  const [layout, setLayout] = useState<TownLayout>(WIDE);
+  const [layout, setLayout] = useState<TownLayout>(journey ? JOURNEY_WIDE : WIDE);
   const [k, setK] = useState(1);
-  const [built, setBuilt] = useState<TownBuildingKind[]>([...STARTER_TOWN]);
+  const [built, setBuilt] = useState<TownBuildingKind[]>(journey ? [...JOURNEY_TOWN] : [...STARTER_TOWN]);
   const [fresh, setFresh] = useState<TownBuildingKind | null>(null);
   const [selected, setSelected] = useState<TownBuildingKind>("townHall");
   const [person, setPerson] = useState<TownPerson | null>(null);
@@ -253,7 +262,7 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
     if (!el) return undefined;
     const ro = new ResizeObserver((entries) => {
       const w = entries[entries.length - 1]?.contentRect.width ?? WIDE.w;
-      const next = w < 640 ? TALL : WIDE;
+      const next = w < 640 ? (journey ? JOURNEY_TALL : TALL) : journey ? JOURNEY_WIDE : WIDE;
       setLayout(next);
       setK(w / next.w);
     });
@@ -263,7 +272,7 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
 
   useEffect(() => {
     walkers.current = PEOPLE.map((p, i) => {
-      const places = placesFor(p, STARTER_TOWN);
+      const places = placesFor(p, builtRef.current);
       const from = places[i % places.length]!;
       const to = places[(i + 1) % places.length]!;
       const path = route(layout, doorOf(layout, from), doorOf(layout, to));
@@ -406,14 +415,15 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
   const groundDark = world === "dark" ? "#2f7a50" : "#8fd27a";
   const pathFill = world === "dark" ? "#86c08c" : "#f5ecd3";
   const hedgeFill = world === "dark" ? "#24683f" : "#4cae5c";
-  const unbuilt = BUILD_ORDER.filter((b) => !built.includes(b));
+  const unbuilt = journey ? [] : BUILD_ORDER.filter((b) => !built.includes(b));
   const spec = TOWN_BUILDINGS[selected];
   const SelIcon = ICONS[selected];
   const material = useMemo(() => ({ ...splexSpec(world), alphaRow: "0 0 0 0 1" }), []);
   const visitor = view === "visitor";
   const owner = view === "owner";
   const locked = (b: TownBuildingKind) => visitor && TOWN_BUILDINGS[b].side === "back";
-  const scene = owner ? null : locked(selected) ? null : visitor && spec.visitorScene ? spec.visitorScene : spec.scene;
+  const journeySpec = journey ? JOURNEY_BUILDINGS[selected] : undefined;
+  const scene = journeySpec ? journeySpec.scene : owner ? null : locked(selected) ? null : visitor && spec.visitorScene ? spec.visitorScene : spec.scene;
   const sceneAt = layout.lots[selected];
   // Bubbles float above their building (kept inside the frame); Town Hall's sits beside it so the logo stays clear.
   const frameW = layout.w * k;
@@ -432,8 +442,8 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
 
   return (
     <div className="gt" data-scheme={scheme} ref={rootEl}>
-      <SquircleBox radius={layout === TALL ? 40 : 52} className="gt-frame-box" fillClassName="gt-frame" rimClassName="gt-frame__rim" style={{ height: layout.h * k }}>
-        <div ref={frameEl} className={`gt-frame__inner${layout === TALL ? " is-tall" : ""}`}>
+      <SquircleBox radius={layout.w < layout.h ? 40 : 52} className="gt-frame-box" fillClassName="gt-frame" rimClassName="gt-frame__rim" style={{ height: layout.h * k }}>
+        <div ref={frameEl} className={`gt-frame__inner${layout.w < layout.h ? " is-tall" : ""}`}>
           <div className="gt-stage" style={{ width: layout.w, height: layout.h, transform: `scale(${k})`, "--gt-w": `${layout.w}px` } as CSSProperties}>
             <div className="gt-skybg" aria-hidden />
             <TownSky layout={layout} layer="base" />
@@ -535,6 +545,7 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
 
             {built.includes("townHall") ? (
               <>
+                {journey ? null : (
                 <button
                   type="button"
                   className={`gt-logo${logo ? " has-logo" : ""}`}
@@ -554,6 +565,7 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
                     </>
                   )}
                 </button>
+                )}
                 <span className={`gt-askoo${owner ? " is-listening" : ""}`} style={{ left: layout.lots.townHall.x, top: layout.lots.townHall.y + 31 * s, fontSize: 15 * s }} aria-hidden>
                   <JokuhOO size={Math.round(24 * s)} />
                   Ask OO
@@ -585,13 +597,13 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
                   type="button"
                   className={`gt-hit${selected === b && !person ? " is-picked" : ""}`}
                   style={{ left: p.x, top: p.y, width: 116 * s, height: 124 * s, "--gt-accent": TOWN_BUILDINGS[b].accent } as CSSProperties}
-                  aria-label={`${TOWN_BUILDINGS[b].plain}: ${TOWN_BUILDINGS[b].does}`}
+                  aria-label={`${journey ? JOURNEY_BUILDINGS[b]?.plain ?? "" : TOWN_BUILDINGS[b].plain}: ${journey ? JOURNEY_BUILDINGS[b]?.does ?? "" : TOWN_BUILDINGS[b].does}`}
                   aria-pressed={selected === b && !person}
                   onClick={() => pick(b)}
                 >
                   <span className={`gt-hit__word${b === "townHall" ? " is-hidden" : ""}`}>
                     <Icon size={13} strokeWidth={2.4} aria-hidden />
-                    {TOWN_BUILDINGS[b].plain}
+                    {journey ? JOURNEY_BUILDINGS[b]?.plain ?? TOWN_BUILDINGS[b].plain : TOWN_BUILDINGS[b].plain}
                   </span>
                 </button>
               );
@@ -615,9 +627,12 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
                   walkerEls.current[i] = el;
                 }}
                 onClick={() => {
+                  if (journey) return;
                   setTouched(true);
                   setPerson(p);
                 }}
+                tabIndex={journey ? -1 : undefined}
+                aria-hidden={journey || undefined}
                 aria-label={`${p.name}. Open their page`}
               >
                 <img src={p.face} alt="" width={22} height={28} draggable={false} />
@@ -697,6 +712,7 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
           </div>
 
           {/* Unscaled overlays: the view switch and the live moment stay readable at any size. */}
+          {journey ? null : (
           <div className="gt-view" role="radiogroup" aria-label="See your town as">
             {(["team", "visitor", "owner"] as const).map((v) => (
               <button
@@ -716,6 +732,7 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
               </button>
             ))}
           </div>
+          )}
 
           {owner ? (
             <SquircleBox key="brief" radius={26} className="gt-brief" fillClassName="gt-brief__fill" rimClassName="gt-brief__rim">
@@ -789,6 +806,7 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
         </div>
       </SquircleBox>
 
+      {journey ? null : (
       <div className="gt-panel">
         {person ? (
           <SquircleBox radius={30} className="gt-card-box" fillClassName="gt-card gh-slab" rimClassName="gt-card__rim">
@@ -904,6 +922,7 @@ export default function GooTownLive({ scheme }: { scheme: GooScheme }) {
           </div>
         </SquircleBox>
       </div>
+      )}
     </div>
   );
 }

@@ -7,7 +7,9 @@ import { GetJokuhButton, GetJokuhSheet, PlatformLinks, openGetJokuh } from "./Ge
 import { GooHero } from "./GooHero";
 import { GooScrollMerge } from "./GooScrollMerge";
 import { DayStoryScroll } from "./day-story/DayStoryScroll";
-import { GOO_FEATURES, type GooFeature } from "./gooey-home-content";
+import { GOO_FEATURES, JOURNEY, type GooFeature, type JourneyStepId } from "./gooey-home-content";
+import { GooJourneyThread } from "./GooJourneyThread";
+import { GooTownJourneySection } from "./town/GooTownJourneySection";
 import type { GooScheme } from "./goo-kit";
 import { JokuhOO } from "../../brand/JokuhOO";
 import { OFF_GRID_HOME } from "../off-grid/off-grid-content";
@@ -115,9 +117,10 @@ function LiveOopolis({ scheme, name, alt }: { scheme: GooScheme; name: string; a
   );
 }
 
-function FeatureSection({ f, index, scheme }: { f: GooFeature; index: number; scheme: GooScheme }) {
+/** One pillar, one centered column: eyebrow, title, body and points, then the real Gooey screens as the centerpiece. */
+function FeatureSection({ f, scheme }: { f: GooFeature; scheme: GooScheme }) {
   return (
-    <section id={f.id} className={`gh-feature ${index % 2 ? "gh-feature--flip" : ""}`} aria-labelledby={`gh-${f.id}-title`} style={{ "--gh-accent": f.accent } as React.CSSProperties}>
+    <section id={f.id} className="gh-feature" aria-labelledby={`gh-${f.id}-title`} style={{ "--gh-accent": f.accent } as React.CSSProperties}>
       <div className="gh-feature__copy gh-reveal">
         <div className="gh-eyebrow gh-slab gh-slab--pill">
           {f.id === "oo" ? <JokuhOO size={20} /> : <span aria-hidden className="gh-eyebrow__dot" />}
@@ -167,6 +170,44 @@ const TRUST = [
   },
 ];
 
+function TrustSection() {
+  return (
+    <section className="gh-trust" aria-labelledby="gh-trust-title">
+      <h2 id="gh-trust-title" className="gh-trust__title gh-reveal">
+        Private by design.
+      </h2>
+      <div className="gh-trust__grid">
+        {TRUST.map((t, i) => (
+          <article key={t.title} className="gh-trust__card gh-slab gh-reveal gh-reveal--squish" style={{ transitionDelay: `${i * 80}ms` }}>
+            <span className="gh-trust__icon gh-bead">{t.icon}</span>
+            <h3>{t.title}</h3>
+            <p>{t.body}</p>
+          </article>
+        ))}
+      </div>
+      <p className="gh-trust__fine gh-reveal">
+        Messages are encrypted on your device. OO can read the chats it's in unless you turn it off. See exactly what is
+        and isn't covered on our{" "}
+        <SiteLink href="/security">security</SiteLink> and <SiteLink href="/privacy">privacy</SiteLink> pages.
+      </p>
+    </section>
+  );
+}
+
+/** One moment of the day: the thread line that hands off to it, then its section. */
+function JourneyStep({ id, scheme, thread }: { id: JourneyStepId; scheme: GooScheme; thread: React.ReactNode }) {
+  const feature = GOO_FEATURES.find((f) => f.id === id);
+  return (
+    <>
+      {thread}
+      {feature ? <FeatureSection f={feature} scheme={scheme} /> : null}
+      {id === "town" ? <GooTownJourneySection scheme={scheme} /> : null}
+      {id === "off-grid" ? <OffGridSection scheme={scheme} /> : null}
+      {id === "trust" ? <TrustSection /> : null}
+    </>
+  );
+}
+
 /**
  * **Purpose:** The Gooey homepage (`/`): the app's home on the web (goo corner frame, Nexus, frozen Glyph mark,
  * "Ask OO…" with the live signed-out OO chat, Get Jokuh), then one section per pillar with real Gooey screens, an
@@ -202,34 +243,12 @@ export function GooeyHome() {
 
       <div className="gh-intro gh-reveal">
         <h2 className="gh-intro__title">Everything you do with your people, in one place.</h2>
-        <p className="gh-intro__body">Four corners, one column, like the app. Tap a corner above to jump in.</p>
+        <p className="gh-intro__body">Follow one day: who you are with, when it happens and where you meet. Or tap a corner above to jump in.</p>
       </div>
 
-      {GOO_FEATURES.map((f, i) => (
-        <FeatureSection key={f.id} f={f} index={i} scheme={scheme} />
+      {JOURNEY.map((step) => (
+        <JourneyStep key={step.id} id={step.id} scheme={scheme} thread={<GooJourneyThread thread={step.thread} />} />
       ))}
-
-      <OffGridSection scheme={scheme} />
-
-      <section className="gh-trust" aria-labelledby="gh-trust-title">
-        <h2 id="gh-trust-title" className="gh-trust__title gh-reveal">
-          Private by design.
-        </h2>
-        <div className="gh-trust__grid">
-          {TRUST.map((t, i) => (
-            <article key={t.title} className="gh-trust__card gh-slab gh-reveal gh-reveal--squish" style={{ transitionDelay: `${i * 80}ms` }}>
-              <span className="gh-trust__icon gh-bead">{t.icon}</span>
-              <h3>{t.title}</h3>
-              <p>{t.body}</p>
-            </article>
-          ))}
-        </div>
-        <p className="gh-trust__fine gh-reveal">
-          Messages are encrypted on your device. OO can read the chats it's in unless you turn it off. See exactly what is
-          and isn't covered on our{" "}
-          <SiteLink href="/security">security</SiteLink> and <SiteLink href="/privacy">privacy</SiteLink> pages.
-        </p>
-      </section>
 
       <GooScrollMerge scheme={scheme} tint="go" />
 

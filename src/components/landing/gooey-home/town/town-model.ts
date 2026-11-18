@@ -29,7 +29,7 @@ export type TownBuildingSpec = {
   soon?: boolean;
 };
 
-export type TownPersonId = "kenji" | "elara" | "rowan" | "lyra" | "june" | "sloane" | "malik" | "lekishon";
+export type TownPersonId = "kenji" | "maya" | "rowan" | "lyra" | "june" | "sloane" | "malik" | "lekishon";
 export type TownPerson = {
   id: TownPersonId;
   name: string;
@@ -39,16 +39,17 @@ export type TownPerson = {
   promise: string;
 };
 
-const FACE = "/images/agents-of-chaos/thumbs";
+/** The homepage's demo people (`public/day-story/`), so the town shows the same faces as the rest of the journey. */
+const FACE = "/day-story";
 export const PEOPLE: readonly TownPerson[] = [
-  { id: "kenji", name: "Kenji Sato", face: `${FACE}/01-kenji-sato.jpg`, side: "back", shares: "48 messages · 3 calls · 5 files", promise: "Sends the deck Friday" },
-  { id: "elara", name: "Elara Vance", face: `${FACE}/02-elara-vance.jpg`, side: "back", shares: "62 messages · 4 calls · 2 files", promise: "Picks the launch day" },
-  { id: "rowan", name: "Rowan Kessler", face: `${FACE}/04-rowan-kessler.jpg`, side: "back", shares: "21 messages · 2 calls", promise: "Checks the venue Thursday" },
-  { id: "lyra", name: "Lyra Bloom", face: `${FACE}/05-lyra-bloom.jpg`, side: "back", shares: "33 messages · 1 call · 9 photos", promise: "Books the venue" },
-  { id: "june", name: "June Rossi", face: `${FACE}/06-june-rossi.jpg`, side: "front", shares: "Joined today", promise: "Going to Saturday's meetup" },
-  { id: "sloane", name: "Sloane Marigold", face: `${FACE}/07-sloane-marigold.jpg`, side: "front", shares: "12 messages · 1 booking", promise: "Going to Saturday's meetup" },
-  { id: "malik", name: "Malik Al Rashid", face: `${FACE}/08-malik-al-rashid.jpg`, side: "front", shares: "30 messages in the Main Square", promise: "Asked about the meetup" },
-  { id: "lekishon", name: "Lekishon", face: `${FACE}/03-lekishon.jpg`, side: "front", shares: "8 messages · 2 photos", promise: "Shared the meetup photos" },
+  { id: "kenji", name: "Kenji Sato", face: `${FACE}/kenji.webp`, side: "back", shares: "48 messages · 3 calls · 5 files", promise: "Sends the deck Friday" },
+  { id: "maya", name: "Maya Chen", face: `${FACE}/maya.webp`, side: "back", shares: "62 messages · 4 calls · 2 files", promise: "Picks the launch day" },
+  { id: "rowan", name: "Rowan Kessler", face: `${FACE}/rowan.webp`, side: "back", shares: "21 messages · 2 calls", promise: "Checks the venue Thursday" },
+  { id: "lyra", name: "Lyra Bloom", face: `${FACE}/lyra.webp`, side: "back", shares: "33 messages · 1 call · 9 photos", promise: "Books the venue" },
+  { id: "june", name: "June Rossi", face: `${FACE}/june.webp`, side: "front", shares: "Joined today", promise: "Going to Saturday's meetup" },
+  { id: "sloane", name: "Sloane Marigold", face: `${FACE}/sloane.webp`, side: "front", shares: "12 messages · 1 booking", promise: "Going to Saturday's meetup" },
+  { id: "malik", name: "Malik Al Rashid", face: `${FACE}/malik.webp`, side: "front", shares: "30 messages in the Main Square", promise: "Asked about the meetup" },
+  { id: "lekishon", name: "Lekishon", face: `${FACE}/lekishon.webp`, side: "front", shares: "8 messages · 2 photos", promise: "Shared the meetup photos" },
 ];
 export const personById = (id: TownPersonId) => PEOPLE.find((p) => p.id === id)!;
 
@@ -101,7 +102,7 @@ export const TOWN_BUILDINGS: Record<TownBuildingKind, TownBuildingSpec> = {
     side: "both",
     does: "Ask OO anything about your town. It remembers what you decided, and answers visitors' questions at the front.",
     instead: "Scrolling back for an hour to find what you decided",
-    scene: { lines: [{ who: "elara", text: "What did we decide about launch day?" }, { who: "oo", text: "Thursday the 20th. You decided it in the Team room, Nov 12 at 3:12 PM." }] },
+    scene: { lines: [{ who: "maya", text: "What did we decide about launch day?" }, { who: "oo", text: "Thursday the 20th. You decided it in the Team room, Nov 12 at 3:12 PM." }] },
     visitorScene: { lines: [{ who: "sloane", text: "When is the next meetup?" }, { who: "oo", text: "Saturday at 6 PM on the Stage. Want a reminder?" }], chips: ["Remind me"] },
   },
   team: {
@@ -112,7 +113,7 @@ export const TOWN_BUILDINGS: Record<TownBuildingKind, TownBuildingSpec> = {
     side: "back",
     does: "Your team's own room, behind the hedge. Visitors never see it. You walk between both sides in one tap.",
     instead: "A second workspace just for the team",
-    scene: { lines: [{ who: "elara", text: "Can we move launch to Thursday?" }, { who: "rowan", text: "Works for me. I'll tell the venue." }] },
+    scene: { lines: [{ who: "maya", text: "Can we move launch to Thursday?" }, { who: "rowan", text: "Works for me. I'll tell the venue." }] },
   },
   library: {
     kind: "library",
@@ -339,3 +340,48 @@ export const OWNER_BRIEF: readonly BriefLine[] = [
   { text: "5 posts are waiting for your yes.", to: "agents", needs: "agents" },
   { text: "24 people are going to Saturday's meetup.", to: "market", needs: "market" },
 ];
+
+/* ── Homepage journey town (`GooTownLive journey`) ──
+ * Only what the brief lets the homepage say (jokuh-live `docs/gtm/landing-depth-brief.md` "Towns (where)", 2026-11-18):
+ * "Build your town.", "Every room is a building." (Town Hall plus room kinds that really exist: Chat and Calls),
+ * "Meet in your town, with a tap.", "Ask OO in Town Hall what you missed.", "Your town has a memory." No invites,
+ * no shop, files, team side, owner brief or agents here. */
+
+export const JOURNEY_TOWN: readonly TownBuildingKind[] = ["plaza", "townHall", "stage"];
+
+export const JOURNEY_BUILDINGS: Partial<Record<TownBuildingKind, { plain: string; does: string; scene: TownScene }>> = {
+  plaza: {
+    plain: "Chat",
+    does: "Chat with everyone in your town.",
+    scene: { lines: [{ who: "malik", text: "Is the meetup still on Saturday?" }, { who: "kenji", text: "Yes! 6 PM." }] },
+  },
+  stage: {
+    plain: "Calls",
+    does: "Meet in your town, with a tap.",
+    scene: { lines: [{ text: "Call in your town · 4 here", strong: true }, { who: "lyra", text: "Lyra joined with a tap" }], chips: ["Join"] },
+  },
+  townHall: {
+    plain: "Town Hall",
+    does: "Ask OO in Town Hall what you missed.",
+    scene: { lines: [{ who: "maya", text: "What did I miss?" }, { who: "oo", text: "You moved the launch to Thursday. The meetup is Saturday at 6 PM." }] },
+  },
+};
+
+/** The journey's three buildings spread across the wide island (no hedge: no team side shown here). */
+export const JOURNEY_WIDE: TownLayout = {
+  ...WIDE,
+  lots: { ...WIDE.lots, plaza: { x: 300, y: 330 }, stage: { x: 800, y: 330 } },
+  hedge: [],
+};
+export const JOURNEY_TALL: TownLayout = {
+  ...TALL,
+  h: 700,
+  lots: { ...TALL.lots, townHall: { x: 200, y: 330 }, plaza: { x: 92, y: 480 }, stage: { x: 308, y: 480 } },
+  island: [
+    [200, 330, 182, 125],
+    [200, 490, 182, 120],
+  ],
+  hedge: [],
+  trees: [{ x: 40, y: 420 }, { x: 362, y: 420 }, { x: 200, y: 598 }],
+  earth: { cx: 200, cy: 1150, r: 600 },
+};
