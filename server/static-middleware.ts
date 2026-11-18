@@ -127,6 +127,13 @@ function buildRedirectRules(appOrigin: string): RedirectRule[] {
         path.startsWith("/peer/"),
       location: (path, search) => `${app}${path}${search}`,
     },
+    // Town invite links (`/bi/<code>?ref=&s=bb&i=<friend code>`) typed or shared on the marketing domain open the
+    // invite page in the app, query kept (who invited, the friend code). 302 like the profile links above.
+    // **Parity:** share builder `JokuhBubbleInviteShare.buildBubbleInviteShareURL` in `jokuh-live`.
+    {
+      match: (path) => /^\/bi\/[^/]+\/?$/.test(path),
+      location: (path, search) => `${app}${path}${search}`,
+    },
   ];
 }
 
