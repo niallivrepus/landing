@@ -45,6 +45,7 @@ const ProductPage = lazyNamed(() => import("./pages/ProductPage"), "ProductPage"
 const PrivacyPolicyPage = lazyNamed(() => import("./pages/PrivacyPolicyPage"), "PrivacyPolicyPage");
 const SupportPage = lazyNamed(() => import("./pages/SupportPage"), "SupportPage");
 const SecurityPage = lazyNamed(() => import("./pages/SecurityPage"), "SecurityPage");
+const OffGridPage = lazyNamed(() => import("./pages/OffGridPage"), "OffGridPage");
 const DefensePage = lazyNamed(() => import("./pages/DefensePage"), "DefensePage");
 const AgentsPage = lazyNamed(() => import("./pages/AgentsPage"), "AgentsPage");
 const TermsOfServicePage = lazyNamed(() => import("./pages/TermsOfServicePage"), "TermsOfServicePage");
@@ -185,6 +186,7 @@ export default function App() {
           <Route path="/support" element={<SupportPage />} />
           <Route path="/security" element={<SecurityPage />} />
           <Route path="/defense" element={<DefensePage />} />
+          <Route path="/off-grid" element={<OffGridPage />} />
           <Route path="/agents" element={<AgentsPage />} />
           <Route path="/help" element={<Navigate to="/support" replace />} />
           <Route path="/legal/support.html" element={<Navigate to="/support" replace />} />

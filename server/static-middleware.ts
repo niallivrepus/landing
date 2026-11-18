@@ -165,6 +165,7 @@ const KNOWN_SPA_PREFIXES = [
   "/support",
   "/security",
   "/defense",
+  "/off-grid",
   "/help",
   "/legal",
   "/brand",
