@@ -1,10 +1,393 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-14T01:17:51.374Z",
-  "totalCommits": 4040,
+  "generatedAt": "2026-11-18T19:34:56.981Z",
+  "totalCommits": 7169,
   "since": "2023-12-08",
   "url": "https://www.jokuh.com/shipped",
   "weeks": [
+    {
+      "slug": "2026-w46",
+      "week": 76,
+      "start": "2026-11-09",
+      "end": "2026-11-15",
+      "publishedAt": "2026-11-15",
+      "headline": "Say it once",
+      "dek": "Tell the Ask OO bar what you want to remember and it lands in your day. Ask OO for a hand in a chat, and open anyone's page to see what's open between you.",
+      "commits": 546,
+      "url": "https://www.jokuh.com/shipped/2026-w46",
+      "items": [
+        {
+          "area": "Home",
+          "title": "Say it once, it lands in your day",
+          "body": "The Ask OO bar now takes things you want to remember. Pick Note, Task, Reminder or Meeting, or leave it on Auto and let OO work it out. Paste a list and every line saves in one go. Each save comes with Undo, and View takes you to it on your Spine.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Chat",
+          "title": "Ask OO for a hand in a chat",
+          "body": "Mention @oo in a chat and it answers with a card instead of a wall of text. A task goes to the person it's for, who can accept it, move the time or mark it done. Chores show whose turn it is, and groceries go on a Home list you both keep.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "People",
+          "title": "See what's between you",
+          "body": "Open anyone's page for the things still open between you: promises either of you made, trips and events you share, your last call and its notes. It also shows a missed call to return, meetings coming up and the group chats you're both in.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Calls",
+          "title": "Recordings you can skim",
+          "body": "A recorded call now opens with who spoke and when, the topics, the key points and what was decided. Tap a point to jump to that moment in the full transcript, and tick off the to-dos as you go.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Chat",
+          "title": "Tap an address in a chat",
+          "body": "Street addresses in your chats are now tappable. Tap one to copy it or get directions. Shared locations get a Directions button too.",
+          "platforms": [
+            "Web"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "2026-w45",
+      "week": 75,
+      "start": "2026-11-02",
+      "end": "2026-11-08",
+      "publishedAt": "2026-11-08",
+      "headline": "OO keeps your promises",
+      "dek": "OO now keeps track of what was promised in calls and chats, and on the web you can hand a job to Queen OO. Notifications get quieter, too.",
+      "commits": 922,
+      "url": "https://www.jokuh.com/shipped/2026-w45",
+      "items": [
+        {
+          "area": "OO",
+          "title": "OO keeps track of promises",
+          "body": "After a call, the notes card shows what was decided, what's due and who owes what, and each item becomes a promise with its own reminder. When someone commits to something in a chat, OO asks if you want to track it. Before a meeting, you get a short brief on the people and anything still open between you, plus one reminder instead of two.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Agents",
+          "title": "Hand the job to Queen OO",
+          "body": "In OOpolis, tell Queen OO what you want done. It sets up the agents, sorts them into departments and gives them the files you drop in. Agents can ask to call you when they need a quick answer, and every request says why, what it costs and whether it can be undone. X and LinkedIn now sit together in a Social section, and connecting an app brings you straight back to Jokuh.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Notifications",
+          "title": "Notifications on your terms",
+          "body": "Settings has a new Notifications screen with seven categories, quiet hours and an Only from people switch. The bell shows what you haven't read, and every notification opens the thing it's about. Reactions arrive together instead of one ping each.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Music",
+          "title": "Share a song in a chat",
+          "body": "Send a song from your Music into any chat, group or huddle. It arrives as a card that plays right there in the conversation.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "OO",
+          "title": "OO always answers",
+          "body": "OO no longer comes back with an empty reply or a half finished one. If an answer stops partway, your other devices stop saying OO is still answering there.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "App",
+          "title": "Find it faster",
+          "body": "Search in Text now finds the words inside your chats and opens right at that message. Copy a sign in code from Mail with one tap, ask the Home prompt quick sums like 15% of 80, and download a copy of your data from Settings.",
+          "platforms": [
+            "Web"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "2026-w44",
+      "week": 74,
+      "start": "2026-10-26",
+      "end": "2026-11-01",
+      "publishedAt": "2026-11-01",
+      "headline": "OO does it, mail sorts itself",
+      "dek": "Ask OO to do something and it does it, waiting for your tap before anything goes out. Mail now groups by person and tells you what needs you.",
+      "commits": 250,
+      "url": "https://www.jokuh.com/shipped/2026-w44",
+      "items": [
+        {
+          "area": "OO",
+          "title": "OO does the whole job",
+          "body": "Ask OO to reply to someone, set a reminder, change a setting or start a call, and it carries it out. Anything that sends, deletes, pays or posts shows up as a card first, and nothing happens until you tap. OO also knows who someone is to you, and asks which one you mean when two people share a name.",
+          "platforms": [
+            "iOS"
+          ]
+        },
+        {
+          "area": "Mail",
+          "title": "Mail that sorts itself",
+          "body": "Your inbox shows one row per person, with all their threads together, and email opens in a clean new reader. OO flags what needs you with a reply ready to edit and send, and promises made over email land as reminders in your Spine. Link an address to a contact and their email shows up in your chat with them.",
+          "platforms": [
+            "iOS",
+            "Mac"
+          ]
+        },
+        {
+          "area": "Blurbs",
+          "title": "Blurbs play more, and reach further",
+          "body": "Videos and music from many more sites play right in the card, with tap to pause, a scrubber, and pick up where you left off. A new @dispatch account posts the news, and For you ranks it on your device from what you care about. When you post, you can also share to your other connected networks.",
+          "platforms": [
+            "iOS",
+            "Mac",
+            "Web"
+          ]
+        },
+        {
+          "area": "Calls",
+          "title": "Calls that pick up first time",
+          "body": "Answer works on the first tap, even with the keyboard up. Your camera always comes back, calls no longer heat up your phone, and real names and faces show on every call card. Messages you type while offline now send as soon as you reconnect, and chats open faster.",
+          "platforms": [
+            "iOS",
+            "Web"
+          ]
+        },
+        {
+          "area": "Mac",
+          "title": "The Mac catches up",
+          "body": "The Mac gets the new home bar, plus share a live link, view once photos, live screen sharing and the OO coach in chats. Jokuh no longer floats above your other apps unless you ask it to.",
+          "platforms": [
+            "Mac"
+          ]
+        },
+        {
+          "area": "App",
+          "title": "Files open in a proper viewer",
+          "body": "PDFs and documents from chats, mail and your Spine open in one viewer with real pages, pinch to zoom and a quick share.",
+          "platforms": [
+            "iOS",
+            "Mac"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "2026-w43",
+      "week": 73,
+      "start": "2026-10-19",
+      "end": "2026-10-25",
+      "publishedAt": "2026-10-25",
+      "headline": "Goo, voice, and meetings",
+      "dek": "Jokuh gets its Gooey look across chat, wallet, settings and more, and OO now talks back with a new voice. Meetings live in your chats, and OO checks in on your day.",
+      "commits": 383,
+      "url": "https://www.jokuh.com/shipped/2026-w43",
+      "items": [
+        {
+          "area": "Look",
+          "title": "The Gooey look, across the app",
+          "body": "Chat, wallet, settings, mail, Spine and the home bar all pick up the Gooey look. Voice notes glow with heat as you record, the home bar charges as you type, and dialogs are soft, rounded and easy to dismiss.",
+          "platforms": [
+            "iOS",
+            "Web"
+          ]
+        },
+        {
+          "area": "OO",
+          "title": "OO talks back, faster",
+          "body": "Voice chats with OO have a new loop: speak, and OO answers sentence by sentence, with a voice you can pick. Calls with OO pick up instantly, and you can cut in whenever you like.",
+          "platforms": [
+            "iOS",
+            "Web",
+            "Android"
+          ]
+        },
+        {
+          "area": "Meetings",
+          "title": "Meetings, right in your chats",
+          "body": "Propose a meeting from the + in any chat and it lands as a card your friend can confirm or decline. Starting a new meeting asks if you want to go now or schedule it, and invites arrive by email with an add-to-calendar button.",
+          "platforms": [
+            "iOS",
+            "Web"
+          ]
+        },
+        {
+          "area": "OO",
+          "title": "A daily check-in with OO",
+          "body": "OO can check in once a day with a short card on your home screen. Pick your main agent in Settings, or just ask your agents from the prompt bar.",
+          "platforms": [
+            "iOS",
+            "Mac",
+            "Web",
+            "Android"
+          ]
+        },
+        {
+          "area": "Agents",
+          "title": "Agents ask in plain words",
+          "body": "When an agent wants to do something, it now says so in a plain sentence, with how risky it is and a button for each choice. Setting one up is a guided walk-through, and connecting an account is a lot clearer.",
+          "platforms": [
+            "iOS",
+            "Web",
+            "Android"
+          ]
+        },
+        {
+          "area": "Spine",
+          "title": "Language lessons you can hear",
+          "body": "Lessons in your Spine now let you hear each word, get a hint on how to sound it out, and say it back for practice.",
+          "platforms": [
+            "iOS",
+            "Web",
+            "Android"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "2026-w42",
+      "week": 72,
+      "start": "2026-10-12",
+      "end": "2026-10-18",
+      "publishedAt": "2026-10-18",
+      "headline": "New calls, and a Villain each",
+      "dek": "Calls get a fresh look with the people front and centre, and everyone now has a one-of-a-kind Villain in their wallet. Bubbles show what you missed, and your inbox finds your codes for you.",
+      "commits": 870,
+      "url": "https://www.jokuh.com/shipped/2026-w42",
+      "items": [
+        {
+          "area": "Calls",
+          "title": "Calls, redesigned",
+          "body": "Everyone on a call floats in their own rounded tile, and whoever is talking grows. The controls move to the corners so the screen stays clear. Share a file, put it on screen with Present, keep notes only you can see, and get a tidy summary card when you hang up.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Wallet",
+          "title": "A Villain of your own",
+          "body": "Everyone now gets a one-of-a-kind pixel Villain, numbered and ranked by rarity. Find it under Collectibles in your wallet, with a small reveal the first time you open it.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Bubbles",
+          "title": "Bubbles show what you missed",
+          "body": "The Bubbles lobby shows the latest message in each Bubble, and a catch-up card in your Spine tells you what happened while you were away. Share a Space into a Bubble, ask OO for help inside a Space, or turn on an evening nudge.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Mail",
+          "title": "Your inbox finds the codes",
+          "body": "Sign-in codes, package tracking and bills in your @jokuh.com mail now show up as cards you can act on, with codes ready to copy. A new card walks you through bringing your Gmail over.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "Arcade",
+          "title": "The Arcade looks like an arcade",
+          "body": "Games sit in glowing cabinets under a lit marquee, with a little chiptune that plays until you pick one. Two new games joined the hall.",
+          "platforms": [
+            "Web"
+          ]
+        },
+        {
+          "area": "App",
+          "title": "Widgets, a wallpaper and a new home mark",
+          "body": "A full set of home and lock screen widgets on iPhone, OOpolis included. Icons get a soft embossed finish, a Crystal Cat wallpaper arrives for dark mode, and you can swap the home hologram for the Jokuh mask drawn in shifting letters.",
+          "platforms": [
+            "iOS",
+            "Web"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "2026-w41",
+      "week": 71,
+      "start": "2026-10-05",
+      "end": "2026-10-11",
+      "publishedAt": "2026-10-11",
+      "headline": "Real agents, and going live",
+      "dek": "Your agents now do real work, ask before they act and report back in one inbox. And you can go live from your profile, with your viewers seated around you in the Orb.",
+      "commits": 123,
+      "url": "https://www.jokuh.com/shipped/2026-w41",
+      "items": [
+        {
+          "area": "Agents",
+          "title": "Agents that do the work",
+          "body": "The villains you craft are now real agents that keep working when you close the app. Connect apps like Gmail, and they ask before anything is sent, spent or deleted, with approvals arriving as a notification. A new inbox shows what they did and what they need from you, and saying “check this twice a day” sets up a routine.",
+          "platforms": [
+            "iOS",
+            "Mac"
+          ]
+        },
+        {
+          "area": "Live",
+          "title": "Go live, and anyone can watch",
+          "body": "Go Live is on. Stream from your profile and share jokuh.com/live/yourname, which opens for anyone, even without an account. Viewers stay about four seconds behind you, and they can tip you in Batcoin.",
+          "platforms": [
+            "iOS",
+            "Mac",
+            "Web"
+          ]
+        },
+        {
+          "area": "Live",
+          "title": "Watch from a seat in the Orb",
+          "body": "Streams now play inside a glowing orb, with everyone watching seated around it. Send hearts, flames or tomatoes from your seat, shout a line, or take a VIP table. The rings around the orb pulse when the host speaks.",
+          "platforms": [
+            "iOS",
+            "Mac",
+            "Web"
+          ]
+        },
+        {
+          "area": "Calls",
+          "title": "Sharper video calls on Apple devices",
+          "body": "Calls between iPhones, iPads and Macs send clearer video, adjust smoothly when your connection dips, and keep going in picture-in-picture when you leave the app.",
+          "platforms": [
+            "iOS",
+            "Mac"
+          ]
+        },
+        {
+          "area": "OO",
+          "title": "OO leads with the answer",
+          "body": "Ask OO something and the answer comes first, with results laid out as cards you can scan. OO tries your device first and moves to the cloud on its own when it needs to.",
+          "platforms": [
+            "iOS",
+            "Mac"
+          ]
+        },
+        {
+          "area": "App",
+          "title": "Opens straight to home, and listens",
+          "body": "Jokuh is ready about a second after you open it. Tap the mic on home to speak your search instead of typing it, and your searches are saved to your Spine.",
+          "platforms": [
+            "iOS",
+            "Mac"
+          ]
+        }
+      ]
+    },
     {
       "slug": "2026-w40",
       "week": 70,
@@ -13,7 +396,7 @@
       "publishedAt": "2026-10-04",
       "headline": "Your space, your inbox, your docs",
       "dek": "Swipe up from home and your blurbs float around you. Everyone gets a jokuh.com email address, documents live in your Spine, and meetings get links that last.",
-      "commits": 143,
+      "commits": 178,
       "url": "https://www.jokuh.com/shipped/2026-w40",
       "items": [
         {
@@ -428,338 +811,6 @@
           "title": "Less work in the background",
           "body": "The web app skips the heavy background work until you need it.",
           "platforms": [
-            "Web"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "2026-w34",
-      "week": 64,
-      "start": "2026-08-17",
-      "end": "2026-08-23",
-      "publishedAt": "2026-08-23",
-      "headline": "Under the hood",
-      "dek": "A quiet week on the surface. Underneath, we tightened the walls around your account.",
-      "commits": 7,
-      "url": "https://www.jokuh.com/shipped/2026-w34",
-      "items": [
-        {
-          "area": "Privacy",
-          "title": "Stronger account boundaries",
-          "body": "A full pass over sign-in, database access rules and our service gateway.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web",
-            "Android"
-          ]
-        },
-        {
-          "area": "Platform",
-          "title": "Recovers when things go wrong",
-          "body": "New crash and timeout recovery, so a bad network moment doesn't take the app down with it.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web"
-          ]
-        },
-        {
-          "area": "Wallet",
-          "title": "A cleaner wallet",
-          "body": "A new wallet header and simpler token rows.",
-          "platforms": [
-            "iOS",
-            "Mac"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "2026-w31",
-      "week": 61,
-      "start": "2026-07-27",
-      "end": "2026-08-02",
-      "publishedAt": "2026-08-02",
-      "headline": "Blurbs on your profile",
-      "dek": "Your blurbs get a home on your ID, and OO learns to look after the people and pets in your life.",
-      "commits": 25,
-      "url": "https://www.jokuh.com/shipped/2026-w31",
-      "items": [
-        {
-          "area": "Blurbs",
-          "title": "A Blurbs pod for your profile",
-          "body": "A chat-bubble thumbnail with little floaters, and a sheet with your latest blurbs.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web",
-            "Android"
-          ]
-        },
-        {
-          "area": "Blurbs",
-          "title": "A rainbow identity",
-          "body": "Blurbs gets its own dark-rainbow look, with a bit of game to it.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web",
-            "Android"
-          ]
-        },
-        {
-          "area": "OO",
-          "title": "Pet care, partners and a daily check-in",
-          "body": "OO can help with pet care, there's a new bond for partners, and Spine asks how your day went.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web",
-            "Android"
-          ]
-        },
-        {
-          "area": "Spine",
-          "title": "Months open where you stop",
-          "body": "Scroll Spine and the month you settle on opens by itself.",
-          "platforms": [
-            "iOS",
-            "Mac"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "2026-w30",
-      "week": 60,
-      "start": "2026-07-20",
-      "end": "2026-07-26",
-      "publishedAt": "2026-07-26",
-      "headline": "Build your profile from pods",
-      "dek": "Your ID becomes a set of pods you pick and arrange: music, gallery, location, about. And claiming your handle now comes with confetti.",
-      "commits": 74,
-      "url": "https://www.jokuh.com/shipped/2026-w30",
-      "items": [
-        {
-          "area": "Profile",
-          "title": "Profile pods",
-          "body": "Add music, a gallery, where you are, your story, and lay them out the way you like.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web",
-            "Android"
-          ]
-        },
-        {
-          "area": "Profile",
-          "title": "About, expanded",
-          "body": "Tap About to open your whole story, on your own profile and on public ones.",
-          "platforms": [
-            "Web",
-            "Android"
-          ]
-        },
-        {
-          "area": "Onboarding",
-          "title": "Claim your @handle, with confetti",
-          "body": "Pick your handle and it bursts. If it's taken, you see who has it.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web"
-          ]
-        },
-        {
-          "area": "Onboarding",
-          "title": "A first-blurb reward",
-          "body": "New people get a reward for their first blurb, and topics picked for them from what they like.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web",
-            "Android"
-          ]
-        },
-        {
-          "area": "Spine",
-          "title": "Today, sandwiched",
-          "body": "Past hours sit above the now pill, and what's coming sits below.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "2026-w29",
-      "week": 59,
-      "start": "2026-07-13",
-      "end": "2026-07-19",
-      "publishedAt": "2026-07-19",
-      "headline": "Sealed",
-      "dek": "Messages go end-to-end encrypted. DMs, huddles and in-call chat are sealed on every platform. OO reads the chats it's in.",
-      "commits": 9,
-      "url": "https://www.jokuh.com/shipped/2026-w29",
-      "items": [
-        {
-          "area": "Privacy",
-          "title": "End-to-end encrypted messaging",
-          "body": "DMs, huddles and chat inside calls are sealed on your device before they leave it.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web",
-            "Android"
-          ]
-        },
-        {
-          "area": "Privacy",
-          "title": "Translation only with consent",
-          "body": "On sealed calls, live translation only runs when everyone in the call agrees.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web",
-            "Android"
-          ]
-        },
-        {
-          "area": "Arcade",
-          "title": "The Arcade gets its own chain",
-          "body": "An Avalanche L1 for the Arcade, the groundwork for what later became Fuel.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web"
-          ]
-        },
-        {
-          "area": "Spine",
-          "title": "Your living week",
-          "body": "Spine keeps a rolling picture of your week, on every platform.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web",
-            "Android"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "2026-w28",
-      "week": 58,
-      "start": "2026-07-06",
-      "end": "2026-07-12",
-      "publishedAt": "2026-07-12",
-      "headline": "Lighter and faster",
-      "dek": "A full-stack speed pass: smaller downloads, a quicker database, and live updates instead of constant checking.",
-      "commits": 9,
-      "url": "https://www.jokuh.com/shipped/2026-w28",
-      "items": [
-        {
-          "area": "Performance",
-          "title": "A smaller, faster app",
-          "body": "We cut the app's download size and sped up the database behind it.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web",
-            "Android"
-          ]
-        },
-        {
-          "area": "Calls",
-          "title": "Calls update live",
-          "body": "Pulse uses realtime updates instead of asking the server every few seconds.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web"
-          ]
-        },
-        {
-          "area": "Bubbles",
-          "title": "Bubbles opens in a snap",
-          "body": "The Bubbles drawer opens and scrolls faster, even with long histories.",
-          "platforms": [
-            "iOS",
-            "Mac"
-          ]
-        },
-        {
-          "area": "Privacy",
-          "title": "Delete your account from the app",
-          "body": "One place in Settings, no email required.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web"
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "2026-w27",
-      "week": 57,
-      "start": "2026-06-29",
-      "end": "2026-07-05",
-      "publishedAt": "2026-07-05",
-      "headline": "Blocks, widgets and GIFs",
-      "dek": "Answers come back as cards, Jokuh lands on your Home Screen, and chats get GIFs and mentions.",
-      "commits": 14,
-      "url": "https://www.jokuh.com/shipped/2026-w27",
-      "items": [
-        {
-          "area": "Cortex",
-          "title": "Cortex Blocks",
-          "body": "Answers come back as cards, lists and comparisons you can scan, not walls of text.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web"
-          ]
-        },
-        {
-          "area": "Platform",
-          "title": "Home Screen widgets",
-          "body": "A set of Jokuh widgets, so the day's brief is one glance away.",
-          "platforms": [
-            "iOS"
-          ]
-        },
-        {
-          "area": "Messaging",
-          "title": "GIFs, mentions and attachments",
-          "body": "A GIF picker, @mentions and richer attachments in every chat.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web"
-          ]
-        },
-        {
-          "area": "Spine",
-          "title": "Today Brief chips",
-          "body": "Quick chips at the top of Spine for what matters today, with a few new sounds.",
-          "platforms": [
-            "iOS",
-            "Mac",
-            "Web"
-          ]
-        },
-        {
-          "area": "Arcade",
-          "title": "More Arcade",
-          "body": "More games to play inside Jokuh.",
-          "platforms": [
-            "iOS",
-            "Mac",
             "Web"
           ]
         }

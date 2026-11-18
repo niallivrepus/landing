@@ -7,7 +7,55 @@
     <atom:link href="https://www.jokuh.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>Latest Jokuh newsroom articles and stories.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 14 Nov 2026 01:18:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 18 Nov 2026 19:34:56 GMT</lastBuildDate>
+    <item>
+      <title>Week 76: Say it once</title>
+      <link>https://www.jokuh.com/shipped/2026-w46</link>
+      <guid isPermaLink="true">https://www.jokuh.com/shipped/2026-w46</guid>
+      <description>Tell the Ask OO bar what you want to remember and it lands in your day. Ask OO for a hand in a chat, and open anyone&apos;s page to see what&apos;s open between you.</description>
+      <category>Shipped</category>
+      <pubDate>Sun, 15 Nov 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Week 75: OO keeps your promises</title>
+      <link>https://www.jokuh.com/shipped/2026-w45</link>
+      <guid isPermaLink="true">https://www.jokuh.com/shipped/2026-w45</guid>
+      <description>OO now keeps track of what was promised in calls and chats, and on the web you can hand a job to Queen OO. Notifications get quieter, too.</description>
+      <category>Shipped</category>
+      <pubDate>Sun, 08 Nov 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Week 74: OO does it, mail sorts itself</title>
+      <link>https://www.jokuh.com/shipped/2026-w44</link>
+      <guid isPermaLink="true">https://www.jokuh.com/shipped/2026-w44</guid>
+      <description>Ask OO to do something and it does it, waiting for your tap before anything goes out. Mail now groups by person and tells you what needs you.</description>
+      <category>Shipped</category>
+      <pubDate>Sun, 01 Nov 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Week 73: Goo, voice, and meetings</title>
+      <link>https://www.jokuh.com/shipped/2026-w43</link>
+      <guid isPermaLink="true">https://www.jokuh.com/shipped/2026-w43</guid>
+      <description>Jokuh gets its Gooey look across chat, wallet, settings and more, and OO now talks back with a new voice. Meetings live in your chats, and OO checks in on your day.</description>
+      <category>Shipped</category>
+      <pubDate>Sun, 25 Oct 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Week 72: New calls, and a Villain each</title>
+      <link>https://www.jokuh.com/shipped/2026-w42</link>
+      <guid isPermaLink="true">https://www.jokuh.com/shipped/2026-w42</guid>
+      <description>Calls get a fresh look with the people front and centre, and everyone now has a one-of-a-kind Villain in their wallet. Bubbles show what you missed, and your inbox finds your codes for you.</description>
+      <category>Shipped</category>
+      <pubDate>Sun, 18 Oct 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Week 71: Real agents, and going live</title>
+      <link>https://www.jokuh.com/shipped/2026-w41</link>
+      <guid isPermaLink="true">https://www.jokuh.com/shipped/2026-w41</guid>
+      <description>Your agents now do real work, ask before they act and report back in one inbox. And you can go live from your profile, with your viewers seated around you in the Orb.</description>
+      <category>Shipped</category>
+      <pubDate>Sun, 11 Oct 2026 12:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Week 70: Your space, your inbox, your docs</title>
       <link>https://www.jokuh.com/shipped/2026-w40</link>
