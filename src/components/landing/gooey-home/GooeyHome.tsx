@@ -11,6 +11,7 @@ import { GOO_FEATURES, type GooFeature } from "./gooey-home-content";
 import type { GooScheme } from "./goo-kit";
 import { JokuhOO } from "../../brand/JokuhOO";
 import { OFF_GRID_HOME } from "../off-grid/off-grid-content";
+import { OffGridRadarStage } from "../off-grid/OffGridRadarStage";
 import { SiteFooter } from "../../SiteFooter";
 import { SiteLink } from "../../SiteLink";
 import "../../../styles/gooey-home.css";
@@ -52,66 +53,31 @@ function Shot({ name, alt, eager }: { name: string; alt: string; eager?: boolean
 }
 
 const GooOopolisLive = lazy(() => import("./GooOopolisLive"));
-const GooOffGridRadar = lazy(() => import("../off-grid/GooOffGridRadar"));
-
 /**
- * "Off the grid": the People nearby goo radar (the page's only one) and the short off-grid claims, with a link to
- * `/off-grid`. The radar's chunk loads only when the section is within ~600 px of the viewport; until then an empty
- * box of the same size holds the space. Once mounted, the radar runs only while on screen and the tab is visible.
- * Claims and words: `off-grid/off-grid-content.ts`.
+ * "Off the grid": one centered column, the way the app focuses the middle of the screen. Eyebrow, headline, one-line
+ * lede, then the People nearby goo radar (the page's only one, lazy) with the claim pills that light up as it plays,
+ * one plain bitchat line and "See how it works" (`/off-grid`). Claims and words: `off-grid/off-grid-content.ts`.
  */
 function OffGridSection({ scheme }: { scheme: GooScheme }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [near, setNear] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || near) return undefined;
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        setNear(true);
-        io.disconnect();
-      }
-    }, { rootMargin: "600px 0px" });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [near]);
   const c = OFF_GRID_HOME;
-  const hold = <div className="gh-offgrid__hold" />;
   return (
-    <section id="off-grid" className="gh-feature gh-offgrid" aria-labelledby="gh-off-grid-title" style={{ "--gh-accent": "#2c81ff" } as React.CSSProperties}>
-      <div className="gh-feature__copy gh-reveal">
+    <section id="off-grid" className="gh-offgrid" aria-labelledby="gh-off-grid-title" style={{ "--gh-accent": "#2c81ff" } as React.CSSProperties}>
+      <div className="gh-offgrid__head gh-reveal">
         <div className="gh-eyebrow gh-slab gh-slab--pill">
           <span aria-hidden className="gh-eyebrow__dot" />
           {c.eyebrow}
         </div>
-        <h2 id="gh-off-grid-title" className="gh-feature__title">
+        <h2 id="gh-off-grid-title" className="gh-offgrid__title">
           {c.title}
         </h2>
-        <p className="gh-feature__body">{c.body}</p>
-        <ul className="gh-feature__points">
-          {c.points.map((p) => (
-            <li key={p} className="gh-slab gh-slab--pill">
-              {p}
-            </li>
-          ))}
-        </ul>
-        <p className="gh-offgrid__credit">{c.credit}</p>
-        <SiteLink href={c.link.href} className="gh-link">
-          {c.link.label}
-        </SiteLink>
+        <p className="gh-offgrid__body">{c.body}</p>
       </div>
-      <div className="gh-feature__media">
-        <div ref={ref} className="gh-offgrid__radar gh-reveal gh-reveal--squish">
-          {near ? (
-            <Suspense fallback={hold}>
-              <GooOffGridRadar scheme={scheme} />
-            </Suspense>
-          ) : (
-            hold
-          )}
-        </div>
-        <p className="gh-feature__caption">People nearby in Jokuh&apos;s Gooey design, animated with demo people.</p>
+      <div className="gh-offgrid__stage gh-reveal gh-reveal--squish">
+        <OffGridRadarStage scheme={scheme} note={c.bitchat} caption="People nearby in Jokuh's Gooey design, animated with demo people." />
       </div>
+      <SiteLink href={c.link.href} className="gh-link gh-offgrid__link">
+        {c.link.label}
+      </SiteLink>
     </section>
   );
 }

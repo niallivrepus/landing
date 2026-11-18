@@ -1047,37 +1047,49 @@
   color: var(--gh-ink-3);
 }
 
-/* ── Off the grid (`OffGridSection`; radar styles in `off-grid-radar.css`) ── */
+/* ── Off the grid (`OffGridSection`): one centered column; radar + pills in `off-grid-radar.css` ── */
 
 .gh-offgrid {
-  border-top: 1px solid var(--gh-line);
-}
-
-.gh-offgrid__radar {
-  position: relative;
-  width: min(400px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1120px;
   margin: 0 auto;
+  padding: 80px 16px 88px;
+  border-top: 1px solid var(--gh-line);
+  text-align: center;
+  scroll-margin-top: 24px;
 }
 
-.gh-offgrid__radar::before {
-  content: "";
-  position: absolute;
-  inset: 14% 10% 22%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--gh-accent) 22%, transparent), transparent);
-  filter: blur(28px);
-  pointer-events: none;
+.gh-offgrid__head {
+  max-width: 640px;
 }
 
-.gh-offgrid__hold {
+.gh-offgrid__title {
+  margin: 18px 0 0;
+  font-size: clamp(34px, 4.6vw, 56px);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.gh-offgrid__body {
+  margin: 14px auto 0;
+  max-width: 520px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--gh-ink-2);
+  text-wrap: pretty;
+}
+
+.gh-offgrid__stage {
   width: 100%;
-  aspect-ratio: 320 / 340;
+  margin-top: 8px;
 }
 
-.gh-offgrid__credit {
-  margin: 16px 0 0;
-  font-size: 13px;
-  color: var(--gh-ink-3);
+.gh-offgrid__link {
+  margin-top: 20px;
 }
 
 /* ── Trust ── */

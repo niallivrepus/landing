@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from "react";
+import { memo, useEffect, useId, useRef } from "react";
 import { GooFilter } from "../gooey-home/GooFilter";
 import { GOO_ENV_PARAMS, inkOn, prefersReducedMotion, roleColor, splexSpec, type GooScheme } from "../gooey-home/goo-kit";
 import { useGooLoop } from "../gooey-home/use-goo-loop";
@@ -79,6 +79,26 @@ function wakeTime(d: number, seen: number) {
 
 const WAKE = PEOPLE.map((p, i) => wakeTime(NODES[i].d, p.seen));
 
+/** What the radar is showing right now, for the claim pills under it (`OffGridRadarStage`). */
+export type OffGridBeat = "nearby" | "message" | "bitchat" | "call" | "sos";
+const BITCHAT_I = PEOPLE.findIndex((p) => p.badge === "bitchat");
+const BEAT_HOLD = 2.4;
+const AFTER_BITCHAT: OffGridBeat[] = ["call", "sos", "nearby", "bitchat"];
+
+/**
+ * Maya wakes: People nearby. The bead flies (and a moment after): Message. Sam's bitchat drop pops: Works with
+ * bitchat. After that the highlight walks Call, SOS, People nearby, bitchat, interrupted by each message flight.
+ */
+function beatAt(t: number): OffGridBeat | null {
+  if (t < WAKE[0]) return null;
+  const since = t - WAKE[PULSE_TO] - 1.2;
+  if (since >= 0 && since % PULSE_EVERY < PULSE_DUR + 0.9) return "message";
+  const sam = WAKE[BITCHAT_I];
+  if (t < sam) return "nearby";
+  if (t < sam + BEAT_HOLD) return "bitchat";
+  return AFTER_BITCHAT[Math.floor((t - sam - BEAT_HOLD) / BEAT_HOLD) % AFTER_BITCHAT.length];
+}
+
 /** Spring-ish pop 0 to 1 with a small overshoot (the app's `pop`). */
 function pop(s: number) {
   const x = Math.max(0, s) / 0.5;
@@ -93,9 +113,10 @@ function isLight(): boolean {
   return window.matchMedia?.("(max-width: 720px), (pointer: coarse)").matches === true;
 }
 
-export default GooOffGridRadar;
-
-export function GooOffGridRadar({ scheme }: { scheme: GooScheme }) {
+export function GooOffGridRadar({ scheme, onBeat }: { scheme: GooScheme; onBeat?: (beat: OffGridBeat | null) => void }) {
+  const beatRef = useRef<OffGridBeat | null>(null);
+  const onBeatRef = useRef(onBeat);
+  onBeatRef.current = onBeat;
   const uid = useId().replace(/[:]/g, "");
   const root = useRef<HTMLDivElement>(null);
   const rings = useRef<(SVGCircleElement | null)[]>([]);
@@ -111,6 +132,13 @@ export function GooOffGridRadar({ scheme }: { scheme: GooScheme }) {
   const perRingMax = 30;
 
   const paint = (t: number) => {
+    if (!cfg.current.still) {
+      const beat = beatAt(t);
+      if (beat !== beatRef.current) {
+        beatRef.current = beat;
+        onBeatRef.current?.(beat);
+      }
+    }
     const { perRing } = cfg.current;
     // Ripples: only the rings alive at t, each in its own slot of circles.
     const used = new Set<number>();
@@ -296,3 +324,6 @@ export function GooOffGridRadar({ scheme }: { scheme: GooScheme }) {
     </div>
   );
 }
+
+/** Memoised so the pills lighting up never re-render the radar. */
+export default memo(GooOffGridRadar);

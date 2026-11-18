@@ -9,7 +9,8 @@
  * **Never claim:** receiving with the app closed, SOS on a locked phone, distance, direction or precise finding, any
  * range number, offline Batcoin, Add on People nearby making a connection, towns or friends as an offline feature.
  * **Words:** "mesh", "decentralized" and "sovereign" only on this page and always next to "no internet, no towers,
- * no server". bitchat: "Works with bitchat" plus the plain-text credit, never a partnership or endorsement, no logo.
+ * no server". bitchat (Sean, 2026-11-18): "Works with bitchat" and that you can message each other both ways; never a
+ * partnership or endorsement, no logo, no "built on" credit line.
  * No em or en dashes. No other chat app names. Phrases match the GTM launch drafts where they say the same thing.
  * **Screens:** the hero radar is a port of the app's own People nearby radar (`GooOffGridRadar.tsx`) on demo people.
  * No other app screens until device captures exist (`OFF_GRID_TODO_CAPTURES`). Never draw a stand-in call or SOS screen.
@@ -27,14 +28,12 @@ export const OFF_GRID_COPY = {
   documentTitle: "Off the grid | Jokuh",
   eyebrow: "Off the grid",
   headline: "No signal? Keep talking.",
-  lede: "Message and call the Jokuh phones around you, phone to phone. No internet, no towers, no server.",
-  proof: ["No internet", "No towers", "No server"],
+  lede: "Message and call the Jokuh phones around you. No internet, no towers, no server.",
   radarCaption: "People nearby in Jokuh's Gooey design, animated with demo people.",
   meshTitle: "A mesh made of the phones around you.",
   meshBody: "No internet, no towers, no server. Just Jokuh phones near each other.",
   bitchatTitle: "Works with bitchat.",
-  bitchatBody: "People on bitchat see you as yourname.jokuh.com.",
-  bitchatCredit: "Built on bitchat's open Bluetooth protocol. Jokuh and bitchat are separate projects.",
+  bitchatBody: "Message people on bitchat, and they can message you back. They see you as yourname.jokuh.com.",
   fine: "Works between phones close to each other, best with Jokuh open. Off the grid covers messages, calls, Talk live, SOS and People nearby. The rest of Jokuh needs the internet.",
   finalTitle: "Ready when the signal isn't.",
 } as const;
@@ -88,8 +87,19 @@ export const OFF_GRID_TODO_CAPTURES = [
 export const OFF_GRID_HOME = {
   eyebrow: "Off the grid",
   title: "No signal? Keep talking.",
-  body: "Message and call the Jokuh phones around you, phone to phone. No internet, no towers, no server.",
-  points: ["Calls with no internet", "SOS to people nearby", "People nearby", "Works with bitchat"],
-  credit: "Built on bitchat's open Bluetooth protocol.",
+  body: "Message and call the Jokuh phones around you. No internet, no towers, no server.",
+  bitchat: "Works with bitchat. Message people on bitchat, and they can message you back.",
   link: { href: "/off-grid", label: "See how it works" },
 } as const;
+
+/**
+ * The claim pills under the radar (`OffGridRadarStage`), one per moment the radar shows. The pill for what is
+ * happening lights up; under Reduce Motion they sit as one still row. Same claims as above, said short.
+ */
+export const OFF_GRID_BEAT_PILLS: { id: "nearby" | "message" | "bitchat" | "call" | "sos"; label: string }[] = [
+  { id: "nearby", label: "People nearby" },
+  { id: "message", label: "Message with no internet" },
+  { id: "call", label: "Call with no signal" },
+  { id: "sos", label: "SOS to people nearby" },
+  { id: "bitchat", label: "Works with bitchat" },
+];

@@ -36,3 +36,86 @@
   font-weight: 700;
   fill: #ffffff;
 }
+
+/* ── The centered stage (`OffGridRadarStage`): radar, then the claim pills that light up with it ── */
+
+.og-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+}
+
+.og-stage__radar {
+  position: relative;
+  width: min(460px, 100%);
+}
+
+.og-stage__radar::before {
+  content: "";
+  position: absolute;
+  inset: 14% 10% 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(44, 129, 255, 0.22), transparent);
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.og-stage__hold {
+  width: 100%;
+  aspect-ratio: 320 / 340;
+}
+
+.og-stage__pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 640px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.og-stage__pills li {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gh-ink-2);
+  transition: background-color 0.35s ease, color 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* What the radar is showing now: the radar's own blue, squished up like a goo pill. */
+.og-stage__pills li.is-on {
+  background: #2c81ff;
+  color: #ffffff;
+  transform: scale(1.05, 0.97);
+}
+
+.og-stage__note {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--gh-ink-3);
+}
+
+.og-stage__caption {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--gh-ink-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .og-stage__pills li {
+    transition: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .og-stage__radar {
+    width: 460px;
+  }
+}
