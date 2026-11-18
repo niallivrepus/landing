@@ -11,8 +11,8 @@
  * **Words:** "mesh", "decentralized" and "sovereign" only on this page and always next to "no internet, no towers,
  * no server". bitchat: "Works with bitchat" plus the plain-text credit, never a partnership or endorsement, no logo.
  * No em or en dashes. No other chat app names. Phrases match the GTM launch drafts where they say the same thing.
- * **Screens:** none yet. Sean's rule is real app UI only, so the page is typographic until device captures exist
- * (see `OFF_GRID_TODO_CAPTURES`). Never draw a stand-in radar, call or SOS screen.
+ * **Screens:** the hero radar is a port of the app's own People nearby radar (`GooOffGridRadar.tsx`) on demo people.
+ * No other app screens until device captures exist (`OFF_GRID_TODO_CAPTURES`). Never draw a stand-in call or SOS screen.
  */
 
 export type OffGridIcon = "call" | "sos" | "radar" | "catchup" | "message" | "live";
@@ -29,6 +29,7 @@ export const OFF_GRID_COPY = {
   headline: "No signal? Keep talking.",
   lede: "Message and call the Jokuh phones around you, phone to phone. No internet, no towers, no server.",
   proof: ["No internet", "No towers", "No server"],
+  radarCaption: "People nearby in Jokuh's Gooey design, animated with demo people.",
   meshTitle: "A mesh made of the phones around you.",
   meshBody: "No internet, no towers, no server. Just Jokuh phones near each other.",
   bitchatTitle: "Works with bitchat.",
