@@ -90,6 +90,7 @@ export const RIGID_NAV_COLUMNS: RigidNavColumn[] = [
         heading: "Get started",
         links: [
           { label: "Download", href: "/?get=1", surfaces: ALL_SOURCES },
+          { label: "Off the grid", href: "/off-grid", surfaces: ALL_SOURCES },
           { label: "Pricing", href: "/pricing", surfaces: ALL_SOURCES },
         ],
       },

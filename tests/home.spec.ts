@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { mockLandingOoChat, primeCookieConsent } from './helpers';
 
-/** The one footer of the trimmed site (`SiteFooter.tsx`): six links, then © and X. */
+/** The one footer of the trimmed site (`SiteFooter.tsx`): seven links, then © and X. */
 const FOOTER_LINKS = [
   ['Download', '/?get=1'],
+  ['Off the grid', '/off-grid'],
   ['Privacy Policy', '/privacy'],
   ['Terms', '/terms'],
   ['Security', '/security'],
@@ -16,7 +17,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
-test('renders the Gooey home: headline, prompt bar, chips, corner pills and the six footer links', async ({ page }) => {
+test('renders the Gooey home: headline, prompt bar, chips, corner pills and the footer links', async ({ page }) => {
   await expect(page).toHaveTitle(/Jokuh/);
   await expect(page.getByRole('heading', { level: 1, name: /Your mind\. Your machine\./ })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Dictate' })).toBeVisible();

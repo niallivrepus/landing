@@ -1047,6 +1047,39 @@
   color: var(--gh-ink-3);
 }
 
+/* ── Off the grid (`OffGridSection`; radar styles in `off-grid-radar.css`) ── */
+
+.gh-offgrid {
+  border-top: 1px solid var(--gh-line);
+}
+
+.gh-offgrid__radar {
+  position: relative;
+  width: min(400px, 100%);
+  margin: 0 auto;
+}
+
+.gh-offgrid__radar::before {
+  content: "";
+  position: absolute;
+  inset: 14% 10% 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--gh-accent) 22%, transparent), transparent);
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.gh-offgrid__hold {
+  width: 100%;
+  aspect-ratio: 320 / 340;
+}
+
+.gh-offgrid__credit {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--gh-ink-3);
+}
+
 /* ── Trust ── */
 
 .gh-trust {

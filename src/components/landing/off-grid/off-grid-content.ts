@@ -83,3 +83,13 @@ export const OFF_GRID_TODO_CAPTURES = [
   "iOS: an SOS card as the person nearby sees it.",
   "iOS: a chat catching up after signal comes back.",
 ] as const;
+
+/** The homepage "Off the grid" section (`GooeyHome` `OffGridSection`): same claims, shorter. */
+export const OFF_GRID_HOME = {
+  eyebrow: "Off the grid",
+  title: "No signal? Keep talking.",
+  body: "Message and call the Jokuh phones around you, phone to phone. No internet, no towers, no server.",
+  points: ["Calls with no internet", "SOS to people nearby", "People nearby", "Works with bitchat"],
+  credit: "Built on bitchat's open Bluetooth protocol.",
+  link: { href: "/off-grid", label: "See how it works" },
+} as const;

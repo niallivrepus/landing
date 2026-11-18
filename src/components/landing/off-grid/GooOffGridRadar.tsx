@@ -2,6 +2,7 @@ import { useEffect, useId, useRef } from "react";
 import { GooFilter } from "../gooey-home/GooFilter";
 import { GOO_ENV_PARAMS, inkOn, prefersReducedMotion, roleColor, splexSpec, type GooScheme } from "../gooey-home/goo-kit";
 import { useGooLoop } from "../gooey-home/use-goo-loop";
+import "../../../styles/off-grid-radar.css";
 
 /**
  * **Purpose:** The `/off-grid` hero radar: a web port of the app's People nearby radar in live mode
@@ -91,6 +92,8 @@ function isLight(): boolean {
   if (typeof window === "undefined") return false;
   return window.matchMedia?.("(max-width: 720px), (pointer: coarse)").matches === true;
 }
+
+export default GooOffGridRadar;
 
 export function GooOffGridRadar({ scheme }: { scheme: GooScheme }) {
   const uid = useId().replace(/[:]/g, "");

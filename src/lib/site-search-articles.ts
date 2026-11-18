@@ -221,6 +221,13 @@ const CURATED: SiteArticleHit[] = [
     external: false,
   },
   {
+    href: "/off-grid",
+    title: "Off the grid",
+    snippet: "Message and call the Jokuh phones around you with no internet, no towers, no server. SOS to people nearby, People nearby, and it works with bitchat.",
+    meta: "Product",
+    external: false,
+  },
+  {
     href: "/defense",
     title: "Defense",
     snippet: "Defense technology for free people. Encrypted messages, an identity you control, and a private workspace for you and your AI.",
