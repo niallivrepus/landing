@@ -3,6 +3,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createArticleAudioMiddleware } from "../article-audio-middleware";
 import { createContactSalesMiddleware } from "../contact-sales-middleware";
+import { createNostrNip05Middleware } from "../nostr-nip05-middleware";
 import { createPublicBlurbsFeedMiddleware } from "../public-blurbs-feed-middleware";
 import { createPublicPeopleSearchMiddleware } from "../public-people-search-middleware";
 import { createPublicProfileDemoMiddleware } from "../public-profile-demo-middleware";
@@ -26,6 +27,7 @@ const middlewares = [
   createContactSalesMiddleware(runtime.contactSalesEnv),
   createStorySubmissionsMiddleware(runtime.storySubmissionsEnv),
   createArticleAudioMiddleware(articleAudioEnv),
+  createNostrNip05Middleware(runtime.nip05Env),
   createPublicBlurbsFeedMiddleware(runtime.publicBlurbsFeedEnv),
   createPublicPeopleSearchMiddleware(runtime.publicPeopleSearchEnv),
   createPublicProfileDemoMiddleware(runtime.publicProfileDemoEnv),

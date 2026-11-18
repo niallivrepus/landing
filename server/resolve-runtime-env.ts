@@ -1,4 +1,5 @@
 import { resolveContactSalesEnv } from "../contact-sales-service";
+import { resolveNip05Env } from "../nostr-nip05-service";
 import { resolvePublicBlurbsFeedEnv } from "../public-blurbs-feed-service";
 import { resolvePublicPeopleSearchEnv } from "../public-people-search-service";
 import { resolvePublicProfileDemoEnv } from "../public-profile-service";
@@ -25,6 +26,7 @@ export function resolveLandingRuntimeEnv(env: NodeJS.ProcessEnv) {
       modelId: env.VITE_ELEVENLABS_MODEL_ID ?? "eleven_turbo_v2_5",
       publicDir: env.ARTICLE_AUDIO_PUBLIC_DIR ?? "",
     },
+    nip05Env: resolveNip05Env(env),
     publicBlurbsFeedEnv: resolvePublicBlurbsFeedEnv(env),
     publicPeopleSearchEnv: resolvePublicPeopleSearchEnv(env),
     publicProfileDemoEnv: resolvePublicProfileDemoEnv(env),
