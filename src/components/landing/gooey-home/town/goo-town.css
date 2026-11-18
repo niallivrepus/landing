@@ -512,6 +512,34 @@
 .gt-scene.is-beside {
   translate: 0 -50%;
 }
+/* Homepage journey: a small bubble under its building. */
+.gt-scene.is-below {
+  width: min(232px, 46%);
+  translate: -50% 0;
+  transform-origin: 50% 0;
+}
+.gt-scene.is-below .gt-scene__fill {
+  padding: 10px 12px;
+  gap: 6px;
+}
+.gt-scene.is-below .gt-scene__line {
+  font-size: 12.5px;
+}
+/* Town Hall without an uploaded logo: the app's default town emblem (BubbleAvatar: Gooey energy gradient squircle,
+   white monogram), sitting on the plaque. */
+.gt-logo--emblem {
+  pointer-events: none;
+}
+.gt-emblem {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 30%;
+  background: linear-gradient(135deg, #2c81ff 0%, #9327ff 100%);
+  color: #ffffff;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
 @keyframes gt-scene-in {
   from {
     opacity: 0;

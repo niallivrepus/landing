@@ -427,14 +427,21 @@ export default function GooTownLive({ scheme, journey = false }: { scheme: GooSc
   const sceneAt = layout.lots[selected];
   // Bubbles float above their building (kept inside the frame); Town Hall's sits beside it so the logo stays clear.
   const frameW = layout.w * k;
-  const sceneStyle = {
+  // Journey: a small bubble on the grass just under its building (never up in the sky with the clouds).
+  const sceneStyle = journey
+    ? ({
+        left: sceneAt.x * k,
+        top: (sceneAt.y + (selected === "townHall" ? 128 : 74) * s) * k,
+        "--gt-accent": spec.accent,
+      } as CSSProperties)
+    : ({
     left:
       selected === "townHall"
         ? (sceneAt.x + 66 * s) * k
         : Math.min(Math.max(sceneAt.x * k, 150), frameW - 150),
     top: selected === "townHall" ? (sceneAt.y - 40 * s) * k : (sceneAt.y - 74 * s) * k,
     "--gt-accent": spec.accent,
-  } as CSSProperties;
+  } as CSSProperties);
   const frostPath = useMemo(
     () => createSquirclePath({ width: layout.back.w, height: layout.back.h, cornerRadius: 64, cornerSmoothing: 1 }),
     [layout],
@@ -545,7 +552,17 @@ export default function GooTownLive({ scheme, journey = false }: { scheme: GooSc
 
             {built.includes("townHall") ? (
               <>
-                {journey ? null : (
+                {journey ? (
+                  <span
+                    className="gt-logo gt-logo--emblem"
+                    style={{ left: layout.lots.townHall.x, top: layout.lots.townHall.y - 48 * s, width: 84 * s, height: 76 * s }}
+                    aria-hidden
+                  >
+                    <span className="gt-emblem" style={{ width: 60 * s, height: 60 * s, fontSize: 28 * s }}>
+                      {(townName.trim() || "Your town").slice(0, 1).toUpperCase()}
+                    </span>
+                  </span>
+                ) : (
                 <button
                   type="button"
                   className={`gt-logo${logo ? " has-logo" : ""}`}
@@ -781,7 +798,7 @@ export default function GooTownLive({ scheme, journey = false }: { scheme: GooSc
             <SquircleBox
               key={`${selected}-${view}`}
               radius={22}
-              className={`gt-scene${selected === "townHall" ? " is-beside" : " is-above"}`}
+              className={`gt-scene${journey ? " is-below" : selected === "townHall" ? " is-beside" : " is-above"}`}
               fillClassName="gt-scene__fill"
               rimClassName="gt-scene__rim"
               style={sceneStyle}
