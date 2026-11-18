@@ -55,7 +55,7 @@ const WALK = "M13 4a1.5 1.5 0 1 0 0 .01M10 21l2-6 3 3v3M9 12l3-3 3 2 2 3M8 15l2-
 const LAND_HOURS: Hour[] = [
   { id: "l6", n: "6", ap: "AM", phase: "past", right: [{ cat: "mood", icon: IC.moon }] },
   { id: "l7", n: "7", ap: "AM", phase: "past", left: [{ cat: "health", icon: WALK }] },
-  { id: "l8", n: "8", ap: "AM", phase: "now", right: [{ cat: "people", icon: IC.phone, label: "Maya", at: 0.95 }], panel: 176 },
+  { id: "l8", n: "8", ap: "AM", phase: "now", right: [{ cat: "people", icon: IC.phone, label: "Maya", at: 0.95 }], panel: 66 },
   { id: "l9", n: "9", ap: "AM", phase: "future", quiet: true },
   { id: "l10", n: "10", ap: "AM", phase: "future", right: [{ cat: "meeting", icon: IC.calendar, label: "Design sync" }] },
   { id: "l11", n: "11", ap: "AM", phase: "future", quiet: true },
@@ -67,7 +67,7 @@ const MEET_HOURS: Hour[] = [
   { id: "m7", n: "7", ap: "AM", phase: "past", left: [{ cat: "health", icon: WALK }] },
   { id: "m8", n: "8", ap: "AM", phase: "past", right: [{ cat: "people", icon: IC.phone, label: "Maya" }] },
   { id: "m9", n: "9", ap: "AM", phase: "past", left: [{ cat: "money", icon: IC.coin, label: "Paid Maya" }] },
-  { id: "m10", n: "10", ap: "AM", phase: "now", right: [{ cat: "meeting", icon: IC.calendar, label: "Design sync" }], panel: 236 },
+  { id: "m10", n: "10", ap: "AM", phase: "now", right: [{ cat: "meeting", icon: IC.calendar, label: "Design sync" }], panel: 226 },
   { id: "m11", n: "11", ap: "AM", phase: "future", quiet: true },
   { id: "m12", n: "12", ap: "PM", phase: "future", right: [{ cat: "plans", icon: IC.bell, label: "Lunch" }] },
 ];
@@ -128,7 +128,7 @@ const easeInOut = (k: number) => {
   return x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
 };
 
-type Label = { x: number; y: number; s: number; o: number; open?: boolean };
+type Label = { x: number; y: number; s: number; o: number; open?: boolean; phase?: number };
 type Frame = { blobs: GooBlob[]; labels: Map<string, Label> };
 
 /** Blobs + labels of a child level, kept only above `clip` (the app reveals an opening level from the top). */
@@ -199,7 +199,7 @@ function ribCage(f: Frame | null, hours: Hour[], y0: number, u: number, scheme: 
     y += rowH;
     if (h.panel) {
       const ph = (h.panel + RIB.panelGap) * openP;
-      if (f) f.labels.set(`${h.id}-panel`, { x: CX, y: y + 2, s: Math.max(0.02, openP), o: openP > 0.02 ? clamp01(openP * 1.5) : 0 });
+      if (f) f.labels.set(`${h.id}-panel`, { x: CX, y: y + 2, s: Math.max(0.02, openP), o: openP > 0.02 ? clamp01(openP * 1.5) : 0, phase: u > 1.3 ? 1 : 0 });
       if (nowY > 0 && h.phase === "now") nowY += ph;
       y += ph;
     }
@@ -251,7 +251,7 @@ function spine(mode: DaySpineMode, u: number, scheme: GooScheme, pm: number, pd:
     clipped(f, df, daysTop + daysH * pm);
   }
   // OO dangles under the Nexus on its string; the rows scroll behind it (masked in CSS).
-  f.blobs.push({ t: "rect", x: CX - 2, y: ooY - 60, w: 4, h: 40, r: 2 });
+  f.blobs.push({ t: "rect", x: CX - 2, y: ooY - 64, w: 4, h: 40, r: 2 });
   f.labels.set("oo", { x: CX, y: ooY, s: 1, o: 1 });
   f.labels.set("spaces", { x: CX + 82, y: ooY - 18, s: 1, o: 1 });
   return f;
@@ -262,7 +262,7 @@ function buildFrame(mode: DaySpineMode, u: number, scheme: GooScheme): Frame {
     // 8:06 (desktop): October is open on the cord; today unfurls into its hours, Maya's call lands at 8 AM, the hour opens.
     const pd = easeInOut((u - 0.1) / 0.75);
     const ph = easeInOut((u - 1.45) / 0.5);
-    return spine(mode, u, scheme, 1, pd, ph, (today) => 236 - today, 66);
+    return spine(mode, u, scheme, 1, pd, ph, (today) => 236 - today, 54);
   }
   if (mode === "home") {
     // The homepage Spine section: today unfurls into its hours and the day's rows land one by one. No hour opens.
@@ -271,14 +271,14 @@ function buildFrame(mode: DaySpineMode, u: number, scheme: GooScheme): Frame {
   }
   if (mode === "meet") {
     // 10:30 (phone): the day is open; the 10 AM hour opens on the meeting slab and its call note.
-    return spine(mode, u, scheme, 1, 1, easeInOut((u - 0.1) / 0.5), (today) => 150 - today, 92);
+    return spine(mode, u, scheme, 1, 1, easeInOut((u - 0.1) / 0.5), (today) => 150 - today, 54);
   }
   // 11:40 pm: the day folds back into "19 TODAY" (its ribs grow back), then October folds into its pill.
   const pd = 1 - easeInOut((u - 0.3) / 0.9);
   const pm = 1 - easeInOut((u - 1.5) / 0.9);
   const shift = easeInOut((u - 1.3) / 1.2);
   // The view eases from keeping today in place to keeping October in place, so nothing jumps.
-  return spine(mode, u, scheme, pm, pd, 0, (today, oct) => (170 - today) * (1 - shift) + (420 - oct) * shift, 92);
+  return spine(mode, u, scheme, pm, pd, 0, (today, oct) => (170 - today) * (1 - shift) + (420 - oct) * shift, 54);
 }
 
 /* ── Labels (crisp HTML over the goo) ── */
@@ -292,32 +292,47 @@ function ChipLabel({ c }: { c: Chip }) {
   );
 }
 
-/** The open 8 AM hour, laid out like the app's hour panel: category rows with wells, a memory tile, the time. */
-function CallPanel() {
+/** A real call memory row (`SpineMemoryTag` well + label, `SpineMemoryTagPerson`, `SpineMemoryActionWell` "Recap ›"). */
+function CallTag({ label, name, face, well = "incoming" }: { label: string; name: string; face: string; well?: "incoming" | "outgoing" }) {
   return (
-    <div className="dsp-panel" style={{ height: 176 }}>
-      <span className="dsp-row">
-        <span className="dsp-row__glyph" style={{ background: "#FF312B" }}>
-          <Icon d={IC.phone} size={15} />
+    <div className="spine-memory-tag-row">
+      <span className="spine-memory-tag">
+        <span className="spine-memory-tag__lead">
+          <span className="spine-memory-tag__well spine-memory-tag__well--call">
+            <img src={`/day-story/spine-tag-call-${well}.svg`} alt="" width={16} height={16} />
+          </span>
+          <span className="spine-memory-tag__label">{label}</span>
         </span>
-        <strong>Call with Maya</strong>
-        <span className="dsp-row__well">6:12</span>
-        <span className="dsp-row__well">Transcript ›</span>
+        <span className="spine-memory-tag__trailing">
+          <span className="spine-memory-tag__person">
+            <span className="spine-memory-tag__avatar">
+              <img src={FACE(face)} alt="" draggable={false} />
+            </span>
+            <span className="spine-memory-tag__pill">{name}</span>
+          </span>
+          <span className="spine-memory-action spine-memory-action--open">
+            Recap <span className="spine-memory-action__chevron">›</span>
+          </span>
+        </span>
       </span>
-      <span className="dsp-tile">
-        <Icon d={IC.calendar} size={20} />
-        <small>Coffee Thursday?</small>
-      </span>
-      <small className="dsp-time">8:06 AM</small>
     </div>
   );
 }
 
-/** The open 10 AM hour: the violet meeting slab (`GooSpineMeetingSlab`) and the call note row. */
+/** The open 8 AM hour: the real hour pod (`goo-rib-panel__pod`) holding one call memory row. */
+function CallPanel() {
+  return (
+    <div className="goo-rib-panel__pod">
+      <CallTag label="Incoming" name="Maya" face="maya" />
+    </div>
+  );
+}
+
+/** The open 10 AM hour: the pod holding the violet meeting slab (live → ended) and, once it ends, its call memory. */
 function MeetingPanel() {
   return (
-    <div className="dsp-panel" style={{ height: 236 }}>
-      <div className="goo-meeting is-live">
+    <div className="goo-rib-panel__pod dsp-pod--meet">
+      <div className="goo-meeting is-live dsp-slab--live">
         <div className="goo-meeting__head">
           <span className="goo-meeting__glyph">
             <Icon d={IC.video} size={16} />
@@ -343,13 +358,9 @@ function MeetingPanel() {
           <span className="goo-meeting__btn is-primary">Join</span>
         </div>
       </div>
-      <span className="dsp-row">
-        <span className="dsp-row__glyph" style={{ background: "#B56FFF" }}>
-          <Icon d={IC.doc} size={15} />
-        </span>
-        <strong>Call note</strong>
-        <span className="dsp-row__well">Open ›</span>
-      </span>
+      <div className="dsp-after">
+        <CallTag label="Call" name="Design crew" face="leo" well="outgoing" />
+      </div>
     </div>
   );
 }
@@ -455,7 +466,7 @@ const DaySpine = forwardRef<DaySpineHandle, { scheme: GooScheme; mode: DaySpineM
     labelEls.current.forEach((el, id) => {
       const l = fr.labels.get(id);
       const vis = l && l.o > 0.01 && l.y > -60 && l.y < height + 30;
-      const v = vis ? `${l.x.toFixed(1)},${l.y.toFixed(1)},${l.s.toFixed(3)},${l.o.toFixed(2)},${l.open ? 1 : 0}` : "off";
+      const v = vis ? `${l.x.toFixed(1)},${l.y.toFixed(1)},${l.s.toFixed(3)},${l.o.toFixed(2)},${l.open ? 1 : 0},${l.phase ?? 0}` : "off";
       if (last.current.get(id) === v) return;
       last.current.set(id, v);
       if (!vis || !l) {
@@ -466,6 +477,7 @@ const DaySpine = forwardRef<DaySpineHandle, { scheme: GooScheme; mode: DaySpineM
       el.style.visibility = "visible";
       el.style.opacity = l.o.toFixed(2);
       el.classList.toggle("is-open", !!l.open);
+      el.dataset.phase = String(l.phase ?? 0);
       el.style.transform = `translate3d(${l.x.toFixed(1)}px, ${l.y.toFixed(1)}px, 0) translate(-50%, ${panel ? "0" : "-50%"})${panel ? ` scale(1, ${l.s.toFixed(3)})` : ""}`;
     });
   };
