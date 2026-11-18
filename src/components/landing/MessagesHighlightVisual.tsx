@@ -123,7 +123,7 @@ function OoAgentHighlightMockup({ active }: { active: boolean }) {
           </div>
         </div>
       </div>
-      <OoContextChip>@oo in any thread — suggestion pills when you need a nudge</OoContextChip>
+      <OoContextChip>@oo in any thread, with suggestion pills when you need a nudge</OoContextChip>
     </div>
   );
 }
@@ -173,7 +173,7 @@ function MentionsHighlightMockup({ active }: { active: boolean }) {
           </div>
         </div>
       </div>
-      <OoContextChip>@mentions and @oo — people and agent in one composer</OoContextChip>
+      <OoContextChip>@mentions and @oo: people and OO in one composer</OoContextChip>
     </div>
   );
 }
@@ -236,7 +236,7 @@ function SpineLinkHighlightMockup() {
         <div className="messages-highlight-visual__spine-chip">
           <span className="messages-highlight-visual__spine-chip-label">Spine · unified transcript</span>
           <p className="messages-highlight-visual__spine-chip-body">
-            Sterling close — message + call notes on one timeline
+            Sterling close: message + call notes on one timeline
           </p>
         </div>
       </div>

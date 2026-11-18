@@ -80,34 +80,38 @@
       title="Jokuh newsroom and stories RSS"
       href="/rss.xml"
     />
-    <title>Jokuh — Private intelligence, identity, and community</title>
+    <title>Jokuh: Private intelligence, identity, and community</title>
     <meta
       name="description"
       content="Jokuh is one private app for your calls, texts, memories and money. OO helps with all of it."
     />
-    <meta property="og:title" content="Jokuh — Private intelligence, identity, and community" />
+    <meta property="og:title" content="Jokuh: Private intelligence, identity, and community" />
     <meta
       property="og:description"
       content="Jokuh is one private app for your calls, texts, memories and money. OO helps with all of it."
     />
+    <link rel="canonical" href="https://www.jokuh.com/" />
+    <meta property="og:site_name" content="Jokuh" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.jokuh.com/" />
     <meta property="og:image" content="https://www.jokuh.com/og-default.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Jokuh — Private intelligence, identity, and community" />
+    <meta name="twitter:title" content="Jokuh: Private intelligence, identity, and community" />
     <meta
       name="twitter:description"
       content="Jokuh is one private app for your calls, texts, memories and money. OO helps with all of it."
     />
     <meta name="twitter:image" content="https://www.jokuh.com/og-default.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <!-- Organization JSON-LD — keep description identical to SITE_PRODUCT_SENTENCE. -->
+    <!-- Organization JSON-LD: keep description identical to SITE_PRODUCT_SENTENCE. Per-route title/description/og/canonical are rewritten by server/static-middleware.ts from src/data/route-meta.ts. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Organization",
         "name": "Jokuh",
         "url": "https://www.jokuh.com/",
+        "logo": "https://www.jokuh.com/apple-touch-icon.png",
+        "sameAs": ["https://x.com/J0KUH"],
         "description": "Jokuh is one private app for your calls, texts, memories and money. OO helps with all of it."
       }
     </script>

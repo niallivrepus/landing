@@ -111,7 +111,7 @@ function PlannerHighlight() {
           }
         />
       </div>
-      <OoContextChip>Notes, tasks, reminders, and files — per day</OoContextChip>
+      <OoContextChip>Notes, tasks, reminders, and files, per day</OoContextChip>
     </div>
   );
 }

@@ -324,7 +324,7 @@ function MeetingPanel() {
           </span>
           <span className="goo-meeting__titles">
             <span className="goo-meeting__title">Design sync</span>
-            <span className="goo-meeting__time">10:30–11:00 AM</span>
+            <span className="goo-meeting__time">10:30-11:00 AM</span>
           </span>
           <span className="goo-meeting__tag is-live">Live</span>
         </div>

@@ -1,8 +1,9 @@
-import { createReadStream, existsSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, join, normalize } from "node:path";
 import type { ServerResponse } from "node:http";
 import type { Connect } from "vite";
 import { isHiddenRoute, redirectTargetFor } from "../src/config/hidden-routes";
+import { resolveRouteMeta } from "../src/data/route-meta";
 
 const MIME_TYPES: Record<string, string> = {
   ".css": "text/css; charset=utf-8",
@@ -325,6 +326,58 @@ function sendFile(
   createReadStream(filePath).pipe(res);
 }
 
+function escapeHtml(value: string): string {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+/**
+ * **Purpose:** Write the route's title, description, canonical and og/twitter tags into the SPA shell so link
+ * previews and crawlers that do not run JS see the right page (the client re-applies the same values).
+ * **Connects to:** `src/data/route-meta.ts`, `src/hooks/useDocumentTitle.ts`, the tags in `index.html`.
+ * **Inputs:** The built `index.html` text and the request pathname. **Outputs:** The rewritten HTML.
+ */
+export function injectRouteMeta(html: string, pathname: string): string {
+  const meta = resolveRouteMeta(pathname);
+  const title = escapeHtml(meta.title);
+  const description = escapeHtml(meta.description);
+  const setContent = (input: string, attr: "name" | "property", key: string, value: string) =>
+    input.replace(new RegExp(`(<meta\\s+${attr}="${key}"\\s+content=")[^"]*(")`), (_m, a: string, b: string) => `${a}${value}${b}`);
+  let out = html.replace(/<title>[^<]*<\/title>/, () => `<title>${title}</title>`);
+  out = out.replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, (_m, a: string, b: string) => `${a}${escapeHtml(meta.canonical)}${b}`);
+  out = setContent(out, "name", "description", description);
+  out = setContent(out, "property", "og:title", title);
+  out = setContent(out, "property", "og:description", description);
+  out = setContent(out, "property", "og:url", escapeHtml(meta.canonical));
+  out = setContent(out, "property", "og:image", escapeHtml(meta.image));
+  out = setContent(out, "name", "twitter:title", title);
+  out = setContent(out, "name", "twitter:description", description);
+  out = setContent(out, "name", "twitter:image", escapeHtml(meta.image));
+  return out;
+}
+
+const shellCache = new Map<string, { mtimeMs: number; html: string }>();
+
+/** **Purpose:** Send the SPA `index.html` with per-route meta injected (cached per file mtime). */
+function sendSpaShell(res: ServerResponse, indexPath: string, pathname: string, method: string): void {
+  const { mtimeMs } = statSync(indexPath);
+  let cached = shellCache.get(indexPath);
+  if (!cached || cached.mtimeMs !== mtimeMs) {
+    cached = { mtimeMs, html: readFileSync(indexPath, "utf8") };
+    shellCache.set(indexPath, cached);
+  }
+  const body = Buffer.from(injectRouteMeta(cached.html, pathname), "utf8");
+  res.statusCode = 200;
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.setHeader("Content-Length", String(body.length));
+  res.setHeader("Cache-Control", cacheControlFor(indexPath));
+  applySecurityHeaders(res, { sameOriginFrame: isSameOriginFramable(indexPath) });
+  if (requestMethod(method) === "HEAD") {
+    res.end();
+    return;
+  }
+  res.end(body);
+}
+
 /**
  * **Purpose:** 404 for missing files-with-extensions and a last-resort missing `not-found.html`.
  * **Connects to:** `applySecurityHeaders`; used when no crawl document is on disk.
@@ -496,7 +549,7 @@ export function createStaticMiddleware(options: {
 
     const indexPath = resolveSafePath(options.staticRoot, "/index.html");
     if (indexPath && existsSync(indexPath)) {
-      sendFile(resNode, indexPath, "text/html; charset=utf-8", 200, method);
+      sendSpaShell(resNode, indexPath, pathname, method);
       return;
     }
 

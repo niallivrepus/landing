@@ -66,7 +66,7 @@ function FieldLabel({ htmlFor, children, required }: { htmlFor: string; children
 }
 
 export function ShareYourStoryPage() {
-  useDocumentTitle("Share Your Story Jokuh");
+  useDocumentTitle("Share Your Story · Jokuh");
 
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [selectedProducts, setSelectedProducts] = useState<Set<ProductId>>(() => new Set());

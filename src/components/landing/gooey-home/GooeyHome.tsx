@@ -205,7 +205,7 @@ const TRUST = [
   {
     icon: <ShieldCheck size={20} strokeWidth={1.8} aria-hidden />,
     title: "A privacy-first wallet",
-    body: "Zcash and Monero come first, and your private balance stays hidden until you choose to see it.",
+    body: "Zcash comes first, and your private balance stays hidden until you choose to see it.",
   },
 ];
 

@@ -84,7 +84,7 @@ export const GOO_FEATURES: GooFeature[] = [
     corner: "Wallet",
     accent: "#21dc11",
     title: "Money, privately.",
-    body: "A privacy-first wallet with Zcash and Monero up front, plus Bitcoin, Solana, Avalanche and USDC. Your private balance stays frosted until you wipe it.",
+    body: "A privacy-first wallet with Zcash up front, plus Bitcoin, Solana, Avalanche and USDC. Your private balance stays frosted until you wipe it.",
     points: ["Private balance", "Pay and receive", "Swap in a few taps"],
     shots: [
       { name: "wallet-home", alt: "The Gooey wallet: total balance with a live chart, Pay, Receive, Swap and Fuel, a frosted private balance and a list of coins" },

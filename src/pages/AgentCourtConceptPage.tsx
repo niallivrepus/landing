@@ -16,7 +16,7 @@ import "../styles/defense-app.css";
 import "../styles/agent-court-concept.css";
 
 export function AgentCourtConceptPage() {
-  useDocumentTitle("Agent agreements on GenLayer — Jokuh concept");
+  useDocumentTitle("Agent agreements on GenLayer · Jokuh concept");
   const { resolvedTheme } = useTheme();
 
   useEffect(() => {

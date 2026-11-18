@@ -160,7 +160,7 @@ function PersonalityHighlightMockup() {
           <span className="profile-highlight-visual__memory-chip">Connections</span>
         </div>
       </HighlightSquircle>
-      <OoContextChip>Not a generic chatbot — context that compounds</OoContextChip>
+      <OoContextChip>Not a generic chatbot: context that compounds</OoContextChip>
     </div>
   );
 }
@@ -261,7 +261,7 @@ function ClaimHighlightMockup({ active }: { active: boolean }) {
           )}
         </AnimatePresence>
       </div>
-      <OoContextChip>Claim yours — OO starts learning from day one</OoContextChip>
+      <OoContextChip>Claim yours. OO starts learning from day one</OoContextChip>
     </div>
   );
 }

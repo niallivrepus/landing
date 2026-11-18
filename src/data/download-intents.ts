@@ -46,13 +46,13 @@ export const DOWNLOAD_INTENTS: Record<DownloadIntentId, DownloadIntentCopy> = {
   "corner-text": {
     eyebrow: "Texts",
     headline: "Send messages in Jokuh",
-    subcopy: "Private peer-to-peer chat with full agent context — download to start a thread.",
+    subcopy: "Chat one-on-one or in groups, with OO right in the thread. Download to start a chat.",
     platformFocus: "mobile",
   },
   "corner-id": {
     eyebrow: "Profile",
     headline: "Own your identity",
-    subcopy: "Your sovereign layer: keys, reputation, and public surfaces.",
+    subcopy: "Your photo, your handle, and your pods, on one page you share with a link.",
     platformFocus: "mobile",
   },
   "corner-spine": {
@@ -70,7 +70,7 @@ export const DOWNLOAD_INTENTS: Record<DownloadIntentId, DownloadIntentCopy> = {
   bubbles: {
     eyebrow: "Bubbles",
     headline: "Step inside your Bubble",
-    subcopy: "Shared spaces for your people, huddles, and live voice — download to create or join one.",
+    subcopy: "Shared spaces for your people, huddles, and live voice. Download to create or join one.",
     platformFocus: "both",
   },
   "prompt-plus": {
@@ -94,7 +94,7 @@ export const DOWNLOAD_INTENTS: Record<DownloadIntentId, DownloadIntentCopy> = {
   "send-message": {
     eyebrow: "OO",
     headline: "Chat with OO",
-    subcopy: "Your private agent lives in messages — claim identity to continue.",
+    subcopy: "OO lives in your messages. Claim your handle to continue.",
     platformFocus: "mobile",
   },
   "view-network": {
@@ -111,7 +111,7 @@ export const DOWNLOAD_INTENTS: Record<DownloadIntentId, DownloadIntentCopy> = {
   },
   "product-hero": {
     headline: "Download Jokuh",
-    subcopy: "Get early access and start using this primitive in ARC Terminal.",
+    subcopy: "Get early access on Mac, iPhone, or the web.",
     platformFocus: "both",
   },
 };

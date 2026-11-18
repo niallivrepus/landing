@@ -9,7 +9,7 @@ import { useDocumentTitle } from "../hooks/useDocumentTitle";
  * **Connects to:** `App.tsx` splat route, `server/static-middleware.ts` status code.
  */
 export function NotFoundPage() {
-  useDocumentTitle("Page not found — Jokuh");
+  useDocumentTitle("Page not found · Jokuh");
 
   return (
     <CompanyPageLayout>

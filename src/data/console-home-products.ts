@@ -47,7 +47,7 @@ export const CONSOLE_PRODUCTS: readonly ConsoleProduct[] = [
     title: "OO",
     eyebrow: "Private intelligence",
     sentence:
-      "Your own AI that remembers your calls, chats, and files — without giving that context to anyone else.",
+      "The intelligence that remembers your calls, chats, and files.",
     tile: null,
     // The live homepage's own background, with OO's orb glowing through it.
     scene: { kind: "image", src: LANDING_HOME_HERO_IMAGE, position: "50% 42%", overlay: "oo" },

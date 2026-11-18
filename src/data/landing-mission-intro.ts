@@ -6,17 +6,17 @@
 
 /** Canonical mission statement — same idea as the homepage privacy sentence. */
 export const LANDING_MISSION_STATEMENT =
-  "Jokuh is a private workspace with your own AI, OO, that remembers your calls, chats, and files — without giving that context to anyone else.";
+  "Jokuh is one private app for your calls, texts, memories, and money, with OO, the intelligence that remembers your calls, chats, and files.";
 
 /**
  * Left-aligned title-card lines — private-workspace voice, not “social OS” / superapp.
  * The OO line must contain `00` so `MissionIntroOverlay` can insert the avatar.
  */
 export const LANDING_MISSION_INTRO_LINES = [
-  "Jokuh is a private workspace",
-  "with your own AI, 00,",
-  "that remembers your calls, chats, and files —",
-  "without giving that context to anyone else.",
+  "Jokuh is one private app",
+  "with 00, the intelligence",
+  "that remembers your calls, chats, and files,",
+  "so you never start from zero.",
 ] as const;
 
 /** Line that includes `00` — avatar renders inline immediately after those digits. */

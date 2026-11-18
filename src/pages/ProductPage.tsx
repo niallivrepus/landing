@@ -91,7 +91,7 @@ const PRODUCT_HERO_CTA: Record<ProductId, { label: string; action: string }> = {
 
 const PRODUCT_FAQ_SUMMARIES: Partial<Record<ProductId, string>> = {
   blurbs:
-    "Blurbs are Jokuh's native short-form unit: thoughts, links, snippets, and prompts captured in seconds and instantly searchable across your timeline.",
+    "Blurbs are Jokuh's native short-form unit: thoughts, links, snippets, and prompts captured in seconds and shared with the people you choose.",
   spine:
     "Spine is Jokuh's long-term home for structured personal context: a year timeline with Today Brief, day planner (notes, tasks, reminders, files, memories), mood logging, Sky Lens, calendar and photo import, memory search, streaks, and automatic lifelogging from calls, captures, wallet, and more, synced across your devices.",
   calls:
@@ -99,7 +99,7 @@ const PRODUCT_FAQ_SUMMARIES: Partial<Record<ProductId, string>> = {
   messages:
     "Texts are sealed DMs with @mentions, @oo agent threads, suggestion pills, GIF picker, rich attachments with resumable uploads, voice messages, link previews, read receipts, Joki reactions, doc vault cards, and a unified Spine transcript shared with calls. OO reads the chats it's in unless you turn it off.",
   profile:
-    "Profile is your sovereign identity surface: photo, @handle, biography pod, network strip, and composable pods you customize — tied to Spine so the rest of Jokuh remembers who you are.",
+    "Profile is your identity page: photo, @handle, biography pod, network strip, and composable pods you customize, tied to Spine so the rest of Jokuh remembers who you are.",
   vortex:
     "Vortex is the agent workspace where models work for you in parallel: researching, drafting, comparing, and synthesizing across your private memory layer.",
   passport:
@@ -124,7 +124,7 @@ export function ProductPage({ productId }: { productId: ProductId }) {
   const { resolvedTheme } = useTheme();
 
   preloadProductHeroPoster(productId);
-  useDocumentTitle(`${product.title} Jokuh`);
+  useDocumentTitle(`${product.title} · Jokuh`);
 
   const showCloserLook = productId !== "profile";
 

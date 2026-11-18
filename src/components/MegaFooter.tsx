@@ -84,7 +84,7 @@ const FOOTER_SOCIAL: {
   label: string;
   Icon: ComponentType<{ className?: string }>;
 }[] = [
-  { href: "https://x.com/jokuh", label: "Jokuh on X", Icon: IconX },
+  { href: "https://x.com/J0KUH", label: "Jokuh on X", Icon: IconX },
   { href: "https://www.youtube.com/@jokuh", label: "Jokuh on YouTube", Icon: IconYoutube },
 ];
 

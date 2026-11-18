@@ -188,7 +188,7 @@ function MessagesImmersiveShellInner({ scene = false, autoplay = false }: { scen
         <div className="mb-3 border-b border-light-space/[0.08] pb-3 light:border-black/[0.08]">
           <p className="font-sans text-[15px] font-bold text-light-space light:text-zinc-900">Inbox</p>
           <p className="font-sans text-[11px] text-light-space/50 light:text-zinc-500">
-            People, stories, and OO — tap to open
+            People, stories, and OO. Tap to open
           </p>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto">
@@ -270,7 +270,7 @@ function MessagesImmersiveShellInner({ scene = false, autoplay = false }: { scen
             E2EE DMs, @oo in-thread, and a unified Spine transcript.
           </p>
           <p className="mx-auto mt-2 max-w-[22rem] font-sans text-[clamp(0.75rem,2vw,0.875rem)] leading-relaxed text-light-space/48 light:text-zinc-500">
-            GIFs, voice notes, read receipts, and suggestion pills — one inbox for people, stories, and your agent.
+            GIFs, voice notes, read receipts, and suggestion pills, in one inbox for people, stories, and OO.
           </p>
         </div>
       </ImmersiveCenterColumn>
