@@ -185,7 +185,7 @@ function FeatureSection({ f, scheme }: { f: GooFeature; scheme: GooScheme }) {
             ))}
           </div>
         )}
-        <p className="gh-feature__caption">{f.live === "oopolis" || f.live === "spine" ? "Jokuh's Gooey design, animated with demo data." : "Jokuh's Gooey design, shown with demo data."}</p>
+        <p className="gh-feature__caption">{f.live === "profile" ? "Jokuh's Gooey design, animated with demo people and demo data." : f.live === "oopolis" || f.live === "spine" ? "Jokuh's Gooey design, animated with demo data." : "Jokuh's Gooey design, shown with demo data."}</p>
       </div>
     </section>
   );

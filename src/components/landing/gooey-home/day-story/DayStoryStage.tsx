@@ -915,7 +915,7 @@ const DayStoryStage = forwardRef<DayStoryHandle, { scheme: GooScheme; ext?: numb
         {/* 4 · 8:15 am (desktop ID page, as the real one renders): your name, the portrait card in its goo rim with
             the OO capsule and wallet chip on the photo and the Network strip under it, the pods in the bento, then
             Edit profile and Go Live. */}
-        <ProfilePodsGrid wide={wide} Item={ProfileI} />
+        <ProfilePodsGrid wide={wide} Item={ProfileI} scheme={scheme} />
 
         {/* 5 · 8:52 am: "Heading out": the screen squeezes into a phone; the home bar types */}
         <I b={MOBILE_AT} a={0.2} x={45} y={285} w={300} h={150} className="gds-glyph">

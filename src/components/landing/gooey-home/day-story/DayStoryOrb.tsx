@@ -113,7 +113,7 @@ function capsule(ctx: CanvasRenderingContext2D, x: number, y: number, w: number,
   ctx.roundRect(x, y, w, h, r);
 }
 
-const DayStoryOrb = forwardRef<DayStoryOrbHandle, { scheme: GooScheme }>(function DayStoryOrb({ scheme }, ref) {
+const DayStoryOrb = forwardRef<DayStoryOrbHandle, { scheme: GooScheme; livePhoto?: string }>(function DayStoryOrb({ scheme, livePhoto = "/day-story/you-live.webp" }, ref) {
   const uid = useId().replace(/[:]/g, "");
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const lobeRef = useRef<HTMLDivElement>(null);
@@ -417,7 +417,7 @@ const DayStoryOrb = forwardRef<DayStoryOrbHandle, { scheme: GooScheme }>(functio
       <span className="gds-orbscene__bg" />
       <span className="gds-orbscene__glow" style={{ left: o.cx - o.rx * 1.5, top: o.cy - o.ry * 1.6, width: o.rx * 3, height: o.ry * 3.2 }} />
       <div ref={lobeRef} className="gds-orbscene__lobe" style={{ width: (o.rx - 4) * 2, height: (o.ry - 4) * 2, left: 4, top: 4 }}>
-        <img src="/day-story/you-live.webp" alt="" draggable={false} />
+        <img src={livePhoto} alt="" draggable={false} />
       </div>
       <svg className="gds-orbscene__goo" width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
         <defs>
