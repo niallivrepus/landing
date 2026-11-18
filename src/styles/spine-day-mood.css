@@ -1,3 +1,16 @@
+/* Registered so the ring color can glide between moods (cycling mood pill). */
+@property --spine-emotion-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff5a36;
+}
+
+@property --spine-emotion-fill {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #200400;
+}
+
 /* ── Today mood carousel — pills flanking Today Brief (Figma Pattern Library 4410:6645) ── */
 
 .spine-today-mood-carousel {
@@ -381,4 +394,45 @@
   border-color: transparent;
   color: rgba(255, 255, 255, 0.48);
   font-weight: 600;
+}
+
+
+/* ── Cycling mood pill (landing): colors glide, emoji and label pop ── */
+.spine-emotion-pill--cycling {
+  transition:
+    --spine-emotion-border 0.32s ease,
+    --spine-emotion-fill 0.32s ease,
+    transform 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.32s ease;
+}
+
+.spine-emotion-pill--cycling .spine-emotion-pill__emoji,
+.spine-emotion-pill--cycling .spine-emotion-pill__label {
+  animation: spine-emotion-pop 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.spine-mood-adjacent-rail .spine-emotion-pill {
+  transition:
+    transform 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.22s ease;
+}
+
+@keyframes spine-emotion-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spine-emotion-pill--cycling,
+  .spine-emotion-pill--cycling .spine-emotion-pill__emoji,
+  .spine-emotion-pill--cycling .spine-emotion-pill__label {
+    transition: none;
+    animation: none;
+  }
 }
