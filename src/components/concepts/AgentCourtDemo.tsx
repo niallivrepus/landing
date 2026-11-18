@@ -193,7 +193,7 @@ function AgentCourtThread({ step, reduceMotion }: { step: number; reduceMotion: 
         </span>
         <span className="agent-court__chat-who">
           <span className="agent-court__chat-name">OO</span>
-          <span className="agent-court__chat-sub">End-to-end encrypted</span>
+          <span className="agent-court__chat-sub">Private to your account</span>
         </span>
       </header>
 

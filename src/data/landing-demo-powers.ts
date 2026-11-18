@@ -47,15 +47,15 @@ export const LANDING_DEMO_POWERS: LandingDemoPower[] = [
   {
     id: "privacy",
     label: "Private",
-    hint: "E2EE by default",
+    hint: "Sealed by default",
     prompt: "Who can read my messages with Sam?",
     reply:
-      "Only you and Sam. Messages are end-to-end encrypted. I only see what you let me help with.",
-    bridgeLabel: "Claim to hold your keys",
+      "You and Sam, and me while I'm on in the chat. Messages are sealed on your device, and you can turn me off in Settings.",
+    bridgeLabel: "Claim your sealed inbox",
     artifact: {
       eyebrow: "Encryption",
       title: "You ↔ Sam",
-      detail: "End-to-end · keys on your machine",
+      detail: "Sealed · OO reads chats it's in",
     },
   },
   {

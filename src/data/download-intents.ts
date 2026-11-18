@@ -34,13 +34,13 @@ export const DOWNLOAD_INTENTS: Record<DownloadIntentId, DownloadIntentCopy> = {
   identity: {
     eyebrow: "Account",
     headline: "Create your Jokuh account",
-    subcopy: "Pick a handle, keep your keys, and run agents on a machine you control. Or try the web app first — no download required.",
+    subcopy: "Pick a handle, sign in with a passkey, and put your agents to work. Or try the web app first, no download required.",
     platformFocus: "both",
   },
   "corner-call": {
     eyebrow: "Calls",
     headline: "Talk in private",
-    subcopy: "End-to-end encrypted voice with memory written back to your Spine.",
+    subcopy: "Voice calls private to your account, with memory written back to your Spine.",
     platformFocus: "mobile",
   },
   "corner-text": {
@@ -82,13 +82,13 @@ export const DOWNLOAD_INTENTS: Record<DownloadIntentId, DownloadIntentCopy> = {
   connect: {
     eyebrow: "Network",
     headline: "Connect on Jokuh",
-    subcopy: "Build your network with end-to-end encrypted identity.",
+    subcopy: "Build your network with an identity you sign in to with a passkey.",
     platformFocus: "mobile",
   },
   call: {
     eyebrow: "Calls",
     headline: "Join the call",
-    subcopy: "Download Jokuh to enter encrypted voice and video rooms.",
+    subcopy: "Download Jokuh to enter voice and video rooms private to your account.",
     platformFocus: "mobile",
   },
   "send-message": {

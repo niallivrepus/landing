@@ -90,11 +90,11 @@ function E2eeHighlightMockup() {
             />
           </div>
           <p className="messages-highlight-visual__e2ee-note">
-            Only you and Maya can read this thread.
+            Sealed on your device. OO reads along unless you turn it off.
           </p>
         </div>
       </div>
-      <OoContextChip>E2EE DMs. Keys stay on your devices.</OoContextChip>
+      <OoContextChip>Sealed DMs. OO reads the chats it&apos;s in.</OoContextChip>
     </div>
   );
 }

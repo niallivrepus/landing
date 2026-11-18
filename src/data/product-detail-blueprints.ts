@@ -681,7 +681,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           eyebrow: "Room",
           title: "Close while the room is live.",
           titleTone: "light",
-          body: "HD voice and video native to Jokuh — deal rooms, guest knock queues, host moderation, and in-call reactions while E2EE keeps the room yours.",
+          body: "HD voice and video native to Jokuh: deal rooms, guest knock queues, host moderation, and in-call reactions, all private to your account.",
           media: {
             kind: "blurbCallScene",
             panelPlacement: "center",
@@ -895,7 +895,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "calls-live",
           label: "Live",
           title: "Stay present.",
-          body: "HD voice and video, guest knock queue, and in-call chat — end-to-end encrypted so the room feels like a call, not a webinar.",
+          body: "HD voice and video, guest knock queue, and in-call chat, private to your account so the room feels like a call, not a webinar.",
           media: {
             kind: "blurbCallScene",
             panelPlacement: "closerLookRight",
@@ -1055,7 +1055,7 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "messages-e2ee",
           eyebrow: "Private",
           title: "Only you two\ncan read this.",
-          body: "Peer-to-peer encryption by default. Read receipts and link previews stay inside the thread — nothing aggregated server-side.",
+          body: "Messages are sealed on your device by default. OO reads the chats it's in, and you can turn that off in Settings.",
           media: { kind: "messagesHighlight", variant: "e2ee" },
         },
         {
@@ -1109,14 +1109,14 @@ export const PRODUCT_DETAIL_BLUEPRINTS: Record<ProductId, ProductDetailBlueprint
           id: "messages-next",
           label: "OO",
           title: "Agent when you want it.",
-          body: "Suggestion pills, @oo mentions, and private agent threads — OO sees only what you allow, on-device first.",
+          body: "Suggestion pills, @oo mentions, and private agent threads. OO reads the chats it's in unless you turn it off.",
           media: { kind: "messagesHighlight", variant: "ooAgent" },
         },
         {
           id: "messages-private",
           label: "Private",
           title: "Keep boundaries clear.",
-          body: "E2EE DMs with lock badges in-thread — personal conversations stay scoped to the devices that hold the keys.",
+          body: "Sealed DMs with lock badges in-thread. OO reads the chats it's in unless you turn it off.",
           media: { kind: "messagesHighlight", variant: "e2ee" },
         },
         {

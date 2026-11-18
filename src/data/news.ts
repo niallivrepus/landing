@@ -213,7 +213,7 @@ const STATIC_NEWS_ITEMS: NewsItem[] = [
   {
     id: "backing-redbeard-denarii",
     title: "Backing from Red Beard Ventures and Denarii Labs",
-    excerpt: "Jokuh confirms institutional backing from Red Beard Ventures and Denarii Labs to advance the Sovereign Agentic Operating System, a private, local-first runtime for memory, identity, and agent workflows.",
+    excerpt: "Jokuh confirms institutional backing from Red Beard Ventures and Denarii Labs to advance the Sovereign Agentic Operating System, a private runtime for memory, identity, and agent workflows.",
     category: "Funding",
     topics: ["Community"],
     publishedAt: "2026-04-22",
@@ -230,7 +230,7 @@ const STATIC_NEWS_ITEMS: NewsItem[] = [
   {
     id: "spine-ships-testflight",
     title: "Spine ships to TestFlight",
-    excerpt: "The encrypted personal memory layer at the core of Jokuh is now live for active TestFlight users, keys held by the user, computation verified through TEE, ZKP, and FHE.",
+    excerpt: "The personal memory layer at the core of Jokuh is now live for active TestFlight users, private to your account.",
     category: "Release",
     topics: ["Agent Portal"],
     publishedAt: "2026-04-15",

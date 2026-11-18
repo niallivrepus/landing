@@ -598,7 +598,7 @@
       "publishedAt": "2026-07-19",
       "commits": 7,
       "headline": "Sealed",
-      "dek": "Messages go end-to-end encrypted. DMs, huddles and in-call chat are sealed on every platform, and we can't read them.",
+      "dek": "Messages go end-to-end encrypted. DMs, huddles and in-call chat are sealed on every platform. OO reads the chats it's in.",
       "items": [
         {
           "area": "Privacy",
@@ -768,7 +768,7 @@
       "publishedAt": "2026-06-28",
       "commits": 3,
       "headline": "Meet Cortex",
-      "dek": "An AI you can chat with that knows your Spine, a look at the sky, and Jokuh in more languages.",
+      "dek": "Intelligence you can chat with that knows your Spine, a look at the sky, and Jokuh in more languages.",
       "items": [
         {
           "area": "Cortex",
@@ -1912,13 +1912,13 @@
       "start": "2025-09-01",
       "end": "2025-09-30",
       "publishedAt": "2025-09-30",
-      "headline": "An assistant, video rooms, and Nexus",
-      "dek": "September brought an AI assistant into the desktop app, along with the first video rooms and the Nexus island at the top of the screen. Profiles got pods in every size and a page at your own username.",
+      "headline": "OO chat, video rooms, and Nexus",
+      "dek": "September brought OO chat into the desktop app, along with the first video rooms and the Nexus island at the top of the screen. Profiles got pods in every size and a page at your own username.",
       "items": [
         {
           "area": "OO",
-          "title": "Chat with an AI assistant",
-          "body": "An assistant chat with a list of past conversations. Pick a model or leave it on Auto, rename a chat with a double-click, and favorite the ones you want to keep.",
+          "title": "Chat with OO",
+          "body": "A chat with OO and a list of past conversations. Pick a model or leave it on Auto, rename a chat with a double-click, and favorite the ones you want to keep.",
           "platforms": [
             "Mac"
           ]

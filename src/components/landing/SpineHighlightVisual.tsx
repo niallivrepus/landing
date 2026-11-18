@@ -135,7 +135,7 @@ function LifelogHighlight() {
       <div className="spine-highlight-visual__timeline-wrap">
         <SpineTimeline events={events} />
       </div>
-      <OoContextChip>Calendar, photos, and captures sync local-first</OoContextChip>
+      <OoContextChip>Calendar, photos, and captures sync to your Spine</OoContextChip>
     </div>
   );
 }

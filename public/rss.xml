@@ -7,7 +7,7 @@
     <atom:link href="https://www.jokuh.com/rss.xml" rel="self" type="application/rss+xml" />
     <description>Latest Jokuh newsroom articles and stories.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 27 Oct 2026 20:50:26 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 14 Nov 2026 01:18:00 GMT</lastBuildDate>
     <item>
       <title>Week 70: Your space, your inbox, your docs</title>
       <link>https://www.jokuh.com/shipped/2026-w40</link>
@@ -100,7 +100,7 @@
       <title>Week 59: Sealed</title>
       <link>https://www.jokuh.com/shipped/2026-w29</link>
       <guid isPermaLink="true">https://www.jokuh.com/shipped/2026-w29</guid>
-      <description>Messages go end-to-end encrypted. DMs, huddles and in-call chat are sealed on every platform, and we can&apos;t read them.</description>
+      <description>Messages go end-to-end encrypted. DMs, huddles and in-call chat are sealed on every platform. OO reads the chats it&apos;s in.</description>
       <category>Shipped</category>
       <pubDate>Sun, 19 Jul 2026 12:00:00 GMT</pubDate>
     </item>
@@ -133,7 +133,7 @@
       <title>Week 56: Meet Cortex</title>
       <link>https://www.jokuh.com/shipped/2026-w26</link>
       <guid isPermaLink="true">https://www.jokuh.com/shipped/2026-w26</guid>
-      <description>An AI you can chat with that knows your Spine, a look at the sky, and Jokuh in more languages.</description>
+      <description>Intelligence you can chat with that knows your Spine, a look at the sky, and Jokuh in more languages.</description>
       <category>Shipped</category>
       <pubDate>Sun, 28 Jun 2026 12:00:00 GMT</pubDate>
     </item>
@@ -205,7 +205,7 @@
       <title>Spine ships to TestFlight</title>
       <link>https://www.jokuh.com/newsroom/spine-ships-testflight</link>
       <guid isPermaLink="true">https://www.jokuh.com/newsroom/spine-ships-testflight</guid>
-      <description>The encrypted personal memory layer at the core of Jokuh is now live for active TestFlight users, keys held by the user, computation verified through TEE, ZKP, and FHE.</description>
+      <description>The personal memory layer at the core of Jokuh is now live for active TestFlight users, private to your account.</description>
       <category>Release</category>
       <pubDate>Wed, 15 Apr 2026 12:00:00 GMT</pubDate>
       <media:thumbnail url="https://www.jokuh.com/news-art/news-art-d8b26214c8.jpg" />
@@ -407,10 +407,10 @@
       <media:thumbnail url="https://www.jokuh.com/news-art/news-art-b6d9b6fe70.jpg" />
     </item>
     <item>
-      <title>September 2025: An assistant, video rooms, and Nexus</title>
+      <title>September 2025: OO chat, video rooms, and Nexus</title>
       <link>https://www.jokuh.com/shipped/2025-09</link>
       <guid isPermaLink="true">https://www.jokuh.com/shipped/2025-09</guid>
-      <description>September brought an AI assistant into the desktop app, along with the first video rooms and the Nexus island at the top of the screen. Profiles got pods in every size and a page at your own username.</description>
+      <description>September brought OO chat into the desktop app, along with the first video rooms and the Nexus island at the top of the screen. Profiles got pods in every size and a page at your own username.</description>
       <category>Shipped</category>
       <pubDate>Tue, 30 Sep 2025 12:00:00 GMT</pubDate>
     </item>

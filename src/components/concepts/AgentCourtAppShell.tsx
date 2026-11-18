@@ -143,8 +143,8 @@ function AgentCourtAppShellInner() {
                       <section className="defense-stop">
                         <h2>What stays private</h2>
                         <div className="defense-callout">
-                          <p className="defense-callout__label">Never leaves your Spine</p>
-                          <p>Your memories, chats, files and contacts stay end-to-end encrypted. A dispute sends only the agreement and the evidence you choose.</p>
+                          <p className="defense-callout__label">Stays in your account</p>
+                          <p>Your messages stay sealed, and your memories, files and contacts stay private to your account. A dispute sends only the agreement and the evidence you choose.</p>
                         </div>
                       </section>
 
