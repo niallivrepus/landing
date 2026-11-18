@@ -15,6 +15,8 @@
  * `App.tsx` still points at the original page component, so nothing else needs to change.
  */
 export const HIDDEN_ROUTES = [
+  // Free tools: hidden until Sean decides public vs hidden (2026-11-18)
+  "/tools",
   // Company and editorial
   "/manifesto",
   "/charter",

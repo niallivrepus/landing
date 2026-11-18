@@ -30,7 +30,7 @@ export const OFF_GRID_COPY = {
   headline: "No signal? Keep talking.",
   lede: "Message and call the Jokuh phones around you. No internet, no towers, no server.",
   radarCaption: "People nearby in Jokuh's Gooey design, animated with demo people.",
-  meshTitle: "A mesh made of the phones around you.",
+  meshTitle: "Your phones talk to each other directly.",
   meshBody: "No internet, no towers, no server. Just Jokuh phones near each other.",
   bitchatTitle: "Works with bitchat.",
   bitchatBody: "Message people on bitchat, and they can message you back. They see you as yourname.jokuh.com.",
