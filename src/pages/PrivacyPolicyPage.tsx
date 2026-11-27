@@ -319,9 +319,9 @@ export function PrivacyPolicyPage() {
         <h2>Children</h2>
         <p>
           The Service is intended for users{" "}
-          <strong>17</strong> or older (or the
-          age of majority in your country, if higher). We do not knowingly collect personal
-          information from children under 17. If you believe we have, contact us and we will
+          <strong>13</strong> or older (or the minimum age in your country to use online
+          services without a parent's consent, if that is higher). We do not knowingly collect
+          personal information from children below that age. If you believe we have, contact us and we will
           delete it.
         </p>
       </section>

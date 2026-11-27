@@ -40,8 +40,8 @@ export function TermsOfServicePage() {
         <h2>1. Who may use the Service</h2>
         <p>
           You must be at least{" "}
-          <strong>13</strong> years old (or the
-          age of majority in your country, if higher). Wallet, payments and dating features require
+          <strong>13</strong> years old (or the minimum age in your country to use
+          online services without a parent's consent, if that is higher). Wallet, payments and dating features require
           you to be at least <strong>18</strong>. If you use the Service on behalf of an
           organization, you represent that you have authority to bind that organization.
         </p>
