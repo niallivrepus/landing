@@ -2,7 +2,8 @@ import { DocAppShell } from "../components/docs/DocAppShell";
 
 /**
  * Hosted Terms of Service for Jokuh apps and related sites.
- * Age floor matches the App Store 17+ rating. Wallet is live (2026-10-30): § 3 Wallet paragraphs match what jokuh-live
+ * Age floor is 13 and wallet, payments and dating need 18 (Sean, 2026-11-27); the apps enforce both on the device
+ * (jokuh-live `JokuhAge`). Wallet is live (2026-10-30): § 3 Wallet paragraphs match what jokuh-live
  * origin/main does (see the Privacy Policy header for the evidence list); legal wording open items are in the trim report.
  *
  * Renders as a Jokuh Doc in the app shell (`DocAppShell`, 2026-10-27). The legal text is unchanged by that move.
@@ -28,9 +29,9 @@ const TOC_ITEMS = [
 
 export function TermsOfServicePage() {
   return (
-    <DocAppShell title="Terms of Service" sharePath="/terms" updated="Last updated August 24, 2026" toc={TOC_ITEMS}>
+    <DocAppShell title="Terms of Service" sharePath="/terms" updated="Last updated November 27, 2026" toc={TOC_ITEMS}>
       <p className="doc-lede">
-        Last updated August 24, 2026. These Terms of Service (“Terms”) govern your access to and
+        Last updated November 27, 2026. These Terms of Service (“Terms”) govern your access to and
           use of Jokuh LLC’s applications, websites, and related services (the “Service”). By
           creating an account, signing in, or otherwise using the Service, you agree to these Terms.
       </p>
@@ -39,8 +40,9 @@ export function TermsOfServicePage() {
         <h2>1. Who may use the Service</h2>
         <p>
           You must be at least{" "}
-          <strong>17</strong> years old (or the
-          age of majority in your country, if higher). If you use the Service on behalf of an
+          <strong>13</strong> years old (or the
+          age of majority in your country, if higher). Wallet, payments and dating features require
+          you to be at least <strong>18</strong>. If you use the Service on behalf of an
           organization, you represent that you have authority to bind that organization.
         </p>
       </section>
