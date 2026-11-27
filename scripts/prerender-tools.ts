@@ -117,15 +117,13 @@ function renderPage(spec: PageSpec): string {
   html = replaceMeta(html, "name", "twitter:title", spec.title);
   html = replaceMeta(html, "name", "twitter:description", spec.description);
 
-  // Swap the marketing SPA entry for the slim tools entry; drop the render-blocking serif font the tools don't use
-  // and the SPA's own preloads.
+  // Swap the marketing SPA entry for the slim tools entry and drop the SPA's own preloads.
+  // (The serif font is self-hosted @font-face now, which loads only if used, so there is no font link to strip.)
   const spaEntry = /<script type="module" crossorigin src="\/assets\/index-[\w-]+\.js"><\/script>\s*/;
   if (!spaEntry.test(html)) throw new Error("SPA entry <script> not found in dist/index.html; update prerender-tools.ts");
   html = html.replace(spaEntry, "");
   html = html.replace(/<link rel="modulepreload"[^>]*>\s*/g, "");
   html = html.replace(/<link rel="stylesheet"[^>]*href="\/assets\/[^"]+"[^>]*>\s*/g, "");
-  html = html.replace(/<link\s+href="https:\/\/fonts\.googleapis\.com[^>]*>\s*/g, "");
-  html = html.replace(/<link rel="preconnect"[^>]*fonts\.g[^>]*>\s*/g, "");
 
   const head = [
     `<link rel="canonical" href="${url}" />`,

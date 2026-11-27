@@ -34,14 +34,14 @@ export const DEFAULT_MACOS_DMG_FALLBACK_URL =
   "https://github.com/niallivrepus/landing/releases/download/macos-1.0.18/Jokuh.dmg";
 
 /**
- * Report-only CSP for the Vite marketing SPA: self, Google fonts, app.jokuh.com, and images.
+ * Report-only CSP for the Vite marketing SPA: self (fonts are self-hosted), app.jokuh.com, and images.
  * Inline scripts in `index.html` (theme, SW cleanup, preloads) stay allowed; enforcement would break them.
  */
 const CSP_REPORT_ONLY = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com data:",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob:",
   "connect-src 'self' https://app.jokuh.com https://*.supabase.co",
