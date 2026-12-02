@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.jokuh.app",
+      "sha256_cert_fingerprints": [
+        "55:DE:C8:F9:AE:09:E7:45:8F:07:6F:20:C9:82:E1:04:14:2B:04:A8:56:8A:52:E8:DF:5D:29:FD:1E:8C:21:DE",
+        "A3:F9:33:04:D3:33:6F:34:16:3C:B3:28:03:A8:6C:19:15:E2:D9:B8:A4:6A:7B:84:1C:14:DE:FB:A3:88:B5:10"
+      ]
+    }
+  }
+]

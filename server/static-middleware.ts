@@ -532,6 +532,14 @@ export function createStaticMiddleware(options: {
       }
     }
 
+    // Android App Links + passkeys (Digital Asset Links): Play app signing key and the upload key (direct APK).
+    if (pathname === "/.well-known/assetlinks.json") {
+      const linksPath = resolveSafePath(options.staticRoot, pathname);
+      if (linksPath && existsSync(linksPath)) {
+        sendFile(resNode, linksPath, "application/json", 200, method);
+        return;
+      }
+    }
     if (pathname === "/.well-known/apple-app-site-association") {
       const aasaPath = resolveSafePath(options.staticRoot, pathname);
       if (aasaPath && existsSync(aasaPath)) {
