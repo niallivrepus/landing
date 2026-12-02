@@ -109,25 +109,53 @@ function MacPanel() {
   );
 }
 
-/** Only platforms that ship today, each with a real link. Android has no app yet, so it isn't listed. */
+/** Only platforms that ship today, each with a real link. Android is an early access APK from jokuh.com. */
 const TABS: { id: AppDevice; label: string }[] = [
   { id: "iphone", label: "iPhone & iPad" },
+  { id: "android", label: "Android" },
   { id: "mac", label: "Mac" },
 ];
 
-type AppDevice = "iphone" | "mac";
+type AppDevice = "iphone" | "android" | "mac";
 
-/** The app tab to open first: this device's when it has an app, else Mac on a computer, iPhone on a phone. */
+/** The app tab to open first: this device's own tab, else Mac on a computer. */
 function appTabFor(device: GetDevice): AppDevice {
-  if (device === "iphone" || device === "mac") return device;
-  return device === "android" ? "iphone" : "mac";
+  if (device === "iphone" || device === "mac" || device === "android") return device;
+  return "mac";
+}
+
+/** Android early access: the signed APK through `/downloads/Jokuh.apk` (302 to the GitHub release). */
+function AndroidPanel({ onPhone }: { onPhone: boolean }) {
+  return (
+    <div className="gh-get__panel">
+      <a className="gh-get__pill gh-get__pill--go" href="/downloads/Jokuh.apk" download>
+        Download for Android
+      </a>
+      <ol className="gh-get__steps">
+        <li>
+          <span className="gh-get__num">1</span>
+          <span>
+            Open the file when it finishes downloading.
+          </span>
+        </li>
+        <li>
+          <span className="gh-get__num">2</span>
+          <span>
+            If your phone asks, allow installs from your browser, then tap <b>Install</b>.
+          </span>
+        </li>
+      </ol>
+      <p className="gh-get__note">Early access for Android 8 or newer. Notifications are coming soon.</p>
+      {onPhone ? null : <p className="gh-get__note">On a computer? Open jokuh.com/android on your Android phone.</p>}
+    </div>
+  );
 }
 
 /**
  * **Purpose:** The Download Jokuh sheet (it replaced the old `/download` page): the app for this device first (Mac
  * DMG from `/downloads/Jokuh.dmg`; iPhone and iPad through TestFlight in two plain steps with a QR on desktop, or the
  * App Store once `APP_STORE_URL` is set), a switch between the two shipping platforms, then "Use Jokuh in your
- * browser" (app.jokuh.com) as the no-install option. Android isn't listed: there is no Android app to get today.
+ * browser" (app.jokuh.com) as the no-install option. Android is an early access APK (`/downloads/Jokuh.apk`).
  * Links come from `config/download-links.ts`.
  * **Connects to:** `GetJokuhButton` / `openGetJokuh`, `GooeyHome` and `DocAppShell` (each mounts one), `JokuhOO`.
  */
@@ -189,7 +217,13 @@ export function GetJokuhSheet() {
           ))}
         </nav>
 
-        {device === "mac" ? <MacPanel /> : <IphonePanel onPhone={here === "iphone"} />}
+        {device === "mac" ? (
+          <MacPanel />
+        ) : device === "android" ? (
+          <AndroidPanel onPhone={here === "android"} />
+        ) : (
+          <IphonePanel onPhone={here === "iphone"} />
+        )}
 
         <div className="gh-get__divider" role="presentation">
           <span>Or skip the download</span>

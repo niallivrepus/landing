@@ -29,6 +29,10 @@ const MIME_TYPES: Record<string, string> = {
   ".dmg": "application/x-apple-diskimage",
 };
 
+/** Android early access APK (GitHub Release asset; too big for the image). `/android` and `/downloads/Jokuh.apk` 302 here. */
+export const DEFAULT_ANDROID_APK_URL =
+  "https://github.com/niallivrepus/landing/releases/download/android-1.0-2026120201/Jokuh.apk";
+
 /** GitHub Release asset used when the image was not baked into `/downloads/Jokuh.dmg`. */
 export const DEFAULT_MACOS_DMG_FALLBACK_URL =
   "https://github.com/niallivrepus/landing/releases/download/macos-1.0.19/Jokuh.dmg";
@@ -552,6 +556,16 @@ export function createStaticMiddleware(options: {
     if (filePath && existsSync(filePath) && statSync(filePath).isFile()) {
       const ext = extname(filePath).toLowerCase();
       sendFile(resNode, filePath, MIME_TYPES[ext] ?? "application/octet-stream", 200, method);
+      return;
+    }
+
+    /** Android early access: the file itself, and a short link that opens the Download sheet on the Android tab. */
+    if (pathname.toLowerCase() === "/downloads/jokuh.apk") {
+      redirect(resNode, DEFAULT_ANDROID_APK_URL, 302);
+      return;
+    }
+    if (pathname.toLowerCase() === "/android" || pathname.toLowerCase() === "/android/") {
+      redirect(resNode, "/?get=android", 302);
       return;
     }
 

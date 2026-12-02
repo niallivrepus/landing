@@ -266,10 +266,12 @@ export function GooeyHome() {
   const { key: navKey } = useLocation();
   useEffect(() => {
     const url = new URL(window.location.href);
-    if (url.searchParams.get("get") !== "1") return;
+    const get = url.searchParams.get("get");
+    if (get !== "1" && get !== "android") return;
     url.searchParams.delete("get");
     window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
-    openGetJokuh();
+    // `/android` (server 302) lands here as `?get=android`: open the sheet on the Android tab.
+    openGetJokuh(get === "android" ? "android" : undefined);
   }, [navKey]);
 
   return (
