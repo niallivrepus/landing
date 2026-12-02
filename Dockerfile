@@ -37,6 +37,9 @@ RUN corepack enable pnpm \
   && cp -R dist/* /build/out/ \
   && if [ -f public/.well-known/apple-app-site-association ]; then \
        cp public/.well-known/apple-app-site-association /build/out/.well-known/; \
+     fi \
+  && if [ -f public/.well-known/assetlinks.json ]; then \
+       cp public/.well-known/assetlinks.json /build/out/.well-known/; \
      fi
 
 # Optional 117MB bake — failure must not fail the site build (runtime 302s to the GitHub release).
