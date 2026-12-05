@@ -31,7 +31,7 @@ const MIME_TYPES: Record<string, string> = {
 
 /** Android early access APK (GitHub Release asset; too big for the image). `/android` and `/downloads/Jokuh.apk` 302 here. */
 export const DEFAULT_ANDROID_APK_URL =
-  "https://github.com/niallivrepus/landing/releases/download/android-1.0-2026120201/Jokuh.apk";
+  "https://github.com/niallivrepus/landing/releases/download/android-1.0-2026120501/Jokuh.apk";
 
 /** GitHub Release asset used when the image was not baked into `/downloads/Jokuh.dmg`. */
 export const DEFAULT_MACOS_DMG_FALLBACK_URL =
