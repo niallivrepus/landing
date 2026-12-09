@@ -86,6 +86,19 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   "/demo": { title: "Try Jokuh", description: "Try Jokuh in your browser." },
 };
 
+/**
+ * Safe trade invite links (`/trade/<id>#k=<invite code>`) are private: every one gets the same generic title and
+ * description, and the canonical is `/trade` so the trade id never appears in a meta tag.
+ */
+export const SAFE_TRADE_META: RouteMeta = {
+  title: "Safe trade on Jokuh",
+  description: "You were invited to a Safe trade on Jokuh",
+};
+
+export function isSafeTradePath(pathname: string): boolean {
+  return pathname === "/trade" || pathname.startsWith("/trade/");
+}
+
 /** **Returns** the canonical path: no trailing slash (except `/`), no query or hash. */
 export function canonicalPath(pathname: string): string {
   const trimmed = pathname.replace(/\/+$/, "");
@@ -97,6 +110,9 @@ export function canonicalPath(pathname: string): string {
  * (`/newsroom/:slug`, `/stories/:slug`) fall back to defaults here; their pages set the title client-side.
  */
 export function resolveRouteMeta(pathname: string): Required<RouteMeta> & { canonical: string; listed: boolean } {
+  if (isSafeTradePath(pathname)) {
+    return { ...SAFE_TRADE_META, image: DEFAULT_OG_IMAGE, canonical: `${SITE_ORIGIN}/trade`, listed: true };
+  }
   const path = canonicalPath(pathname);
   const own = ROUTE_META[path];
   const meta = own ?? ROUTE_META["/"]!;

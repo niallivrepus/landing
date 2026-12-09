@@ -3,7 +3,7 @@ import { dirname, extname, join, normalize } from "node:path";
 import type { ServerResponse } from "node:http";
 import type { Connect } from "vite";
 import { isHiddenRoute, redirectTargetFor } from "../src/config/hidden-routes";
-import { resolveRouteMeta } from "../src/data/route-meta";
+import { isSafeTradePath, resolveRouteMeta } from "../src/data/route-meta";
 
 const MIME_TYPES: Record<string, string> = {
   ".css": "text/css; charset=utf-8",
@@ -174,6 +174,9 @@ function redirect(res: ServerResponse, location: string, status = 302, noindex =
  */
 const KNOWN_SPA_PREFIXES = [
   "/batcoin",
+  // Safe trade invite links (`/trade/<id>#k=<invite code>`): the SPA page reads the code from the fragment, which
+  // browsers never send here. Served with noindex and no-store (`sendSpaShell`).
+  "/trade",
   "/demo",
   "/newsroom",
   "/journal",
@@ -378,6 +381,12 @@ function sendSpaShell(res: ServerResponse, indexPath: string, pathname: string, 
   res.setHeader("Content-Length", String(body.length));
   res.setHeader("Cache-Control", cacheControlFor(indexPath));
   applySecurityHeaders(res, { sameOriginFrame: isSameOriginFramable(indexPath) });
+  if (isSafeTradePath(pathname)) {
+    // Private links: never indexed, never cached, and the trade id never rides a Referer to another site.
+    res.setHeader("X-Robots-Tag", "noindex, nofollow");
+    res.setHeader("Referrer-Policy", "no-referrer");
+    res.setHeader("Cache-Control", "no-store");
+  }
   if (requestMethod(method) === "HEAD") {
     res.end();
     return;

@@ -58,7 +58,7 @@ export const HIDDEN_ROUTES = [
  * Reachable but never linked from the nav, footer or sitemap (partners and investors get the URL directly).
  * `/defense` stays in `public/sitemap.xml` so it can still be found by search engines.
  */
-export const UNLISTED_ROUTES = ["/defense", "/pitchdeck", "/pitch-deck", "/dataroom", "/concepts"] as const;
+export const UNLISTED_ROUTES = ["/defense", "/pitchdeck", "/pitch-deck", "/dataroom", "/concepts", "/trade"] as const;
 
 function pathOf(href: string): string {
   const path = href.split("#")[0]?.split("?")[0] ?? href;

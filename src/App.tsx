@@ -64,6 +64,8 @@ const ShippedPage = lazyNamed(() => import("./pages/ShippedPage"), "ShippedPage"
 const ShippedWeekPage = lazyNamed(() => import("./pages/ShippedPage"), "ShippedWeekPage");
 const ShippedSpinePage = lazyNamed(() => import("./pages/ShippedSpinePage"), "ShippedSpinePage");
 /** The living Batcoin city; its own page, not linked from home or the footer yet. */
+/** Safe trade invite links (`/trade/<id>#k=<invite code>`); private, noindex, never linked from the site. */
+const SafeTradePage = lazyNamed(() => import("./pages/SafeTradePage"), "SafeTradePage");
 const BatcoinPage = lazyNamed(() => import("./pages/BatcoinPage"), "BatcoinPage");
 /** jokuh.com/tools: free converters (registry from jokuh-live `shared/jokuh-tools-registry.json`). */
 const ToolsIndexPage = lazyToolsExport("ToolsIndexPage");
@@ -109,8 +111,16 @@ function RouteFallback() {
 function PitchDeckChrome() {
   const location = useLocation();
   const isTheatre = location.pathname === "/pitchdeck" || location.pathname === "/pitch-deck";
-  if (isTheatre || !OPTIONAL_TRACKING_CONFIGURED) return null;
+  if (isTheatre || isPrivateLinkPath(location.pathname) || !OPTIONAL_TRACKING_CONFIGURED) return null;
   return <CookieBanner />;
+}
+
+/**
+ * Private link pages (`/trade/<id>#k=<invite code>`): the fragment is a secret, not an anchor, so nothing may read
+ * the URL on these routes. No analytics tag, no translate host, no cookie banner, no hash scroll.
+ */
+function isPrivateLinkPath(pathname: string): boolean {
+  return pathname === "/trade" || pathname.startsWith("/trade/");
 }
 
 function RouteScrollManager() {
@@ -121,7 +131,7 @@ function RouteScrollManager() {
   }, []);
 
   useEffect(() => {
-    if (location.hash) {
+    if (location.hash && !isPrivateLinkPath(location.pathname)) {
       scrollToHashTargetAfterPaint(location.hash);
       return;
     }
@@ -139,11 +149,12 @@ export default function App() {
 
   const location = useLocation();
   const isPitchTheatre = location.pathname === "/pitchdeck" || location.pathname === "/pitch-deck";
+  const isBare = isPitchTheatre || isPrivateLinkPath(location.pathname);
 
   return (
     <>
-      {isPitchTheatre ? null : <ConsentManagedScripts />}
-      {isPitchTheatre ? null : <GoogleTranslateHost />}
+      {isBare ? null : <ConsentManagedScripts />}
+      {isBare ? null : <GoogleTranslateHost />}
       <RouteScrollManager />
       <PitchDeckChrome />
       <Suspense fallback={<RouteFallback />}>
@@ -153,6 +164,8 @@ export default function App() {
           <Route path="/demo" element={<LandingDemoPage />} />
           <Route path="/download" element={<Navigate to="/?get=1" replace />} />
           <Route path="/batcoin" element={<BatcoinPage />} />
+          <Route path="/trade" element={<SafeTradePage />} />
+          <Route path="/trade/:id" element={<SafeTradePage />} />
 
           <Route path="/newsroom" element={<NewsPage />} />
           <Route path="/newsroom/:slug" element={<NewsDetailPage />} />

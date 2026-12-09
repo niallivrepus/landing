@@ -4,7 +4,7 @@
     "details": [
       {
         "appIDs": ["A4XZK9JRPW.ai.antimatter.jokuh.mobile", "A4XZK9JRPW.app.jokuh"],
-        "paths": ["/pay/*", "/id/*", "/id/*/b/*", "/id/*/spine", "/id/*/spine/*", "/peer/*", "/invite/*", "/pulse/join/*", "/join/*", "/m/*", "/live/*", "/b/*", "/bubble/*", "/bi/*", "/u/*", "/u/*/b/*", "/u/*/spine/rsvp"],
+        "paths": ["/pay/*", "/id/*", "/id/*/b/*", "/id/*/spine", "/id/*/spine/*", "/peer/*", "/invite/*", "/pulse/join/*", "/join/*", "/m/*", "/live/*", "/b/*", "/bubble/*", "/bi/*", "/u/*", "/u/*/b/*", "/u/*/spine/rsvp", "/trade/*"],
         "components": [
           {
             "/": "/pay/*",
@@ -65,6 +65,10 @@
           {
             "/": "/u/*/b/*",
             "comment": "Public blurb canonical permalinks"
+          },
+          {
+            "/": "/trade/*",
+            "comment": "Safe trade invite links (/trade/{id}#k={invite code})"
           }
         ]
       }
