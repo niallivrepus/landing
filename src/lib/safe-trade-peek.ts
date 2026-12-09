@@ -126,7 +126,7 @@ export function parseSafeTradePeek(raw: unknown): SafeTradePeek {
 
 /**
  * Local viewing only (`vite` dev server, dropped from the production bundle): open
- * `/trade/00000000-0000-4000-8000-000000000001#k=mock` for the invite, `#k=mock-job` for a job with no checklist and
+ * `/trade/00000000-0000-4000-8000-000000000001#k=mock` for the invite, `#k=mock-job` for a job with a checklist and
  * a seller with no display name, `#k=mock-gone` for the not available state, `#k=mock-slow` to see the skeleton.
  */
 export const SAFE_TRADE_MOCK_ID = "00000000-0000-4000-8000-000000000001";
@@ -134,8 +134,8 @@ export const SAFE_TRADE_MOCK_ID = "00000000-0000-4000-8000-000000000001";
 export const SAFE_TRADE_MOCK_RESPONSE = {
   available: true,
   kind: "thing",
-  title: "Film camera with the 50mm lens",
-  checklist: ["Camera body and lens", "Strap and lens cap", "Shipped in a padded box"],
+  title: "The domain mayalin.design",
+  checklist: [],
   revisions: 0,
   amount: 250,
   currency: "TEST",
@@ -146,8 +146,8 @@ export const SAFE_TRADE_MOCK_RESPONSE = {
 const SAFE_TRADE_MOCK_JOB_RESPONSE = {
   available: true,
   kind: "job",
-  title: "Logo for the bakery",
-  checklist: [],
+  title: "Landing page for the bakery",
+  checklist: ["Five sections", "Works on phones", "Source files included"],
   revisions: 2,
   amount: 400,
   currency: "TEST",

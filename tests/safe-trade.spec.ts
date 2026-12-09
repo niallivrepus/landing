@@ -8,9 +8,9 @@ const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers
 
 const TRADE = {
   available: true,
-  kind: 'thing',
-  title: 'Film camera with the 50mm lens',
-  checklist: ['Camera body and lens', 'Strap and lens cap'],
+  kind: 'job',
+  title: 'Landing page for the bakery',
+  checklist: ['Five sections', 'Works on phones'],
   revisions: 2,
   amount: 250,
   currency: 'TEST',
@@ -56,9 +56,9 @@ test('safe trade invite shows the trade and both ways on', async ({ page }) => {
   await expect(page).toHaveTitle('Safe trade on Jokuh');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
 
-  await expect(page.getByText('A thing', { exact: true })).toBeVisible();
+  await expect(page.getByText('A job', { exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { level: 2, name: TRADE.title })).toBeVisible();
-  await expect(page.getByText('Strap and lens cap')).toBeVisible();
+  await expect(page.getByText('Works on phones')).toBeVisible();
   await expect(page.getByText('Up to 2 changes')).toBeVisible();
   await expect(page.getByText('Test money', { exact: true })).toBeVisible();
   await expect(page.getByText('Test money for now')).toHaveCount(0);
