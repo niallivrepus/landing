@@ -159,7 +159,7 @@ function TradeCard({ trade, appLink }: { trade: AvailableTrade; appLink: string 
 
         <section aria-label="The trade">
           <Squircle radius={PANEL_RADIUS} fillClassName="st-what">
-            <p className="st-kind">{trade.kind === "job" ? "A job" : "A thing"}</p>
+            <p className="st-kind">{trade.kind === "job" ? "A job" : "Something digital"}</p>
             <h2 className="st-what__title">{trade.title}</h2>
 
             {trade.checklist.length > 0 ? (
