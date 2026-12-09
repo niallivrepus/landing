@@ -7,9 +7,9 @@
  * **Copy rules:** plain words, no em or en dashes, nothing claimed beyond what the trade itself says.
  */
 import { useTheme } from "@jokuh/gooey";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { MarketingPageFrame } from "../components/system";
+import { MarketingPageFrame, SquircleBox } from "../components/system";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import {
   inviteTokenFromHash,
@@ -35,6 +35,40 @@ const HOW_IT_WORKS = [
   "You accept and it is released. If something is wrong, you can say so and it gets reviewed.",
 ] as const;
 
+/**
+ * The Jokuh squircle for every shape on the page: the site's shared `SquircleBox` (true superellipse from Gooey's
+ * `createSquirclePath`, full corner smoothing). The fill is clipped to the path and the rim is stroked on the same
+ * path, so the edge follows the outline. Same use as the town cards on the Gooey home (`GooTownSection`).
+ */
+function Squircle({
+  radius,
+  className,
+  fillClassName,
+  children,
+}: {
+  radius: number;
+  className?: string;
+  fillClassName: string;
+  children?: ReactNode;
+}) {
+  return (
+    <SquircleBox
+      radius={radius}
+      className={className}
+      fillClassName={`st-sq__fill ${fillClassName}`}
+      rimClassName="st-sq__rim"
+      shadowClassName="st-sq__shadow"
+      fillStyle={{ borderRadius: radius }}
+    >
+      {children}
+    </SquircleBox>
+  );
+}
+
+const CARD_RADIUS = 40;
+const PANEL_RADIUS = 28;
+const AVATAR_RADIUS = 26;
+
 type AvailableTrade = Extract<SafeTradePeek, { available: true }>;
 
 function useNoIndex() {
@@ -51,7 +85,9 @@ function useNoIndex() {
 }
 
 function sellerName(seller: SafeTradeSeller): string {
-  return seller.displayName.toLowerCase() === seller.username.toLowerCase() ? `@${seller.username}` : seller.displayName;
+  return seller.displayName.toLowerCase() === seller.username.toLowerCase()
+    ? `@${seller.username}`
+    : seller.displayName;
 }
 
 function formatAmount(amount: number): string {
@@ -82,13 +118,21 @@ function SellerAvatar({ seller }: { seller: SafeTradeSeller }) {
   const initial = (seller.displayName || seller.username).replace(/^@/, "").charAt(0).toUpperCase();
 
   return (
-    <span className="st-avatar" aria-hidden>
-      {src ? (
-        <img src={src} alt="" referrerPolicy="no-referrer" decoding="async" onError={() => setAttempt((n) => n + 1)} />
-      ) : (
-        initial
-      )}
-    </span>
+    <div className="st-avatar" aria-hidden>
+      <Squircle radius={AVATAR_RADIUS} fillClassName="st-avatar__fill">
+        {src ? (
+          <img
+            src={src}
+            alt=""
+            referrerPolicy="no-referrer"
+            decoding="async"
+            onError={() => setAttempt((n) => n + 1)}
+          />
+        ) : (
+          initial
+        )}
+      </Squircle>
+    </div>
   );
 }
 
@@ -104,92 +148,99 @@ function TradeCard({ trade, appLink }: { trade: AvailableTrade; appLink: string 
   const testMoney = trade.currency.toUpperCase() === "TEST";
 
   return (
-    <article className="st-card st-card--in" aria-labelledby="st-title">
-      <header className="st-head">
-        <SellerAvatar seller={trade.seller} />
-        <h1 id="st-title" className="st-title">
-          {sellerName(trade.seller)} invited you to a Safe trade
-        </h1>
-      </header>
+    <article className="st-card-wrap st-card--in" aria-labelledby="st-title">
+      <Squircle radius={CARD_RADIUS} fillClassName="st-card">
+        <header className="st-head">
+          <SellerAvatar seller={trade.seller} />
+          <h1 id="st-title" className="st-title">
+            {sellerName(trade.seller)} invited you to a Safe trade
+          </h1>
+        </header>
 
-      <section className="st-what gh-slab" aria-label="The trade">
-        <p className="st-kind">{trade.kind === "job" ? "A job" : "A thing"}</p>
-        <h2 className="st-what__title">{trade.title}</h2>
+        <section aria-label="The trade">
+          <Squircle radius={PANEL_RADIUS} fillClassName="st-what">
+            <p className="st-kind">{trade.kind === "job" ? "A job" : "A thing"}</p>
+            <h2 className="st-what__title">{trade.title}</h2>
 
-        {trade.checklist.length > 0 ? (
-          <ul className="st-checklist">
-            {trade.checklist.map((item, index) => (
-              <li key={`${index}-${item}`}>{item}</li>
-            ))}
-          </ul>
-        ) : null}
+            {trade.checklist.length > 0 ? (
+              <ul className="st-checklist">
+                {trade.checklist.map((item, index) => (
+                  <li key={`${index}-${item}`}>{item}</li>
+                ))}
+              </ul>
+            ) : null}
 
-        {trade.revisions > 0 ? (
-          <p className="st-meta">
-            Up to {trade.revisions} {trade.revisions === 1 ? "change" : "changes"}
-          </p>
-        ) : null}
+            {trade.revisions > 0 ? (
+              <p className="st-meta">
+                Up to {trade.revisions} {trade.revisions === 1 ? "change" : "changes"}
+              </p>
+            ) : null}
 
-        <div className="st-money">
-          <p className="st-amount">
-            {formatAmount(trade.amount)}
-            {testMoney ? null : <span className="st-amount__unit"> {trade.currency}</span>}
-          </p>
-          {testMoney ? <span className="st-chip">Test money</span> : null}
+            <div className="st-money">
+              <p className="st-amount">
+                {formatAmount(trade.amount)}
+                {testMoney ? null : <span className="st-amount__unit"> {trade.currency}</span>}
+              </p>
+              {testMoney ? <span className="st-chip">Test money</span> : null}
+            </div>
+            <p className="st-due">Due {friendlyDue(trade.dueAt)}</p>
+          </Squircle>
+        </section>
+
+        <ol className="st-steps" aria-label="How it works">
+          {HOW_IT_WORKS.map((line, index) => (
+            <li key={line}>
+              <span className="st-steps__num" aria-hidden>
+                {index + 1}
+              </span>
+              <span>{line}</span>
+            </li>
+          ))}
+        </ol>
+
+        <div className="st-actions">
+          <a className="st-pill st-pill--go" href={appLink}>
+            Open in Jokuh
+          </a>
+          <GetJokuhLink />
+          <p className="st-note">New here? Get Jokuh, then open this link again.</p>
         </div>
-        {testMoney ? <p className="st-meta">Test money for now</p> : null}
-        <p className="st-due">Due {friendlyDue(trade.dueAt)}</p>
-      </section>
-
-      <ol className="st-steps" aria-label="How it works">
-        {HOW_IT_WORKS.map((line, index) => (
-          <li key={line}>
-            <span className="st-steps__num" aria-hidden>
-              {index + 1}
-            </span>
-            <span>{line}</span>
-          </li>
-        ))}
-      </ol>
-
-      <div className="st-actions">
-        <a className="st-pill st-pill--go" href={appLink}>
-          Open in Jokuh
-        </a>
-        <GetJokuhLink />
-        <p className="st-note">New here? Get Jokuh, then open this link again.</p>
-      </div>
+      </Squircle>
     </article>
   );
 }
 
 function NotAvailableCard() {
   return (
-    <article className="st-card st-card--in" aria-labelledby="st-title">
-      <header className="st-head">
-        <h1 id="st-title" className="st-title">
-          This trade is not available.
-        </h1>
-        <p className="st-sub">It may have been taken, called off, or the link is incomplete.</p>
-      </header>
-      <div className="st-actions">
-        <GetJokuhLink />
-      </div>
+    <article className="st-card-wrap st-card--in" aria-labelledby="st-title">
+      <Squircle radius={CARD_RADIUS} fillClassName="st-card">
+        <header className="st-head">
+          <h1 id="st-title" className="st-title">
+            This trade is not available.
+          </h1>
+          <p className="st-sub">It may have been taken, called off, or the link is incomplete.</p>
+        </header>
+        <div className="st-actions">
+          <GetJokuhLink />
+        </div>
+      </Squircle>
     </article>
   );
 }
 
 function SkeletonCard({ visible }: { visible: boolean }) {
   return (
-    <div className="st-card st-card--skeleton" data-visible={visible ? "true" : "false"} aria-hidden>
-      <span className="st-bone st-bone--avatar" />
-      <span className="st-bone st-bone--line" style={{ width: "78%" }} />
-      <span className="st-bone st-bone--line" style={{ width: "52%" }} />
-      <span className="st-bone st-bone--block" />
-      <span className="st-bone st-bone--line" style={{ width: "88%" }} />
-      <span className="st-bone st-bone--line" style={{ width: "70%" }} />
-      <span className="st-bone st-bone--pill" />
-      <span className="st-bone st-bone--pill" />
+    <div className="st-card-wrap st-card--skeleton" data-visible={visible ? "true" : "false"} aria-hidden>
+      <Squircle radius={CARD_RADIUS} fillClassName="st-card st-card--bones">
+        <SquircleBox radius={AVATAR_RADIUS} className="st-bone-box st-bone-box--avatar" fillClassName="st-bone" />
+        <span className="st-bone st-bone--line" style={{ width: "78%" }} />
+        <span className="st-bone st-bone--line" style={{ width: "52%" }} />
+        <SquircleBox radius={PANEL_RADIUS} className="st-bone-box st-bone-box--block" fillClassName="st-bone" />
+        <span className="st-bone st-bone--line" style={{ width: "88%" }} />
+        <span className="st-bone st-bone--line" style={{ width: "70%" }} />
+        <span className="st-bone st-bone--pill" />
+        <span className="st-bone st-bone--pill" />
+      </Squircle>
     </div>
   );
 }

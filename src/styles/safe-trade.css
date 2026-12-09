@@ -1,7 +1,8 @@
 /*
  * Safe trade invite page (`pages/SafeTradePage.tsx`). Sits on the Gooey home tokens (`.gh[data-scheme]` in
- * `gooey-home.css`): the card is the Get Jokuh sheet's shape (40 px corners on `--gh-bg-2`), the inner panel is a
- * goo slab, the buttons are the sheet's pills. Phone first: one column, 44 px or taller targets, 8 px rhythm.
+ * `gooey-home.css`). The card, the terms panel and the seller tile are the Jokuh squircle: the shared
+ * `SquircleBox` (`components/system/squircle.tsx`, base `.jk-squircle*`), with the slab's rim stroked on the squircle
+ * path (`.st-sq__rim`) and its top highlight and drop on the fill and shadow layers. Buttons are the sheet's pills. Phone first: one column, 44 px or taller targets, 8 px rhythm.
  */
 
 .st {
@@ -36,14 +37,39 @@
   padding: 8px 0 24px;
 }
 
+/* ── The squircle: the goo slab's look, drawn on the superellipse instead of a rounded box ── */
+
+.st {
+  --st-rim: rgba(255, 255, 255, 0.16);
+  --st-hi: inset 0 2px 1.5px rgba(255, 255, 255, 0.15), inset 0 1px 0.5px rgba(255, 255, 255, 0.15);
+  --st-drop: 0 10px 10px rgba(0, 0, 0, 0.05);
+}
+
+.st[data-scheme="light"] {
+  --st-rim: rgba(60, 45, 20, 0.16);
+  --st-hi: inset 0 1.5px 0.5px rgba(255, 255, 255, 0.9);
+  --st-drop: 0 8px 16px -10px rgba(91, 69, 38, 0.22), 0 1.5px 2.4px rgba(42, 32, 20, 0.08);
+}
+
+.st-sq__fill {
+  box-shadow: var(--st-hi);
+}
+
+.st-sq__rim path {
+  stroke: var(--st-rim);
+  stroke-width: 1.5;
+}
+
+.st-sq__shadow {
+  box-shadow: var(--st-drop);
+}
+
 .st-card {
   display: flex;
   flex-direction: column;
   gap: 24px;
   padding: 28px 20px 20px;
-  border-radius: 40px;
   background: var(--gh-bg-2);
-  box-shadow: var(--gh-slab-shadow);
 }
 
 .gh[data-scheme="light"] .st-card {
@@ -71,19 +97,20 @@
   text-align: center;
 }
 
-.st-avatar {
-  display: grid;
-  place-items: center;
+.st-avatar,
+.st-avatar > .jk-squircle {
   width: 72px;
   height: 72px;
   flex: none;
-  overflow: hidden;
-  border-radius: 26px;
+}
+
+.st-avatar__fill {
+  display: grid;
+  place-items: center;
   font-size: 30px;
   font-weight: 700;
   color: var(--gh-ink);
   background: var(--gh-slab-tint);
-  box-shadow: var(--gh-slab-shadow);
 }
 
 .st-avatar img {
@@ -119,6 +146,7 @@
   flex-direction: column;
   gap: 8px;
   padding: 20px;
+  background: var(--gh-slab-bg);
 }
 
 .st-kind {
@@ -311,10 +339,13 @@
 /* ── Loading: nothing for the first 300 ms, then a quiet outline of the card ── */
 
 .st-card--skeleton {
-  align-items: center;
-  gap: 14px;
   opacity: 0;
   transition: opacity 0.25s ease;
+}
+
+.st-card--bones {
+  align-items: center;
+  gap: 14px;
 }
 
 .st-card--skeleton[data-visible="true"] {
@@ -328,21 +359,23 @@
   animation: st-breathe 1.6s ease-in-out infinite;
 }
 
-.st-bone--avatar {
+.st-bone-box--avatar {
   width: 72px;
   height: 72px;
-  border-radius: 26px;
+}
+
+.st-bone-box--block {
+  width: 100%;
+  height: 168px;
+  margin: 10px 0;
+}
+
+.st-bone-box .st-bone {
+  border-radius: 0;
 }
 
 .st-bone--line {
   height: 14px;
-}
-
-.st-bone--block {
-  width: 100%;
-  height: 168px;
-  margin: 10px 0;
-  border-radius: 28px;
 }
 
 .st-bone--pill {

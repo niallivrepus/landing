@@ -61,7 +61,7 @@ test('safe trade invite shows the trade and both ways on', async ({ page }) => {
   await expect(page.getByText('Strap and lens cap')).toBeVisible();
   await expect(page.getByText('Up to 2 changes')).toBeVisible();
   await expect(page.getByText('Test money', { exact: true })).toBeVisible();
-  await expect(page.getByText('Test money for now')).toBeVisible();
+  await expect(page.getByText('Test money for now')).toHaveCount(0);
   await expect(page.getByText(/^Due /)).toBeVisible();
   await expect(page.getByText('You lock the money. It is held, not sent.')).toBeVisible();
 
