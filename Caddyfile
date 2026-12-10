@@ -49,6 +49,12 @@
 			redir https://app.jokuh.com{uri} 308
 		}
 
+		# Town join links (`/t/<token>`, the QR sticker and shared link): the guest join page lives in the web app.
+		@townJoin path /t/*
+		handle @townJoin {
+			redir https://app.jokuh.com{uri} 308
+		}
+
 		# Single-item promise links `/p/<token>` (jokuh-live docs/meeting-promises.md): never indexed, never cached.
 		@promiseItem path /p/*
 		handle @promiseItem {
