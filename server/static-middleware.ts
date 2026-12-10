@@ -75,6 +75,8 @@ export const PULSE_MEETING_PREFIXES = [
   // Public Profile Live watch page (`app.jokuh.com/live/<handle>`, jokuh-live `docs/profile-live-contract.md`):
   // signed-out viewers watch public lives without an account.
   "/live",
+  // Town join links (`jokuh.com/t/<token>`, the QR sticker and shared link): the guest join page lives in the app.
+  "/t",
 ] as const;
 
 type RedirectRule = {
