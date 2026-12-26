@@ -145,7 +145,7 @@ function AndroidPanel({ onPhone }: { onPhone: boolean }) {
           </span>
         </li>
       </ol>
-      <p className="gh-get__note">Early access for Android 8 or newer. Notifications are coming soon.</p>
+      <p className="gh-get__note">Early access for Android 8 or newer.</p>
       {onPhone ? null : <p className="gh-get__note">On a computer? Open jokuh.com/android on your Android phone.</p>}
     </div>
   );
