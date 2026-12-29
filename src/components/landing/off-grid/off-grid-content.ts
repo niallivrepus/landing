@@ -25,7 +25,7 @@ export type OffGridItem = {
 };
 
 export const OFF_GRID_COPY = {
-  documentTitle: "Off the grid | Jokuh",
+  documentTitle: "How to message without internet | Jokuh",
   eyebrow: "Off the grid",
   headline: "No signal? Keep talking.",
   lede: "Message and call the Jokuh phones around you. No internet, no towers, no server.",

@@ -73,7 +73,8 @@ function matchesAny(list: readonly string[], href: string): boolean {
 
 /** True when `href` (a same-site path, query and hash allowed) is a hidden route that redirects home. */
 export function isHiddenRoute(href: string): boolean {
-  return matchesAny(HIDDEN_ROUTES, href);
+  // Only the new index is public. Keep legacy /news/:slug drafts hidden.
+  return pathOf(href) !== "/news" && matchesAny(HIDDEN_ROUTES, href);
 }
 
 /** True for routes that stay reachable but are never linked. */
