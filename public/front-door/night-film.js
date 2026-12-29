@@ -10,7 +10,7 @@ function render(){
   control.querySelector('path').setAttribute('d',paused?'M4 2l10 6-10 6z':'M4 2h3v12H4zm5 0h3v12H9z')
   const active=visible&&!document.hidden&&hero.dataset.id==='0'&&!hero.classList.contains('down')&&!document.querySelector('dialog[open]')
   if(!active||paused){film.pause();return}
-  const url=portrait.matches?'offline-m.mp4':'offline-d.mp4'
+  const url=portrait.matches?'city-m.mp4?v=slow3':'city-d.mp4?v=slow3'
   if(film.getAttribute('src')!==url){
     film.classList.remove('ready')
     film.src=url
@@ -35,7 +35,7 @@ reduce.addEventListener('change',()=>{paused=reduce.matches;render()})
 const story=hero.querySelector('.local-story')
 function cue(){
   const t=film.currentTime
-  const beat=t<3.8||t>9.9?'quiet':t<5.9?'ask':'reply'
+  const beat=t<6.15||t>13.5?'quiet':t<9.35?'ask':'reply'
   if(story.dataset.beat!==beat)story.dataset.beat=beat
 }
 film.addEventListener('timeupdate',cue)
@@ -73,7 +73,7 @@ function decode(){
 }
 film.addEventListener('timeupdate',()=>{
   if(film.currentTime<1)armed=true
-  if(!armed||film.currentTime<2.1||film.currentTime>2.65)return
+  if(!armed||film.currentTime<4.55||film.currentTime>5.12)return
   armed=false
   if(!reduce.matches&&!film.paused&&visible&&label.textContent===original)decode()
 })
