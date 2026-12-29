@@ -467,7 +467,7 @@ function sendUnknownPathNotFound(res: ServerResponse, staticRoot: string, method
 }
 
 /** Paths with a build-time prerendered document (`/tools`, `/tools/<slug>`, trailing slash allowed). */
-const PRERENDERED_PREFIXES = ["/tools"] as const;
+const PRERENDERED_PREFIXES = ["/tools", "/government", "/investors"] as const;
 
 /**
  * **Purpose:** Find `<staticRoot><path>/index.html` for prerendered routes.
