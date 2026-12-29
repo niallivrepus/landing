@@ -1,3 +1,4 @@
+import { guide } from "../src/data/off-grid-guide";
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, join, normalize } from "node:path";
 import type { ServerResponse } from "node:http";
@@ -367,7 +368,10 @@ export function injectRouteMeta(html: string, pathname: string): string {
   out = setContent(out, "name", "twitter:image", escapeHtml(meta.image));
   const path = canonicalPath(pathname);
   const body = path === "/news" ? newsHtml : path === "/events" ? eventsHtml :
-    path === "/off-grid" ? `<h1>No signal? Keep talking.</h1><p>${description}</p><p>Keep Jokuh open on both nearby phones. Allow nearby connections and keep Bluetooth on. Check receipt on the other phone. Distance and obstacles can affect delivery.</p><a href="/news">News &amp; Insights</a>` : null;
+    path === "/off-grid" ? `<h1>No signal? Keep talking.</h1><p>${description}</p><h2>Off-grid communications</h2>${guide.map(item =>
+      `<h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.body)}</p>` +
+      (item.link ? `<a href="${escapeHtml(item.link)}">${escapeHtml(item.label!)}</a>` : "")
+    ).join("")}<a href="/news">News &amp; Insights</a>` : null;
   if (body) {
     out = out.replace(/<div id="root">[\s\S]*?<\/div>/, () => `<div id="root">${body}</div>`);
     const schema = { "@context": "https://schema.org", "@type": path === "/news" ? "CollectionPage" : "WebPage",

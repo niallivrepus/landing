@@ -87,7 +87,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   "/off-grid": {
     title: "How to message without internet | Jokuh",
-    description: "Learn how nearby phones can exchange messages without internet, what to set up first and what affects delivery.",
+    description: "Set up off-grid communications on nearby phones. Learn how to text Bitchat users over Bluetooth and when you need a separate Meshtastic radio.",
     image: SITE_ORIGIN + "/insight-media/lit-d.jpg",
   },
   "/newsroom": { title: "Jokuh Newsroom", description: "News and updates from Jokuh." },

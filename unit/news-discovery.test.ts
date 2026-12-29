@@ -28,3 +28,10 @@ test("only the new news index is exposed", () => {
   assert.match(news, /href="\/events"/);
   assert.match(news, /href="\/off-grid"/);
 });
+
+test("off-grid guide is readable without JavaScript and connects to Events", () => {
+  const page = injectRouteMeta(shell, "/off-grid");
+  for (const topic of ["Bitchat", "Meshtastic", "sovereign communication", 'href="/events"']) {
+    assert.ok(page.includes(topic));
+  }
+});
