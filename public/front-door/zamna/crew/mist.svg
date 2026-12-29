@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320">
+<defs>
+<filter id="v"><feTurbulence baseFrequency=".012 .018" numOctaves="4" seed="6" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="140" xChannelSelector="R" yChannelSelector="G"/></filter>
+<radialGradient id="g"><stop stop-color="#baff34"/><stop offset="1" stop-color="#6bff00" stop-opacity="0"/></radialGradient>
+</defs>
+<g filter="url(#v)" fill="url(#g)"><ellipse cx="280" cy="170" rx="200" ry="95"/><ellipse cx="394" cy="198" rx="146" ry="75"/></g></svg>

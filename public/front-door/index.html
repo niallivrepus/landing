@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><base href="/front-door/">
+  <link rel="stylesheet" href="journal.css"><title>Jokuh — The Offline OS for nearby calls, texts and private AI</title>
+<meta name="description" content="Call or text nearby friends and family without internet. Meet OO, your private AI agent, and see how nearby messaging works on Jokuh.">
+<link rel="canonical" href="https://www.jokuh.com/">
+<meta property="og:title" content="Jokuh — The Offline OS for nearby calls, texts and private AI">
+<meta property="og:description" content="Call or text nearby friends and family without internet. Meet OO, your private AI agent, and see how nearby messaging works on Jokuh.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.jokuh.com/">
+<meta property="og:site_name" content="Jokuh">
+<meta property="og:image" content="https://www.jokuh.com/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jokuh — The Offline OS for nearby calls, texts and private AI">
+<meta name="twitter:description" content="Call or text nearby friends and family without internet. Meet OO, your private AI agent, and see how nearby messaging works on Jokuh.">
+<meta name="twitter:image" content="https://www.jokuh.com/og-default.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Jokuh \u2014 The Offline OS for nearby calls, texts and private AI", "url": "https://www.jokuh.com/", "description": "Call or text nearby friends and family without internet. Meet OO, your private AI agent, and see how nearby messaging works on Jokuh.", "publisher": {"@type": "Organization", "name": "Jokuh", "url": "https://www.jokuh.com/"}}</script>
+
+  <link rel="stylesheet" href="jk-sq.css">
+  <link rel="stylesheet" href="home.css?v=flow2" />
+  <link rel="stylesheet" href="worlds.css">
+  <link rel="stylesheet" href="radar/surface.css"><link rel="stylesheet" href="radar/demo.css?v=pulse2"><script type="module" src="radar/demo.js?v=pulse2"></script>
+<link rel="stylesheet" href="get.css?v=copper1">
+<script type="module" src="get.js?v=fold3"></script>
+<main id="top" data-id="0">
+    <div class="art">
+      <picture
+        ><source media="(max-width:650px)" srcset="lit-m.jpg" />
+        <img class="sky" src="lit-d.jpg" alt="" /></picture
+      ><video class="sky night-film" muted loop playsinline preload="none" aria-hidden="true"></video><picture
+        ><source media="(max-width:650px)" srcset="off-m.jpg" />
+        <img class="sky dim" src="off-d.jpg" alt="" /></picture
+      ><img class="sky portrait" src="ada.jpg" alt="" /><img
+        class="sky event"
+        src="zamna/crew/night.webp"
+        alt=""
+      />
+      <svg
+        class="mesh"
+        viewBox="0 0 1200 800"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 210L117 170 245 242 383 195 496 267 685 255 881 178 1040 258 1200 190M117 170L294 305 383 195M881 178L962 310 1040 258"
+          fill="none"
+          stroke="var(--rain)"
+          opacity=".35"
+        />
+      </svg>
+    </div>
+    <header>
+      <div class="left">
+        <a href="/#explore">Explore ↓</a
+        ><a class="tech-link" href="/#routes">Offline tech</a
+        ><a href="/news">News</a>
+      </div>
+      <a class="metal" href="/#top" aria-label="Jokuh home">
+        <img src="chrome.webp" alt="" width="90" height="42">
+      </a>
+      <div class="right">
+        <a href="https://app.jokuh.com/">Sign in</a
+        ><button class="get">Get Jokuh<svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m-4-4 4 4 4-4M4 16.5h12"/></svg></button>
+      </div>
+    </header>
+    <div class="switchline">
+      <button class="film-toggle" aria-label="Pause background video" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zm5 0h3v12H9z"/></svg></button>
+      <button class="power" aria-pressed="false" title="Preview a blackout">
+        <span class="switch"></span>Lights out
+      </button>
+    </div>
+    <div class="local-story" aria-hidden="true">
+      <div class="near-line">Nearby · Offline demo</div>
+      <div class="ask-safe jokuh-dm-bubble-rail"><img src="radar/ada.webp" alt=""><span class="jokuh-dm-text-bubble-shell--in">Are you safe?</span></div>
+      <div class="safe-reply jokuh-dm-bubble-rail"><span class="jokuh-dm-text-bubble-shell--out">I’m safe. I’m outside.</span></div>
+    </div>
+    <div class="pod-demo" aria-label="Example creator profile">
+      <div class="world-bar"><button class="world-back" hidden>← Back</button><span class="world-city"></span><button class="arrange">Arrange</button></div>
+      <div class="world-stage"><div class="pod-grid">
+        <div class="profile"><b>Ada</b><span>Visual artist</span></div>
+        <button aria-pressed="false" style="order: 0">
+          <img
+            draggable="false"
+            src="images/pod-thumbs/music.webp"
+            alt=""
+          /><span>Music</span></button
+        ><button aria-pressed="false" style="order: 1">
+          <img
+            draggable="false"
+            src="images/pod-thumbs/image.webp"
+            alt=""
+          /><span>Gallery</span></button
+        ><button aria-pressed="false" style="order: 2">
+          <img
+            draggable="false"
+            src="images/pod-thumbs/store.webp"
+            alt=""
+          /><span>Shop</span></button
+        ><button aria-pressed="false" style="order: 3">
+          <img
+            draggable="false"
+            src="images/pod-thumbs/blurbs.webp"
+            alt=""
+          /><span>Blurbs</span>
+        </button>
+      </div>
+      <div class="world-detail" hidden>
+        <video muted playsinline preload="none" aria-hidden="true"></video>
+        <div class="world-credit"><strong></strong><span></span></div>
+        <button class="meet"></button>
+      </div></div>
+      <div class="pod-hint" role="status">Open a Pod or drag to rearrange.</div>
+    </div>
+    <article aria-live="polite">
+      <small>Jokuh · The Offline OS</small>
+      <h1>Stay connected.<br />Even offline.</h1>
+      <p id="promise">
+        Call or text nearby friends and family. Talk to <a class="agent-link" href="/#agent">OO</a>, your
+        private AI agent. <strong>All without internet.</strong>
+      </p>
+      <div class="actions">
+        <a class="cta" href="https://app.jokuh.com/"
+          ><span>Enter Jokuh</span
+          ><svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M4 12H20M13 5L20 12 13 19" /></svg
+        ></a>
+        <button class="prepare" aria-haspopup="dialog" aria-controls="prepare">
+          What works offline?
+        </button>
+        <button class="prepare business-privacy" aria-haspopup="dialog" aria-controls="business-privacy">
+          How privacy works
+        </button>
+      </div>
+    </article>
+    <nav aria-label="Choose your Jokuh experience"></nav>
+    <dialog id="install" aria-labelledby="get-title">
+      <form method="dialog"><button aria-label="Close downloads">×</button></form>
+      <div class="install-grid">
+        <div class="intro">
+          <h2 id="get-title" tabindex="-1" autofocus>Get Jokuh</h2>
+          <p>When the signal drops, stay close. Get Jokuh on your phone to call or text people nearby, even without internet.</p>
+        </div>
+        <div class="platforms" role="group" aria-labelledby="device-title">
+          <h3 id="device-title">Choose your device</h3>
+          <button data-os="ios">iPhone &amp; iPad</button>
+          <button data-os="android">Android</button>
+          <button data-os="mac">Mac</button>
+          <button data-os="web">Web browser</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="business-privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Privacy in your Village</h2>
+      <h3>Encrypted conversations</h3>
+      <p>Team-only rooms and rooms for selected members support end-to-end encryption. Open rooms don’t have that protection.</p>
+      <h3>OO in a room</h3>
+      <p>When you give OO access, it can read messages in that room, even if it’s sealed. Summaries and replies can use cloud AI.</p>
+      <h3>Draft offline</h3>
+      <p>Download Pocket OO on a supported iPhone, iPad or Mac. When you’re offline, you can draft a reply without sending your prompt to the cloud.</p>
+      <form method="dialog"><button>Got it</button></form>
+    </dialog>
+    <dialog id="prepare" aria-labelledby="prepare-title">
+      <h2 id="prepare-title">Before you go offline</h2>
+      <h3>Calls and texts nearby</h3>
+      <p>
+        On compatible iPhones, both of you should open your Jokuh chat while
+        online and enable “Chat without internet.” Keep Bluetooth and Wi-Fi on.
+        Calls are one-to-one and require a nearby connection.
+      </p>
+      <h3>Private AI</h3>
+      <p>
+        Download Pocket OO on a supported iPhone or Mac first. When you’re
+        offline, it answers on your device without sending your question to the
+        cloud.
+      </p>
+      <h3>Camera and emergency tools</h3>
+      <p>
+        Download OO camera separately on Wi-Fi. Choose your SOS contacts in
+        advance. An SOS does not call emergency services, and delivery is not
+        guaranteed.
+      </p>
+      <h3>Beyond Jokuh</h3>
+      <p>
+        Preview nearby texts with Bitchat and longer-range Jokuh texts over
+        compatible LoRa radios.
+      </p>
+      <a href="/#routes" onclick="this.closest('dialog').close()"
+        >Explore offline tools ↓</a
+      >
+      <form method="dialog"><button>Got it</button></form>
+    </dialog>
+  </main>
+  <section id="explore" aria-label="Explore Jokuh">
+    <div class="caption">
+      <span><a href="/#routes">Offline tech ↓</a></span
+      ><a href="/#top">Back to top ↑</a>
+    </div>
+    <div class="mission">
+      <h2>Humanity’s first<br />line of defense.</h2>
+      <p>
+        “I’m safe. Where are you?”<br />We built Jokuh so you can still send
+        those words to someone nearby when the network goes silent.
+      </p>
+    </div>
+    <div class="directory"></div>
+  </section>
+  <section id="agent" aria-labelledby="agent-title">
+    <div class="operative" aria-hidden="true">
+      <img loading="lazy" src="cast/q-zuri-1.webp" alt="">
+    </div>
+    <div class="briefing">
+      <div class="file-label">00 &nbsp; / &nbsp; Your private agent</div>
+      <h2 id="agent-title">Build your OO.</h2>
+      <p>Meet the OO Villains, then customize yours in Jokuh. With the offline model installed, you can ask for help even when the signal disappears.</p>
+      <a class="cta" href="https://app.jokuh.com/">Meet the OO Villains <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section id="routes" aria-labelledby="routes-title">
+    <div class="caption">
+      <span class="together">We’re better together</span
+      ><span>iPhone preview</span>
+    </div>
+    <h2 id="routes-title">When the grid goes quiet.</h2>
+    <div class="radar-wrap">
+<div class="scan"><div class="scan-field"><div id="radar-stage" role="group" aria-label="Nearby people and relay simulation"></div></div>
+<button id="pulse-control" type="button" aria-label="Pause pulse" title="Pause pulse" hidden><svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M5 3h3v14H5zM12 3h3v14h-3z"/></svg></button></div>
+<div id="radar-panel"><div aria-live="polite"><div class="channel">Nearby · Demo</div><h3>Who can you reach?</h3><p>Choose a person or a radio to see the route.</p><div class="relay"></div></div><details class="radios"><summary>Explore LoRa hardware</summary><div><a href="https://meshtastic.org/docs/hardware/devices/lilygo/techo/?techo=t-echo" target="_blank" rel="noopener">LILYGO T-Echo ↗</a> · <a href="https://meshtastic.org/docs/hardware/devices/" target="_blank" rel="noopener">Heltec LoRa 32 V3 ↗</a></div><div class="limit">Examples from the Meshtastic® hardware list. Jokuh pairing on these models still needs device testing.</div></details><div class="radio-credit">Meshtastic® is a registered trademark of Meshtastic LLC. This site is not affiliated with or endorsed by the Meshtastic project.</div><div class="demo-note">Tap a person or the relay. Simulated connections only.</div></div>
+</div><div class="route-layout" id="camera">
+      <div class="choices" role="group" aria-label="Offline tools">
+        <button aria-pressed="true" aria-controls="route-example">
+          <img src="bitchat.png" alt="" />Bitchat<span>01</span>
+        </button>
+        <button aria-pressed="false" aria-controls="route-example">
+          <img src="m-powered.svg" alt="" />LoRa radios<span>02</span>
+        </button>
+        <button aria-pressed="false" aria-controls="route-example">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M3 12V4h9m8 0h9v8M3 20v8h9m8 0h9v-8" />
+            <circle cx="16" cy="16" r="6" /></svg
+          >OO camera<span>03</span>
+        </button>
+        <button aria-pressed="false" aria-controls="route-example">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M12 3h8v9h9v8h-9v9h-8v-9H3v-8h9z" /></svg
+          >Emergency kit<span>04</span>
+        </button>
+      </div>
+      <div id="route-example" aria-live="polite">
+        <section class="exchange">
+          <div class="near-line">Bluetooth · Offline demo</div>
+          <h3>Different apps. Same conversation.</h3>
+          <div class="exchange-chat">
+            <div class="sender">You · Jokuh</div>
+            <div class="jokuh-dm-bubble-rail safe-reply"><span class="jokuh-dm-text-bubble-shell--out">Where should we meet?</span></div>
+            <div class="sender">Kai · Bitchat</div>
+            <div class="jokuh-dm-bubble-rail"><span class="jokuh-dm-text-bubble-shell--in">By the main entrance. I’ll wait here.</span></div>
+          </div>
+          <div class="limit">Text nearby Bitchat users without internet. Calls stay on Jokuh.</div>
+        </section>
+        <section hidden class="radio-demo" id="radio">
+          <div class="near-line">LoRa · Offline demo</div>
+          <h3>Beyond Bluetooth range.</h3>
+          <div class="terrain crossing">
+            <figure class="handset">
+              <div class="phone-screen">
+                <iframe title="Jokuh Text conversation with Kai" inert tabindex="-1" loading="lazy" data-src="phone-text/radio-text.html?v=flow2" sandbox="allow-scripts allow-same-origin"></iframe>
+                <button aria-label="Enlarge Jokuh Text demo" aria-haspopup="dialog"></button>
+              </div>
+              <figcaption>Your Jokuh ↗</figcaption>
+            </figure>
+            <div class="airwave bluetooth"><span>Bluetooth</span></div>
+            <figure><img src="radar/t-echo.svg" alt="LILYGO T-Echo"><figcaption>LILYGO</figcaption></figure>
+            <div class="airwave long-range"><span>LoRa</span></div>
+            <figure><img src="radar/t-echo.svg" alt="LILYGO T-Echo"><figcaption>LILYGO</figcaption></figure>
+            <div class="airwave return-link"><span>Bluetooth</span></div>
+            <figure class="handset">
+              <div class="phone-screen">
+                <iframe title="Jokuh Text conversation with Ada" inert tabindex="-1" loading="lazy" data-src="phone-text/radio-text.html?receiver=1&amp;v=flow2" sandbox="allow-scripts allow-same-origin"></iframe>
+                <button aria-label="Enlarge Kai’s Jokuh Text demo" aria-haspopup="dialog"></button>
+              </div>
+              <figcaption>Kai’s Jokuh ↗</figcaption>
+            </figure>
+          </div>
+          <div class="radio-strip">
+            <a href="https://meshtastic.org/docs/software/android/user/settings-radio-user/" target="_blank" rel="noopener">≈ 10 km <span>Long Fast estimate ↗</span></a>
+            <button id="motion" aria-label="Pause conversation" hidden>Ⅱ</button>
+          </div>
+          <p>Jokuh uses Bluetooth to reach each phone’s radio. LoRa carries short texts between the radios without internet.</p>
+          <div class="limit">Meshtastic® estimates about 6 miles on Long Fast. Terrain, antennas and obstacles affect range. This simulated exchange hasn’t been field-tested with the LILYGO T-Echo.</div><details class="radios"><summary>Explore LoRa hardware</summary><div><a href="https://meshtastic.org/docs/hardware/devices/lilygo/techo/?techo=t-echo" target="_blank" rel="noopener">LILYGO T-Echo ↗</a> · <a href="https://meshtastic.org/docs/hardware/devices/" target="_blank" rel="noopener">Heltec LoRa 32 V3 ↗</a></div><div class="limit">Examples from the Meshtastic® hardware list. Jokuh pairing on these models still needs device testing.</div></details>
+          <a class="radio-credit" href="https://flasher.meshtastic.org/img/devices/t-echo.svg" target="_blank" rel="noopener">T-Echo illustration by Meshtastic ↗</a>
+          <div class="radio-credit">Meshtastic® is a registered trademark of Meshtastic LLC. This site is not affiliated with or endorsed by the Meshtastic project.</div>
+        </section>
+        <section hidden>
+          <div class="sight">
+            <img src="camp.webp" loading="lazy" width="1672" height="941" alt="A lantern lights a fire ring, a bucket of water and a pile of twigs highlighted as kindling." />
+            <span>Live Sight · Offline demo</span>
+            <b aria-hidden="true">Kindling</b>
+          </div>
+          <h3>“How do I build a fire?”</h3>
+          <p>“Only outdoors where fires are allowed. Keep water close. If those twigs are dry, lean a few over the wood shavings in the fire ring. Leave space for air, then light the shavings.”</p>
+          <div class="limit">Download the OO camera model before going offline. This demo uses a sample image. <a href="https://smokeybear.com/campfire-safety/" target="_blank" rel="noopener">Campfire safety ↗</a></div>
+        </section>
+        <section hidden class="kit" id="kit">
+          <div class="near-line">Field Kit · Offline demo</div>
+          <h3>Find your way back.</h3>
+          <div class="terrain bearings">
+            <svg viewBox="-124 -124 248 248" id="dial" aria-hidden="true">
+              <circle r="122" fill="#0d1011" stroke="#ffffff50" stroke-width="2"/>
+              <g id="card"></g>
+              <path fill="white" d="M-7 -121H7L0 -111Z"/>
+              <g id="pointer"><path fill="var(--rain)" d="M0 -64L11 -44L0 -48L-11 -44Z"/></g>
+              <text id="degrees" y="7"></text><text id="direction" y="30"></text>
+            </svg>
+            <div class="wayback">
+              <div class="spot">Saved spot</div>
+              <strong>Main entrance</strong>
+              <div id="turn">180 m · 54° right</div>
+              <label for="heading">Turn the compass</label>
+              <input id="heading" type="range" min="0" max="359" value="32" aria-describedby="turn">
+            </div>
+          </div>
+          <p>Save a meeting spot before you split up. Field Kit also includes a signal light and illustrated first aid guides.</p>
+          <div class="limit">Sample location only. In Jokuh, SOS alerts chosen contacts and includes your location when available. Delivery isn’t guaranteed. SOS doesn’t call emergency services.</div>
+          <details class="practice"><summary>Practice checklist</summary>
+          <fieldset>
+            <legend><output>0 of 3</output></legend>
+            <label><input type="checkbox" />Agree on a meeting spot.</label>
+            <label
+              ><input type="checkbox" />Choose SOS contacts in Jokuh.</label
+            >
+            <label
+              ><input type="checkbox" />Try a nearby text together
+              offline.</label
+            >
+          </fieldset></details>
+        </section>
+      </div>
+    </div>
+  </section>
+  <section id="vision" aria-labelledby="vision-title">
+    <div class="vision-cast" aria-hidden="true"></div>
+    <script type="module" src="cast/scene.js"></script>
+    <h2 id="vision-title">A new sovereign civilization.</h2>
+    <p>It starts with two phones talking directly to each other. Our vision is a world where communities can stay connected without depending on centralized infrastructure.</p>
+  </section>
+  <section id="company" aria-labelledby="company-name">
+    <h2 id="company-name">Mission</h2>
+    <p>Jokuh is a technology company building the infrastructure for a sovereign digital civilization. Our systems bring communication, confidential intelligence and human connection together, even without the internet.</p>
+  </section>
+  <footer id="footer">
+    <button class="profile-link" aria-label="View Jokuh company profile" title="Jokuh company profile" aria-haspopup="dialog"><img src="chrome.webp" alt=""></button><a
+      href="/news"
+      >News &amp; Insights →</a
+    ><button class="get">Get Jokuh<svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m-4-4 4 4 4-4M4 16.5h12"/></svg></button>
+    <nav class="site-info" aria-label="Policies and support">
+      <span>© 2026 Jokuh</span>
+      <a href="https://www.jokuh.com/privacy">Privacy Policy</a>
+      <a href="https://www.jokuh.com/terms">Terms of Service</a>
+      <a href="https://www.jokuh.com/security">Security</a>
+      <a href="https://www.jokuh.com/support">Support</a>
+      <a href="https://www.jokuh.com/privacy#cookies">Cookies</a>
+    </nav>
+  </footer>
+  <dialog id="phone-view" aria-label="Jokuh Text preview">
+    <div class="phone-screen"></div>
+    <form method="dialog"><button>Close demo</button></form>
+  </dialog>
+  <dialog id="company-profile" aria-labelledby="company-title">
+    <form method="dialog"><button aria-label="Close profile">×</button></form>
+    <img src="chrome.webp" alt="" width="68">
+    <h2 id="company-title">Jokuh</h2>
+    <div class="near-line">Company profile preview</div>
+    <p></p>
+    <a href="/news">News &amp; Insights →</a>
+  </dialog>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      main = $("main"),
+      power = $(".power"),
+      reduced = matchMedia("(prefers-reduced-motion:reduce)");
+    const paths = [
+      [
+        "Personal",
+        "M12 3a4 4 0 1 0 .01 0M4 21v-2a8 6 0 0 1 16 0v2Z",
+        "The Offline OS",
+        "Stay connected.<br>Even offline.",
+        $("#promise").innerHTML,
+        "Enter Jokuh",
+        $(".cta").href,
+      ],
+      [
+        "Creator",
+        "M3 3h10v10H3zM17 3h4v10h-4zM3 17h18v4H3z",
+        "Profile Pods",
+        "One identity.<br>Infinite worlds.",
+        "Build your profile one Pod at a time. Follow a photo into a studio, then a song across the world.",
+        "Open Jokuh",
+        "https://app.jokuh.com/",
+      ],
+      [
+        "Business",
+        "M5 22V3Q9 0 14 3T22 3V15Q18 18 14 15T5 15",
+        "Business",
+        "One Village.<br>Your whole team.",
+        "Bring chats, calls and files together. Ask OO to catch you up on what you missed.<strong>End-to-end encryption in sealed rooms.</strong>",
+        "Open Jokuh",
+        "https://app.jokuh.com/",
+      ],
+      [
+        "Events",
+        "M3 12h.01M7 7v10M12 2v20M17 5v14M21 10v4",
+        "Zamna · Tulum",
+        "Lose the signal.<br>Keep your crew.",
+        "Pick a meeting spot and share the plan with friends before the music starts.",
+        "Plan our night",
+        "zamna/crew/start.html",
+      ],
+    ];
+    function select(i) {
+      main.dataset.id = i;
+      previewPods(i === 1);
+      if (window.scrollY > 5) window.scrollTo({ top: 0, behavior: "instant" });
+      power.style.visibility = i === 0 ? "visible" : "hidden";
+      main.classList.remove("down");
+      power.setAttribute("aria-pressed", "false");
+      const [, , label, title, copy, cta, url] = paths[i];
+      $("small").textContent = "Jokuh · " + label;
+      $("h1").innerHTML = title;
+      $("#promise").innerHTML = copy;
+      $(".cta span").textContent = cta;
+      $(".cta").href = url;
+      Array.from($("nav").children).forEach((el, j) =>
+        el.setAttribute("aria-pressed", i === j),
+      );
+      if (!reduced.matches)
+        $("article").animate(
+          [
+            { opacity: 0, transform: "translateY(9px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 360, easing: "ease-out" },
+        );
+    }
+    paths.forEach(([name, d], i) => {
+      let b = document.createElement("button");
+      b.innerHTML = "<span>0" + (i + 1) + "</span>" + name;
+      const row = document.createElement("a");
+      row.href = i === 0 ? "/#routes" : paths[i][6];
+      row.innerHTML =
+        '<span class="number">0' +
+        (i + 1) +
+        "</span><strong>" +
+        name +
+        '</strong><span class="scene"></span><span class="brief">' +
+        [
+          "See how nearby messaging works in a blackout.",
+          "Build a profile with Pods for music and projects.",
+          "Create your company profile and bring your team together with OO.",
+          "Plan a meeting spot for Zamna in Tulum.",
+        ][i] +
+        '</span><span class="arrow" aria-hidden="true">↗</span>';
+      $(".directory").append(row);
+      b.setAttribute("aria-pressed", i === 0);
+      b.onclick = () => select(i);
+      $("nav").append(b);
+    });
+
+    $("nav").onkeydown = (e) => {
+      if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+      e.preventDefault();
+      const n =
+        (Number(main.dataset.id) + (e.key === "ArrowRight" ? 1 : 3)) % 4;
+      select(n);
+      $("nav").children[n].focus();
+    };
+    for (const [x, y] of [
+      [117, 170],
+      [245, 242],
+      [383, 195],
+      [496, 267],
+      [685, 255],
+      [881, 178],
+      [1040, 258],
+      [294, 305],
+      [962, 310],
+    ]) {
+      const dot = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "circle",
+      );
+      dot.setAttribute("cx", x);
+      dot.setAttribute("cy", y);
+      dot.setAttribute("r", 4);
+      dot.style.transformBox = "fill-box";
+      dot.style.transformOrigin = "center";
+      dot.style.transform = "scaleX(var(--ratio))";
+      dot.setAttribute("fill", "var(--rain)");
+      $(".mesh").append(dot);
+    }
+    new ResizeObserver(([e]) =>
+      main.style.setProperty(
+        "--ratio",
+        (1.5 * e.contentRect.height) / e.contentRect.width,
+      ),
+    ).observe(main);
+    const choices = document.querySelectorAll(".choices button");
+    const examples = document.querySelectorAll("#route-example section");
+    choices.forEach(
+      (button, i) =>
+        (button.onclick = () => {
+          choices.forEach((other) =>
+            other.setAttribute("aria-pressed", other === button),
+          );
+          examples.forEach((panel, j) => (panel.hidden = i !== j));
+        }),
+    );
+    function openTool() {
+      const tool = {"#kit":3, "#radio":1, "#camera":2, "#route-example":0}[location.hash];
+      if (tool !== undefined) choices[tool].click();
+    }
+    openTool();
+    window.addEventListener("hashchange", openTool);
+    $("fieldset").onchange = () =>
+      ($("output").textContent =
+        document.querySelectorAll("fieldset :checked").length + " of 3");
+    $(".business-privacy").onclick = () => $("#business-privacy").showModal();
+    $(".prepare").onclick = () => $("#prepare").showModal();
+    power.onclick = () => {
+      let down = main.classList.toggle("down");
+      power.setAttribute("aria-pressed", down);
+      $("small").textContent = down
+        ? "Jokuh · Mesh preview"
+        : "Jokuh · The Offline OS";
+      $("h1").innerHTML = down ? "No signal.<br>Wide awake." : paths[0][3];
+      $(".cta span").textContent = down
+        ? "Try the blackout demo"
+        : "Enter Jokuh";
+      $(".cta").href = down ? "/#routes" : paths[0][6];
+      $("#promise").innerHTML = down
+        ? "When the grid goes down, keep your family and community close with the phone in your hand."
+        : paths[0][4];
+    };
+  </script>
+  <script type="module" src="night-film.js?v=decode1"></script>
+  <script src="pods.js?v=worlds2"></script>
+  <script>
+    const portal = new URLSearchParams(location.search).get("portal");
+    if (portal === "creator") select(1);
+    if (portal === "business") select(2);
+  </script>
+  <script src="field-demo.js?v=flow2"></script>
+  <script src="phone-preview.js?v=flow2"></script>
+  <script src="jk-sq.js?v=worlds"></script>
+  <script type="module" src="cast/meet.js"></script>
+</html>

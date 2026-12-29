@@ -1,0 +1,31 @@
+.radar-wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:6vw;align-items:center;margin-bottom:9vh;border-block:1px solid #ffffff29;padding:30px 0 44px}
+.scan{margin:auto;width:min(100%,620px);text-align:center}
+.scan-field{aspect-ratio:1;position:relative;background:radial-gradient(circle,#3e354b66,transparent 69%),repeating-radial-gradient(circle,#ffffff12 0 1px,transparent 1px 11%);mask-image:radial-gradient(circle,black 68%,transparent 73%);isolation:isolate}
+#radar-stage{position:absolute;left:50%;top:50%;width:300px;height:300px;transform:translate(-50%,-50%) scale(var(--scale,1))}
+#radar-stage .goo-radar__tag{font:500 10px J,sans-serif;text-shadow:0 1px 4px black;background:#09090acf;padding:2px 6px;border-radius:20px}
+#radar-stage .goo-radar__initials{background:#272934}
+#radar-stage .goo-radar__hit:after{position:absolute;content:'';right:1px;bottom:4px;width:14px;height:14px;background:#09090c url(../chrome.webp) center/90% auto no-repeat;border-radius:50%;box-shadow:0 0 0 1px #ffffff50}
+#radar-stage :is([data-route=kai],[data-route=mia]):after{background-image:url(../bitchat.png)}
+#radar-stage [data-route=radio]:after{background:#c2ffd2;content:'↗';color:black;font:11px J}
+#radar-stage img[src="m-powered.svg"]{background:#fff;padding:5px;object-fit:contain}
+#radar-stage .goo-radar__hit:is(:hover,:focus-visible,[aria-pressed=true]){outline:1px solid var(--rain);outline-offset:-3px}
+.scan{position:relative}
+#pulse-control{position:absolute;bottom:0;right:0;width:44px;height:44px;color:#b2b4ba;border-radius:50%}
+#pulse-control:hover,#pulse-control:focus-visible{color:white;background:#ffffff12}
+.radio-credit{display:block;font-size:13px;color:#b6bdbf;line-height:1.45;margin-top:8px}
+#radar-panel details[hidden]+.radio-credit{display:none}
+.channel{font:13px monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--rain)}
+#radar-panel h3{font-size:clamp(34px,4vw,78px);font-weight:500;letter-spacing:-.056em;line-height:1.03;margin:24px 0}
+#radar-panel p{margin:0;max-width:32em;line-height:1.45;text-wrap:pretty}
+.relay{display:flex;gap:10px;align-items:center;margin:36px 0;color:var(--rain);font-size:clamp(13px,1.3vw,21px)}
+.relay i{height:1px;background:#8bc25a65;flex:1;position:relative}
+.relay i:after{content:'';position:absolute;right:0;top:-3px;width:7px;height:7px;background:var(--rain);border-radius:50%;box-shadow:0 0 12px var(--rain)}
+@media(prefers-reduced-motion:no-preference){.relay i:after{animation:packet .63s both;animation-delay:inherit}}
+.radios{margin:20px 0}.radios summary{cursor:pointer;color:#cfffe9;padding:12px 0}.radios a{text-decoration:underline;text-underline-offset:3px}.radios div{line-height:1.6}
+.demo-note{color:#afb1be;font-size:14px;margin-top:20px}
+.timetable{padding:22px;border-radius:20px;background:#06090b;color:#fff;font:clamp(12px,1.15vw,18px) monospace;margin-bottom:24px}
+.timetable header,.timetable div{display:grid;grid-template-columns:1fr 2fr 1fr;padding:10px 8px;height:auto;gap:6px}
+.timetable header{font:inherit;color:#b0b5bf}.timetable b{text-align:right}
+.timetable .match{color:var(--rain);border:1px solid;border-radius:8px;background:#8bc25a1a}
+.timetable em{font:11px monospace;text-transform:uppercase;color:#aab3b4;display:block;margin-bottom:14px}
+@media(max-width:800px){.radar-wrap{grid-template-columns:1fr;gap:28px;padding-top:14px}.scan{max-width:420px}.relay{margin:22px 0}#radar-panel h3{margin:12px 0}#routes h2{margin:26px 0}.timetable{padding:14px}}
