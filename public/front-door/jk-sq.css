@@ -1,0 +1,26 @@
+/*
+ * The shared squircle primitive (`utils/squircle-shape.ts`, `components/Squircle.tsx`). Put `jk-sq` on any overlay
+ * surface (dialog, sheet card, popover / menu panel, toast, card container) and optionally declare its nominal radius
+ * with `--jk-sq-r` (else its own `border-radius` is used). Buttons and pills stay capsules.
+ *
+ * - `[data-jk-sq='css']` — Chromium `corner-shape`: the binder publishes `--jk-sq-rr` (per-corner radius × 1.45) +
+ *   superellipse(1.58) ≈ Figma 100% smoothing
+ *   (`CSS_SUPERELLIPSE_FIT.figma` in `continuous-corners.ts`). Border, inset rims, shadows and overflow follow it.
+ * - `[data-jk-sq='clip']` — Safari / Firefox: the binder sets an exact `clip-path: path()` + a rim drawn on the same path
+ *   inline; nothing to do here beyond keeping `overflow` children inside.
+ *
+ * Optional tokens on the surface: `--jk-sq-r` (radius), `--jk-sq-rim` (rim colour when the rim is an inset
+ * box-shadow rather than a border), `--jk-sq-rim-w`, `--jk-sq-lip` (top inner light).
+ * Parity: Swift `RoundedRectangle(style: .continuous)`, Android `SquircleShape`.
+ */
+
+:root [data-jk-sq='css'] {
+  border-radius: var(--jk-sq-rr) !important;
+  corner-shape: superellipse(var(--jk-sq-k, 1.58));
+}
+
+/* Pseudo paint layers that inherit the radius keep following it (e.g. paper texture `::after { border-radius: inherit }`). */
+:root [data-jk-sq='css']::before,
+:root [data-jk-sq='css']::after {
+  corner-shape: superellipse(var(--jk-sq-k, 1.58));
+}

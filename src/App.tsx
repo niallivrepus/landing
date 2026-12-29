@@ -29,7 +29,17 @@ const BusinessOverviewPage = lazyNamed(
   "BusinessOverviewPage",
 );
 const InvestPage = lazyNamed(() => import("./pages/InvestPage"), "InvestPage");
-const HomePage = lazy(() => import("./pages/Home"));
+const LegacyHome = lazy(() => import("./pages/Home"));
+const startedAtRoot = window.location.pathname === "/";
+
+// Router navigation from a policy or news page must also reach the server-owned home.
+// Keep direct SPA entry usable on development and fallback hosts.
+function HomePage() {
+  useEffect(() => {
+    if (!startedAtRoot) window.location.reload();
+  }, []);
+  return startedAtRoot ? <LegacyHome /> : <RouteFallback />;
+}
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const CareersPage = lazy(() => import("./pages/CareersPage"));
 const CareersRolesPage = lazyNamed(() => import("./pages/CareersRolesPage"), "CareersRolesPage");

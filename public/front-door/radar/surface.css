@@ -1,0 +1,47 @@
+.goo-radar__you {
+  color: var(--goo-glass-accent-ink, #fff);
+}
+
+.goo-radar__photo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.goo-radar__initials {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--goo-glass-base-ink, #fff);
+  pointer-events: none;
+}
+
+.goo-radar__tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--goo-glass-base-ink, #fff);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.goo-radar__hit {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}

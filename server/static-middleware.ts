@@ -283,7 +283,8 @@ function applySecurityHeaders(res: ServerResponse, options: { sameOriginFrame?: 
  * that folder may be framed, and only by jokuh.com itself. Everything else stays `DENY`.
  */
 function isSameOriginFramable(filePath: string): boolean {
-  return filePath.replace(/\\/g, "/").includes("/figures/");
+  const path = filePath.replace(/\\/g, "/");
+  return path.includes("/figures/") || path.endsWith("/front-door/phone-text/radio-text.html");
 }
 
 /**
@@ -576,6 +577,15 @@ export function createStaticMiddleware(options: {
       const aasaPath = resolveSafePath(options.staticRoot, pathname);
       if (aasaPath && existsSync(aasaPath)) {
         sendFile(resNode, aasaPath, "application/json", 200, method);
+        return;
+      }
+    }
+
+    // Keep the original SPA entry for deep links and app handoffs.
+    if (pathname === "/" || pathname === "/index.html") {
+      const home = resolveSafePath(options.staticRoot, "/front-door/index.html");
+      if (home && existsSync(home)) {
+        sendFile(resNode, home, MIME_TYPES[".html"], 200, method);
         return;
       }
     }

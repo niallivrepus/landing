@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Jokuh · Nearby text demo</title>
+<style>
+@font-face{font-family:J;src:url(../Satoshi-Medium.woff2)}
+body{margin:0;background:#060606;color:white;font:22px J;display:flex;flex-direction:column;height:100vh}
+header,footer{padding:18px;display:flex;align-items:center;gap:12px}
+img{width:54px;height:54px;border-radius:50%;object-fit:cover}
+small{display:block;color:#91d6ad;font-size:16px}
+main{flex:1;display:flex;flex-direction:column;justify-content:end;gap:10px;padding:16px}
+p,footer{background:#27272b;border-radius:28px;padding:12px 18px;margin:0;max-width:74%;align-self:start}
+.out{background:#154f97;align-self:end}
+footer{margin:12px 14px 28px;width:80%;max-width:none;color:#ddd;justify-content:space-between}
+footer:after{content:'↑';color:#111;background:#81de88;border-radius:50%;padding:4px 11px}
+</style>
+<header><img alt=""><div><b></b><small>Nearby · Demo</small></div></header>
+<main></main><footer></footer>
+<script>
+const receiver = new URLSearchParams(location.search).has('receiver')
+const messages = ['Back at camp?', 'Almost there.', 'No signal here.', 'I can still text you.', 'Are you safe?', 'I’m safe. Where are you?', 'By the campfire.', 'I’m back at camp.']
+document.querySelector('b').textContent = receiver ? 'Ada' : 'Kai'
+document.querySelector('img').src = receiver ? '../radar/ada.webp' : '../radar/trey.webp'
+function draw(count, letters) {
+  const outgoing = i => (i % 2 === 0) === receiver
+  document.querySelector('main').replaceChildren(...messages.slice(0,count).map((text,i)=>{
+    const p = document.createElement('p')
+    if(outgoing(i)) p.className='out'
+    p.textContent = text
+    return p
+  }))
+  document.querySelector('footer').textContent = (outgoing(count) && messages[count]?.slice(0,letters)) || 'Message'
+}
+draw(4,0)
+onmessage = e => {
+  if(e.source === parent && e.origin === location.origin && e.data?.type === 'radio-preview') draw(e.data.count,e.data.letters)
+}
+</script>
+</html>
