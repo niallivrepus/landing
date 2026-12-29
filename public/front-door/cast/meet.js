@@ -10,15 +10,19 @@ dialog.innerHTML = `
     <h2 id="cast-name" aria-live="polite">Zuri</h2>
     <button aria-label="Next OO Villain">›</button>
   </div>
-  <a href="https://app.jokuh.com/">Open Jokuh</a>`
+  <a>Customize your OO →</a>`
 document.body.append(dialog)
 const names = ['Zuri', 'Sunita', 'Lorenzo', 'Ada', 'Orlando', 'Cameron', 'Celeste']
 let index = 0
 function turn(step) {
   index = (index + step + names.length) % names.length
+  const builder = new URL(link.href)
+  builder.searchParams.set('villain', names[index].toLowerCase())
+  dialog.querySelector('a').href = builder.href
   dialog.querySelector('h2').textContent = names[index]
   dialog.querySelector('img').src = 'cast/q-' + names[index].toLowerCase() + '-2.webp'
 }
+turn(0)
 const [prev,next] = dialog.querySelectorAll('.cast-switch button')
 prev.onclick = () => turn(-1)
 next.onclick = () => turn(1)
