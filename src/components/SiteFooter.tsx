@@ -6,6 +6,7 @@ import "../styles/site-footer.css";
 /** The links the trimmed site keeps (App Store review needs privacy, terms and support reachable), plus Off the grid. */
 const FOOTER_LINKS = [
   { label: "Download", href: "/?get=1" },
+  { label: "News & Insights", href: "/news" },
   { label: "Off the grid", href: "/off-grid" },
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms", href: "/terms" },

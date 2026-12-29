@@ -107,7 +107,7 @@ export const RIGID_NAV_COLUMNS: RigidNavColumn[] = [
           { label: "Manifesto", href: "/manifesto", surfaces: ALL_SOURCES },
           { label: "Brand", href: "/brand", surfaces: ["footer", "sitemap"] },
           { label: "Stories", href: "/stories", surfaces: ALL_SOURCES },
-          { label: "News", href: "/newsroom", surfaces: ALL_SOURCES },
+          { label: "News", href: "/news", surfaces: ALL_SOURCES },
           { label: "Shipped", href: "/shipped", surfaces: ALL_SOURCES },
           { label: "Defense", href: "/defense", surfaces: ["footer", "sitemap"] },
         ],
@@ -152,7 +152,7 @@ export const RIGID_NAV_COLUMNS: RigidNavColumn[] = [
       {
         heading: "More",
         links: [
-          { label: "News", href: "/newsroom", surfaces: ["footer"] },
+          { label: "News", href: "/news", surfaces: ["footer"] },
           { label: "Shipped", href: "/shipped", surfaces: ["footer"] },
           { label: "Stories", href: "/stories", surfaces: ["footer"] },
           { label: "RSS", href: "/rss.xml", surfaces: ["footer"] },

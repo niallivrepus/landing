@@ -1,9 +1,11 @@
+import { guide } from "../src/data/off-grid-guide";
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, join, normalize } from "node:path";
 import type { ServerResponse } from "node:http";
 import type { Connect } from "vite";
 import { isHiddenRoute, redirectTargetFor } from "../src/config/hidden-routes";
-import { isSafeTradePath, resolveRouteMeta } from "../src/data/route-meta";
+import { newsHtml, eventsHtml } from "../src/data/journal";
+import { canonicalPath, isSafeTradePath, resolveRouteMeta } from "../src/data/route-meta";
 
 const MIME_TYPES: Record<string, string> = {
   ".css": "text/css; charset=utf-8",
@@ -225,7 +227,7 @@ const KNOWN_SPA_PREFIXES = [
  * **Outputs:** Whether the Node server should SPA-fallback instead of serving `not-found.html`.
  */
 function isKnownSpaPath(pathname: string): boolean {
-  if (pathname === "/") return true;
+  if (pathname === "/" || canonicalPath(pathname) === "/events") return true;
   return KNOWN_SPA_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
 }
 
@@ -364,6 +366,18 @@ export function injectRouteMeta(html: string, pathname: string): string {
   out = setContent(out, "name", "twitter:title", title);
   out = setContent(out, "name", "twitter:description", description);
   out = setContent(out, "name", "twitter:image", escapeHtml(meta.image));
+  const path = canonicalPath(pathname);
+  const body = path === "/news" ? newsHtml : path === "/events" ? eventsHtml :
+    path === "/off-grid" ? `<h1>No signal? Keep talking.</h1><p>${description}</p><h2>Off-grid communications</h2>${guide.map(item =>
+      `<h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.body)}</p>` +
+      (item.link ? `<a href="${escapeHtml(item.link)}">${escapeHtml(item.label!)}</a>` : "")
+    ).join("")}<a href="/news">News &amp; Insights</a>` : null;
+  if (body) {
+    out = out.replace(/<div id="root">[\s\S]*?<\/div>/, () => `<div id="root">${body}</div>`);
+    const schema = { "@context": "https://schema.org", "@type": path === "/news" ? "CollectionPage" : "WebPage",
+      name: meta.title, url: meta.canonical, description: meta.description, image: meta.image };
+    out = out.replace("</head>", () => `<script type="application/ld+json">${JSON.stringify(schema)}</script></head>`);
+  }
   return out;
 }
 
@@ -482,6 +496,7 @@ function resolveSafePath(root: string, requestPath: string): string | null {
 export function createStaticMiddleware(options: {
   staticRoot: string;
   appOrigin: string;
+  previewTools?: boolean;
   /** `apex` (default): 308 www → apex. `www`: serve www (GoDaddy forwards apex → www). */
   canonicalHost?: "apex" | "www";
   /**
@@ -527,7 +542,8 @@ export function createStaticMiddleware(options: {
 
     // Hidden marketing pages (`src/config/hidden-routes.ts`) go home. 302, not 301, so a page can come back later
     // without browsers having cached the hop. Files such as `/shipped-feed.json` and `/rss.xml` never match.
-    if (isHiddenRoute(pathname)) {
+    const toolPreview = options.previewTools && (pathname === "/tools" || pathname.startsWith("/tools/"));
+    if (isHiddenRoute(pathname) && !toolPreview) {
       redirect(resNode, `/${url.search}`, 302);
       return;
     }

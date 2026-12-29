@@ -41,6 +41,7 @@ const ContactSalesPage = lazyNamed(() => import("./pages/ContactSalesPage"), "Co
 const LandingDemoPage = lazy(() => import("./pages/LandingDemoPage"));
 const ManifestoPage = lazyNamed(() => import("./pages/ManifestoPage"), "ManifestoPage");
 const NewsDetailPage = lazyNamed(() => import("./pages/NewsDetailPage"), "NewsDetailPage");
+const JournalPage = lazyNamed(() => import("./pages/JournalPage"), "JournalPage");
 const NewsPage = lazyNamed(() => import("./pages/NewsPage"), "NewsPage");
 const ProductPage = lazyNamed(() => import("./pages/ProductPage"), "ProductPage");
 const PrivacyPolicyPage = lazyNamed(() => import("./pages/PrivacyPolicyPage"), "PrivacyPolicyPage");
@@ -171,7 +172,8 @@ export default function App() {
           <Route path="/newsroom/:slug" element={<NewsDetailPage />} />
           <Route path="/journal" element={<Navigate to="/newsroom" replace />} />
           <Route path="/journal/:slug" element={<LegacyNewsRedirect />} />
-          <Route path="/news" element={<Navigate to="/newsroom" replace />} />
+          <Route path="/news" element={<JournalPage />} />
+          <Route path="/events" element={<JournalPage />} />
           <Route path="/news/:slug" element={<LegacyNewsRedirect />} />
           <Route path="/rss" element={<RssRedirect />} />
           <Route path="/shipped" element={<ShippedPage />} />

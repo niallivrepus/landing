@@ -9,6 +9,7 @@
  * **Connects to:** `components/landing/off-grid/off-grid-content.ts` (all copy + claim rules), `styles/gooey-home.css`,
  * `styles/off-grid.css`, `SiteFooter`, `KNOWN_SPA_PREFIXES` in `server/static-middleware.ts`, route in `App.tsx`.
  */
+import { guide } from "../data/off-grid-guide";
 import { useTheme } from "@jokuh/gooey";
 import { ArrowLeft, LifeBuoy, MessageCircle, Mic, PhoneCall, Radar, RefreshCw } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
@@ -133,6 +134,17 @@ export function OffGridPage() {
             <p className="og-bitchat__body">{C.bitchatBody}</p>
           </div>
           <p className="og-fine gh-reveal">{C.fine}</p>
+        </section>
+
+        <section className="og-guide" aria-labelledby="guide-heading">
+          <h2 id="guide-heading">Off-grid communications</h2>
+          {guide.map(({ title, body, link, label }) => (
+            <details key={title} name="guide">
+              <summary>{title}</summary>
+              <p>{body}</p>
+              {link && <a href={link}>{label} →</a>}
+            </details>
+          ))}
         </section>
 
         <section className="gh-final gh-reveal" aria-labelledby="og-final-title">

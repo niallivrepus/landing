@@ -75,6 +75,21 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     description: "About Jokuh, the company building one private app for your calls, texts, memories and money.",
   },
   "/agents": { title: "Agents · Jokuh", description: "Jokuh agents take on tasks for you and ask before they act." },
+  "/news": {
+    title: "News & Insights | Jokuh",
+    description: "Explore The Offline OS, learn how to message without internet and see how event crews can test nearby messaging.",
+    image: SITE_ORIGIN + "/insight-media/e3-d.jpg",
+  },
+  "/events": {
+    title: "When the crowd overwhelms the network | Jokuh",
+    description: "A field guide for event crews testing nearby messaging between two locations before and during a festival.",
+    image: SITE_ORIGIN + "/insight-media/night.webp",
+  },
+  "/off-grid": {
+    title: "How to message without internet | Jokuh",
+    description: "Set up off-grid communications on nearby phones. Learn how to text Bitchat users over Bluetooth and when you need a separate Meshtastic radio.",
+    image: SITE_ORIGIN + "/insight-media/lit-d.jpg",
+  },
   "/newsroom": { title: "Jokuh Newsroom", description: "News and updates from Jokuh." },
   "/stories": { title: "Jokuh Stories", description: "Stories from people who use Jokuh." },
   "/shipped": { title: "Shipped · Jokuh", description: "What Jokuh shipped, week by week." },

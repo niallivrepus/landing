@@ -170,3 +170,10 @@
     padding-top: 56px;
   }
 }
+
+.og-guide { max-width: 780px; margin: 64px auto; padding-inline: 20px; text-align: left; }
+.og-guide h2 { font-size: clamp(30px, 4vw, 50px); letter-spacing: -.05em; line-height: 1.1; margin-bottom: 28px; }
+.og-guide details { border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
+.og-guide summary { padding-block: 22px; cursor: pointer; font-size: clamp(18px, 2vw, 23px); letter-spacing: -.025em; }
+.og-guide p { line-height: 1.55; font-size: 18px; margin: 0 0 20px; }
+.og-guide a { display: inline-block; margin-bottom: 20px; color: inherit; text-decoration: underline; text-underline-offset: 4px; }

@@ -72,8 +72,8 @@ test('HEIC to JPG has its title, H1, meta and JSON-LD in the raw HTML (no JS)', 
   expect(byType.BreadcrumbList.itemListElement.map((i: { name: string }) => i.name)).toEqual(['Jokuh', 'Tools', 'HEIC to JPG converter']);
 
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  expect(sitemap).toContain('<loc>https://www.jokuh.com/tools/heic-to-jpg</loc>');
-  expect(sitemap).toContain('<loc>https://www.jokuh.com/tools</loc>');
+  // Tools are tested in preview but not public or discoverable in production.
+  expect(sitemap).not.toContain('<loc>https://www.jokuh.com/tools');
 
   expect((await request.get('/tools/not-a-real-tool')).status()).toBe(404);
 });

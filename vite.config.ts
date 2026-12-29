@@ -168,6 +168,7 @@ export default defineConfig(({ mode }) => {
           server.middlewares.use(
             createStaticMiddleware({
               staticRoot: resolve(__dirname, "dist"),
+              previewTools: process.env.JOKUH_E2E_TOOLS === "1",
               appOrigin: env.VITE_ORIGIN_APP?.trim() || "https://app.jokuh.com",
             }),
           );
