@@ -54,7 +54,7 @@ test('defense system map keeps the trust claims honest', async ({ page }) => {
   await expect(detail).toContainText('no end-to-end encryption claim for calls');
 
   await map.getByRole('button', { name: /^OO/ }).click();
-  await expect(detail).toContainText('third-party cloud AI models today');
+  await expect(detail).toContainText('Sent to third-party models when OO answers');
 
   await map.getByRole('button', { name: /^Self-hosted/ }).click();
   await expect(detail).toContainText('Not available yet');

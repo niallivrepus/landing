@@ -13,6 +13,7 @@ export function JournalPage() {
   useEffect(() => {
     if (!news || !ref.current) return;
     const root = ref.current;
+    const cue = new Audio("/insight-media/night-eyes.mp3");
     const rows = Array.from(root.querySelectorAll("details"));
     const input = root.querySelector("input")!;
     const tabs = root.querySelectorAll<HTMLButtonElement>(".tools button");
@@ -26,6 +27,12 @@ export function JournalPage() {
     };
     const controller = new AbortController();
     const options = { signal: controller.signal };
+    cue.play().catch(() => {
+      if (!controller.signal.aborted) {
+        document.addEventListener("click", () => { void cue.play().catch(() => {}); },
+          { once: true, signal: controller.signal });
+      }
+    });
     input.addEventListener("input", filter, options);
     tabs.forEach(tab => tab.addEventListener("click", () => {
       tabs.forEach(b => b.setAttribute("aria-pressed", String(b === tab)));
@@ -50,7 +57,7 @@ export function JournalPage() {
       }, options);
     }
     if (location.hash === "#stories") root.querySelector("#stories")?.scrollIntoView();
-    return () => controller.abort();
+    return () => { controller.abort(); cue.pause(); };
   }, [news]);
   return <main ref={ref} dangerouslySetInnerHTML={{ __html: news ? newsHtml : eventsHtml }} />;
 }

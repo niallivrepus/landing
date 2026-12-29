@@ -77,6 +77,7 @@ export default defineConfig({
   /* Run the local Vite app before starting the tests. */
   webServer: {
     command: 'npm run preview:e2e',
+    env: { JOKUH_E2E_TOOLS: '1' },
     url: 'http://127.0.0.1:4173',
     reuseExistingServer: !process.env.CI,
     /* `preview:e2e` runs a full `build:landing` first; a cold CI runner needs more than the 60s default. */

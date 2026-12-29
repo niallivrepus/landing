@@ -496,6 +496,7 @@ function resolveSafePath(root: string, requestPath: string): string | null {
 export function createStaticMiddleware(options: {
   staticRoot: string;
   appOrigin: string;
+  previewTools?: boolean;
   /** `apex` (default): 308 www → apex. `www`: serve www (GoDaddy forwards apex → www). */
   canonicalHost?: "apex" | "www";
   /**
@@ -541,7 +542,8 @@ export function createStaticMiddleware(options: {
 
     // Hidden marketing pages (`src/config/hidden-routes.ts`) go home. 302, not 301, so a page can come back later
     // without browsers having cached the hop. Files such as `/shipped-feed.json` and `/rss.xml` never match.
-    if (isHiddenRoute(pathname)) {
+    const toolPreview = options.previewTools && (pathname === "/tools" || pathname.startsWith("/tools/"));
+    if (isHiddenRoute(pathname) && !toolPreview) {
       redirect(resNode, `/${url.search}`, 302);
       return;
     }

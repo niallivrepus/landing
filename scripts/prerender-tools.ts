@@ -12,6 +12,7 @@
  * manifest), `server/static-middleware.ts` (serves `<path>/index.html`), `package.json` `build:landing`.
  * Usage: `tsx scripts/prerender-tools.ts [distDir]` (default `dist`).
  */
+import { isHiddenRoute } from "../src/config/hidden-routes";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -160,6 +161,7 @@ const sitemapPath = join(dist, "sitemap.xml");
 if (existsSync(sitemapPath)) {
   let sitemap = readFileSync(sitemapPath, "utf8");
   const urls = [TOOLS_PATH, ...TOOL_PAGES.map((p) => toolPath(p.slug))]
+    .filter((p) => !isHiddenRoute(p))
     .map((p) => canonicalFor(p))
     .filter((loc) => !sitemap.includes(`<loc>${loc}</loc>`));
   if (urls.length) {

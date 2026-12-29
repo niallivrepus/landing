@@ -67,7 +67,7 @@ test('a suggestion chip opens a temporary OO chat that streams a reply', async (
   await page.getByRole('list', { name: 'Try asking' }).getByText('Is Jokuh private?', { exact: true }).click();
 
   await expect(page.getByText('Temporary chat · not saved')).toBeVisible();
-  await expect(page.getByText('Private by default.')).toBeVisible();
+  await expect(page.locator('span').filter({ hasText: /^Private by default\.$/ })).toBeVisible();
   expect(requests).toHaveLength(1);
   expect(requests[0]?.messages.at(-1)?.content).toBe('Is Jokuh private?');
 });
