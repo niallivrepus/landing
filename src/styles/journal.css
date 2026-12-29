@@ -45,3 +45,8 @@
 #news .journal-nav{display:flex;justify-content:space-between;padding:20px var(--pad);background:#060707}
 #news .event-hero{width:100%;height:36svh;object-fit:cover}
 #news .event-title{font:inherit;font-size:clamp(38px,6vw,90px);line-height:1.02;letter-spacing:-.055em;max-width:16em;margin:16px 0 42px}
+
+#news .journal-nav{position:relative;align-items:center;padding-block:12px;min-height:66px;background:black;font-size:15px}
+#news .journal-nav a:nth-child(2){position:absolute;left:50%;transform:translateX(-50%);display:flex}
+#news .journal-nav a:last-child{background:linear-gradient(#487e30,#225618);padding:10px 16px;box-shadow:inset 0 1px 3px #eaffd5b0,inset 0 -2px 4px #102408;border-radius:40px;color:white}
+#news .nc{height:calc(100svh - 66px)}

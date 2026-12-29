@@ -1,8 +1,9 @@
 // Static, reviewed HTML shared by the server and browser. Never interpolate request data.
 export const newsHtml = `<section id="news" aria-label="News and insights">
 <nav class="journal-nav">
-<a href="/">← Jokuh</a>
-<a href="/?get=1">Get Jokuh ↗</a>
+<a href="/">← Home</a>
+<a href="/" aria-label="Jokuh home"><img width="48" src="/insight-media/chrome.webp" alt=""></a>
+<a href="/?get=1">Get Jokuh ↓</a>
 </nav>
 <div class="nc">
 <picture>
@@ -106,8 +107,9 @@ export const newsHtml = `<section id="news" aria-label="News and insights">
 </section>`;
 export const eventsHtml = `<section id="news">
 <nav class="journal-nav">
-<a href="/">← Jokuh</a>
-<a href="/?get=1">Get Jokuh ↗</a>
+<a href="/">← Home</a>
+<a href="/" aria-label="Jokuh home"><img width="48" src="/insight-media/chrome.webp" alt=""></a>
+<a href="/?get=1">Get Jokuh ↓</a>
 </nav>
 <img class="event-hero" src="/insight-media/night.webp" alt="Green lights over a festival crowd">
 <div id="stories">
