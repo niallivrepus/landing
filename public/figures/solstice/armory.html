@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src 'self' file: data:; script-src 'unsafe-inline' 'self' file:; style-src 'unsafe-inline'">
+<title>Gotham · Armory</title>
+<style>
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow:hidden;background:#07070a;color:#f7faff;font:13px system-ui,sans-serif}
+main{position:absolute;inset:0;display:grid;place-items:center;isolation:isolate;background:#07070a;touch-action:none;cursor:grab}
+main:active{cursor:grabbing}
+canvas,img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#floor{position:absolute;left:50%;transform:translate(-50%,-50%);height:12%;pointer-events:none;
+ background:radial-gradient(ellipse,#02061099,transparent 70%);filter:blur(4px)}
+header,footer{position:absolute;left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+header{top:5px}footer{bottom:6px}
+#angle{padding-left:8px;font:600 11px ui-monospace,monospace;letter-spacing:.14em;color:#ffe1a8;text-shadow:0 1px 6px #000}
+#hint{color:#f1f5fbcc;letter-spacing:.02em;font-size:12px;text-shadow:0 1px 4px black}
+button{position:relative;display:grid;place-items:center;background:none;border:0;color:white;height:44px;width:44px;pointer-events:auto;cursor:pointer;touch-action:manipulation}
+button::before{content:"";position:absolute;inset:3px;border-radius:50%;background:#11192399;border:1px solid #cfe5ff40;box-shadow:inset 0 1px 1px #ffffff14,0 3px 8px #0002}
+button:active::before,button[aria-pressed=true]::before{background:#465367}
+svg{position:relative;width:20px;height:20px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid #ffe1a8;outline-offset:-3px}
+[aria-pressed=true] .plus,[hidden]{display:none}
+body:not(.live) #floor,body:not(.live) #prev,body:not(.live) #next{visibility:hidden}
+@media(max-height:260px){header{top:0}footer{bottom:0}button::before{inset:5px}}
+html.light body,html.light main{background:#faf7f1}
+html.light #angle,html.light #hint,html.light footer{color:#221a10;text-shadow:0 1px 4px #fff}
+html.light button::before{background:#17131bd1}
+html.tile header,html.tile footer{display:none}
+html.tile main{cursor:default;pointer-events:none}
+</style>
+<main tabindex="0" aria-label="Inspect model. Drag or use arrow keys to rotate. Double tap to zoom.">
+  <div id="floor"></div>
+  <img id="photo" alt="">
+  <canvas hidden></canvas>
+</main>
+<header><span id="angle"></span>
+<button id="zoom" aria-label="Double zoom" aria-pressed="false">
+<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg>
+</button></header>
+<footer>
+<button id="prev" aria-label="Rotate left"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+<span id="hint" role="status">Loading 3D…</span>
+<button id="next" aria-label="Rotate right"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+</footer>
+<script type="x-shader/x-vertex" id="bgvs">#version 300 es
+void main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.);}
+</script>
+<script type="x-shader/x-fragment" id="bgfs">#version 300 es
+precision highp float;
+uniform vec4 fx;
+out vec4 frag;
+// Same two frames and stagger as arcade/games/character/scene.js and Armory.metal.
+const int rows[14]=int[14](160,4321,6643,8191,3822,1092,0,160,224,496,4094,7671,6371,4161);
+void main(){
+  vec2 uv=gl_FragCoord.xy/abs(fx.zw);
+  uv.y=1.-uv.y;
+  vec2 cell=uv*vec2(8.,8.*abs(fx.w)/fx.z);
+  cell.x+=.5*mod(floor(cell.y),2.);
+  vec2 q=(uv-.5)*vec2(1.,.84);
+  float haze=max(0.,1.-2.45*dot(q,q));
+  vec3 sky=mix(vec3(.028,.028,.039),vec3(.16,.145,.19),haze*haze);
+  ivec2 px=ivec2(floor((fract(cell)-.5)*23.+vec2(6.5,3.5)));
+  if(px.x>=0&&px.x<13&&px.y>=0&&px.y<7){
+    float phase=fract(dot(floor(cell),vec2(.618,.373))+.084*fx.x);
+    float wink=smoothstep(.915,.96,phase)*(1.-smoothstep(.96,1.,phase));
+    int frame=wink>.32&&fract(fx.x*3.)>.5?7:0;
+    if((rows[frame+px.y]&(1<<px.x))!=0)sky+=vec3(.049,.047,.057)+vec3(.094,.16,.096)*wink;
+  }
+  if(fx.w<0.)sky=vec3(.988,.979,.953)-sky*.72;
+  frag=vec4(sky,1.);
+}
+</script>
+<script type="x-shader/x-vertex" id="vs">#version 300 es
+layout(location=0) in vec3 position;
+layout(location=1) in vec3 normal;
+layout(location=2) in vec2 uv;
+layout(location=3) in vec4 tangent;
+uniform mat3 turn;
+uniform vec4 fit;
+out vec3 pos, n, objectPoint;
+out vec4 t;
+out vec2 tex;
+void main(){
+  objectPoint=position;
+  pos=turn*position;
+  n=turn*normal;
+  t=vec4(turn*tangent.xyz,tangent.w);
+  tex=uv;
+  float w=1.-pos.z*.16;
+  gl_Position=vec4(pos.xy*fit.xy+fit.zw*w,-pos.z*.45,w);
+}
+</script>
+<script type="x-shader/x-fragment" id="fs">#version 300 es
+precision highp float;
+in vec3 pos, n, objectPoint;
+in vec4 t;
+in vec2 tex;
+out vec4 frag;
+// Genesis plate in the Revenant UV atlas. Slot zero is unnumbered, slot one engraves 0000.
+float genesisEngraving(vec2 uv, float slot) {
+    vec2 p = (uv.yx * 1024.0 - vec2(956.0, 214.5)) / vec2(2.4, 3.0);
+    if (slot < 1.0 || p.x < 0.0 || p.y < 0.0 || p.x >= 16.0 || p.y >= 5.0) return 1.0;
+    int x = int(p.x);
+    if (x % 4 == 3) return 1.0;
+    const int glyph[10] = int[10](31599, 29850, 29671, 31207, 18925, 31183, 31695, 9383, 31727, 31215);
+    int scale = x < 4 ? 1000 : x < 8 ? 100 : x < 12 ? 10 : 1;
+    int digit = (int(slot) - 1) / scale % 10;
+    int bit = int(p.y) * 3 + x % 4;
+    return ((glyph[digit] >> bit) & 1) == 1 ? 0.09 : 1.0;
+}
+// A repeating leather print in shoe space. Offset the two leg pairs through
+// the stride so each hoof folds under the body before extending again.
+float stitch(vec2 p, vec2 a, vec2 b){
+  vec2 v=b-a;
+  return length(p-a-v*clamp(dot(p-a,v)/dot(v,v),0.,1.));
+}
+float sleighDeer(vec2 q, float phase){
+  q.y-=.045*sin(phase);
+  float d=length(q*vec2(.44,1.))-.105;
+  d=min(d,stitch(q,vec2(-.19,.03),vec2(-.27,.12))-.032);
+  d=min(d,stitch(q,vec2(.14,.01),vec2(.23,.21))-.063);
+  d=min(d,stitch(q,vec2(.22,.22),vec2(.34,.195))-.046);
+  d=min(d,stitch(q,vec2(.22,.24),vec2(.09,.39))-.017);
+  d=min(d,stitch(q,vec2(.17,.305),vec2(.18,.42))-.014);
+  d=min(d,stitch(q,vec2(.22,.24),vec2(.275,.405))-.014);
+  d=min(d,stitch(q,vec2(.25,.32),vec2(.32,.365))-.013);
+  for(int leg=0;leg<4;leg++){
+    float side=leg<2?-1.:1.;
+    float beat=phase+float(leg%2)*.94+side*.48;
+    float stride=sin(beat);
+    vec2 hip=vec2(side*.15,-.035);
+    vec2 knee=hip+vec2(side*(.045+.106*stride),-.132+.039*stride);
+    vec2 hoof=knee+vec2(side*.123*stride-.048,-.122+.048*stride+.04*cos(beat));
+    d=min(d,stitch(q,hip,knee)-.032);
+    d=min(d,stitch(q,knee,hoof)-.019);
+  }
+  return 1.-smoothstep(-.012,.023,d);
+}
+vec3 winterPrint(vec3 p, vec3 dye, float seconds){
+  float along=(p.z-p.x)*.7071;
+  float height=p.y+.54-.18*smoothstep(.53,1.16,along);
+  float row=floor(height/.39);
+  float x=along/.49+row*.5-seconds*.5;
+  vec2 q=vec2(fract(x)-.5,fract(height/.39)-.5);
+  float phase=6.283185*seconds+row*.86;
+  float deer=sleighDeer(q*1.19,phase);
+  vec2 star=abs(q-vec2(-.345,.295));
+  float glint=1.-smoothstep(.072,.102,max(star.x,star.y)+2.7*min(star.x,star.y));
+  float shine=.5+.5*cos(6.283185*x+.5*phase);
+  vec2 flake=q-vec2(.37,-.26);
+  vec2 axis=abs(flake);
+  float arm=min(axis.x,abs(.5*axis.x-.866*axis.y));
+  float snow=(1.-smoothstep(.008,.021,arm))*(1.-smoothstep(.055,.089,length(flake)));
+  return dye*(1.-.61*deer)+vec3(.22,.115,.055)*snow+vec3(1.,.48,.075)*(glint*(.22+.48*shine)+deer*.052*shine*shine);
+}
+uniform float pulse[5];
+// Model-space pores stay attached as the shoe turns. Soften subpixel grain at distance.
+float hideNoise(vec2 p){
+  vec3 h=fract(p.xyx*vec3(.1031,.103,.0973));
+  h+=dot(h,h.yzx+33.33);
+  return fract((h.x+h.y)*h.z);
+}
+float pebbles(vec2 p){
+  vec2 grid=floor(p), q=fract(p);
+  float a=hideNoise(grid), b=hideNoise(grid+vec2(1.,0.));
+  float c=hideNoise(grid+vec2(0.,1.)), d=hideNoise(grid+vec2(1.));
+  vec2 f=q*q*(3.-2.*q);
+  return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);
+}
+vec3 threadSeam(vec3 hide, vec2 seam, vec3 yarn, float aa){
+  float y=abs(seam.y);
+  float x=abs(fract(seam.x*25.)-.5)*.04;
+  float ridge=1.-smoothstep(.003,.017,y);
+  float hole=length(vec2(.02-x,y));
+  float line=length(vec2(max(0.,x-.012),y));
+  float cord=1.-smoothstep(.002,.005+aa,line);
+  float twist=.83+.17*cos(seam.x*970.+seam.y*320.);
+  hide*=1.-.47*ridge-.42*(1.-smoothstep(.002,.008,hole));
+  return mix(hide,yarn*twist*(1.-.45*smoothstep(.0,.005,y)),cord*.94);
+}
+vec3 lampTint(int k){
+  if(k==0)return vec3(1.,.006048833,.009134059);
+  if(k==1)return vec3(1.,.43415364,.02518686);
+  if(k==2)return vec3(.005181517,1.,.19461783);
+  if(k==3)return vec3(.02842604,.41788507,1.);
+  return vec3(1.,.7605245,.3515326);
+}
+// UV repeats identify leather panels and the Wasp glass channels.
+vec3 garlandFinish(vec3 p,float u,vec3 lit,float seconds,vec3 n,vec3 viewDir){
+  vec3 refl=reflect(-viewDir,n);
+  float rim=pow(1.-clamp(dot(n,viewDir),0.,1.),3.);
+  float key=clamp(dot(n,normalize(vec3(-.55,.78,.65))),0.,1.);
+  float strip=1.-smoothstep(.025,.16,abs(refl.y-.54));
+  float box=pow(max(0.,dot(refl,normalize(vec3(-.65,.72,.55)))),36.);
+  float side=pow(max(0.,dot(refl,normalize(vec3(.85,.15,-.4)))),14.);
+  float along=(p.z-p.x)*.707107;
+  float across=(p.x+p.z)*.707107;
+  if(u>19.5){
+    int k=int(floor((u-20.)*.5+.1));
+    vec3 glass=lampTint(k)*pulse[k];
+    return glass*(.16+.84*pow(max(0.,dot(n,viewDir)),2.))+
+      vec3(.92,.98,1.)*(.28*rim+.6*strip+2.4*box+side);
+  }
+  if(u>15.5&&u<17.5){
+    float reflection=.21+.45*key+.35*rim+1.5*strip+2.5*box+side+.2*sin(refl.y*9.);
+    return vec3(1.,.52,.075)*reflection+vec3(1.,.85,.46)*box;
+  }
+  if(u>11.5&&u<13.5)return lit*vec3(.87,.82,.74);
+  if(u>1.5&&u<11.5){
+    float strand=p.y*8.+(p.x-p.z)*2.5;
+    int k=int(floor(strand)-5.*floor(floor(strand)/5.));
+    float core=1.-smoothstep(.025,.28,abs(fract(strand)-.5));
+    return lit*.2+lampTint(k)*(.09+.26*pulse[k]*core)+vec3(.15)*strip;
+  }
+  bool green=u>13.5;
+  float arc=atan(across,along+.035)*.396;
+  float run=green&&u<15.5?arc:along+.18*across;
+  vec2 uv=vec2(run,p.y+.49*across);
+  float aa=min(.005,fwidth(p.y)*.55);
+  float fade=1.-smoothstep(.002,.009,aa*2.);
+  // Embossed pores with a fine dark lip and a highlight on the opposite edge.
+  vec2 cell=uv*135.;
+  float grain=pebbles(cell)-.5;
+  vec2 local=cell+.38*vec2(grain,pebbles(cell.yx*.73));
+  local.x+=.5*floor(local.y);
+  vec2 pore=fract(local)-.5;
+  float depth=dot(pore,pore);
+  float lip=smoothstep(.058,.24,depth);
+  float micro=hideNoise(floor(uv*470.))-.5;
+  float grainLight=(grain*.26+micro*.14-.13*lip-.21*pore.y*(1.-lip))*fade;
+  vec3 dye=green?vec3(.006,.124,.039):vec3(.31,.004,.011);
+  float occlusion=clamp(.56+dot(lit,vec3(.9,1.4,.7)),.52,1.);
+  vec3 leather=dye*(.44+1.15*key+.23*n.y+grainLight)*occlusion;
+  float panel=smoothstep(.08,.31,abs(p.x+p.z));
+  if(!green)leather=mix(leather,winterPrint(p,leather,seconds),panel);
+  vec3 glint=green?vec3(.35,.88,.61):vec3(.83,.63,.55);
+  leather+=glint*(.09*rim+.08*box+.042*side+.011*key+grainLight*.042);
+  if(green)leather+=vec3(.08,.28,.14)*(.11*strip+.31*box+.42*side);
+  vec3 yarn=green?vec3(.084,.32,.16):vec3(.59,.074,.045);
+  if(u>17.5){
+    float track=p.y+.48*along+.17;
+    leather=threadSeam(leather,vec2(along,abs(track)-.109),yarn,aa);
+  }else if(green){
+    // Satin stitches below the three crosses, on the face of the tongue.
+    if(along>.082){
+      vec2 emblem=vec2(across,p.y-.625);
+      float wing=abs(emblem.x);
+      float crest=wing<.015?.014+smoothstep(.005,.014,wing)*.019:.009+.032*smoothstep(.019,.086,wing);
+      float scallop=wing<.04?-.043+.034*sin(wing*63.):-.024+.025*sin((wing-.04)*57.);
+      float edge=max(max(emblem.y-crest,scallop-emblem.y),wing-.125+(.044-emblem.y)*.72);
+      float silk=.77+.23*cos(wing*590.+emblem.y*170.);
+      leather=mix(leather,vec3(.93,.52,.10)*silk,1.-smoothstep(-.0008,.0018,edge));
+    }
+    leather=threadSeam(leather,vec2(arc,p.y-.95+.16*along*along),yarn,aa);
+  }else{
+    float welt=p.y+.418+.089*along;
+    leather=threadSeam(leather,vec2(along+.35*across,welt),yarn,aa);
+    leather=threadSeam(leather,vec2(along+.35*across,welt+.035),yarn,aa);
+    if(p.y>.36)leather=threadSeam(leather,vec2(along+.32*across,p.y-.56-.1*along),yarn,aa);
+  }
+  return max(leather,vec3(.0001));
+}
+uniform float genesisSlot, garlandTime;
+uniform sampler2D albedo, normalMap, orm;
+uniform vec3 tint;
+uniform float glow;
+uniform bool solstice, blackIce, basic;
+// Fracture field in model space so the ice stays fixed during inspection.
+vec3 blackIceFinish(vec3 p, vec3 lit){
+  vec2 q=vec2(p.x+.41*p.z+.36*p.y,p.y-.62*p.z-.21*p.x)*6.;
+  q+=.052*sin(q.yx*5.2)+.012*sin(q*24.);
+  vec2 cell=floor(q), uv=fract(q);
+  float nearest=10., second=10., facet=0.;
+  for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){
+    vec2 g=vec2(float(i),float(j));
+    vec3 h=fract((cell+g).xyx*vec3(.1031,.103,.0973));
+    h+=dot(h,h.yzx+33.33);
+    vec2 seed=fract((h.xx+h.yz)*h.zy);
+    vec2 d=g+.12+.76*seed-uv;
+    float r=dot(d,d);
+    second=min(second,max(nearest,r));
+    if(r<nearest){nearest=r;facet=seed.x;}
+  }
+  float split=second-nearest;
+  float ridge=1.-smoothstep(.0,.022+min(.14,fwidth(split)),split);
+  float frost=smoothstep(-.45,1.2,sin(q.x*1.65+q.y*.71)+.48*cos(q.y*2.1)+facet*.48);
+  float l=dot(lit,vec3(.24,.66,.10));
+  vec3 mineral=mix(vec3(.18,.26,.36),vec3(.16,1.32,2.55),frost*facet);
+  return l*mineral+.18*lit+vec3(.24,.81,1.)*(.012*frost+ridge*(.025+frost*frost*.83))*(.38+3.*l);
+}
+
+uniform bool solid;
+const float PI=3.14159265;
+// Same lighting as rackSurface in Armory.metal.
+float sat(float x){return clamp(x,0.,1.);}
+// One studio light: a GGX highlight that stays bright on bare steel and broad on rubber.
+vec3 rackLight(vec3 n,vec3 v,vec3 l,vec3 power,vec3 f0,vec3 diffuse,float a2){
+    float nl=sat(dot(n,l)),nv=max(dot(n,v),.06);
+    vec3 h=normalize(l+v);
+    float nh=sat(dot(n,h)),q=nh*nh*(a2-1.)+1.;
+    float gloss=a2/(3.14159*q*q)*.5/mix(2.*nl*nv,nl+nv,sqrt(a2));
+    vec3 f=f0+(1.-f0)*pow(1.-sat(dot(v,h)),5.);
+    return power*nl*(diffuse*(1.-f)+min(f*gloss,vec3(7.)));
+}
+// Soft box seen in a reflection. Edges sharpen on polish and melt on matte.
+float rackBox(vec3 r,vec3 facing,vec2 size,float rough){
+    vec3 x=normalize(cross(facing,vec3(0,1,0)));
+    vec2 st=abs(vec2(dot(r,x),dot(r,cross(x,facing))));
+    float blur=.03+rough*.62;
+    vec2 e=1.-smoothstep(size-blur*.5,size+blur,st);
+    return dot(r,facing)>0. ? e.x*e.y/(1.+3.2*rough*rough) : 0.;
+}
+vec3 rackStudio(vec3 r,float rough){
+    float up=r.y*.5+.5;
+    vec3 room=mix(vec3(.10,.105,.125),vec3(.52,.58,.70),smoothstep(.10-.2*rough,.95,up));
+    room+=vec3(2.9,2.62,2.34)*rackBox(r,vec3(-.4764,.6757,.5631),vec2(.62,.17),rough);
+    room+=vec3(1.25,1.9,2.9)*rackBox(r,vec3(.8140,.4368,-.3772),vec2(.16,.60),rough);
+    room+=vec3(.50,.58,.74)*rackBox(r,vec3(-.3154,-.6603,.6801),vec2(.80,.07),rough);
+    return room;
+}
+void main(){
+  vec3 V=normalize(vec3(0.,0.,6.25)-pos);
+  vec3 N=normalize(n);
+  vec3 base=solid?tint:texture(albedo,tex).rgb;
+  if(genesisSlot>0.) base *= genesisEngraving(tex,genesisSlot);
+  vec3 props=solid ? vec3(1.,glow == -5. ? .55 : .24,glow == -2. ? .78 : glow >= -3. ? .28 : 0.) : texture(orm,tex).rgb;
+  if(!solid && dot(t.xyz,t.xyz)>.01){
+    vec3 T=normalize(t.xyz-N*dot(t.xyz,N));
+    vec3 local=texture(normalMap,tex).xyz*2.-1.;
+    N=normalize(mat3(T,cross(N,T)*t.w,N)*local);
+  }
+  if(basic){
+    base=vec3(.245,.228,.20);
+    props=vec3(props.r,.85,0.);
+  }
+  // Turn the inside of cloth outward by its real facing. Mapped normals that lean past the
+  // silhouette bend back to it, since flipping them tears a seam through smooth corners.
+  vec3 facing=cross(dFdx(pos),dFdy(pos));
+  if(dot(facing,V)<0.)facing=-facing;
+  if(dot(n,facing)<0.)N=-N;
+  N=normalize(N-V*min(0.,dot(N,V)-.02));
+  // Normal detail finer than a pixel widens the highlight instead of sparkling.
+  vec3 nx=dFdx(N),ny=dFdy(N);
+  float metal=props.b,rough=clamp(props.g,.16,.95);
+  float a2=pow(rough,4.)+min(.25*(dot(nx,nx)+dot(ny,ny)),.12);
+  rough=pow(min(a2,.9),.25);
+  float ao=props.r,nv=sat(dot(N,V));
+  vec3 f0=mix(vec3(.042),max(base,vec3(.085,.088,.095)),metal),diffuse=base*(1.-metal);
+  vec3 c=rackLight(N,V,normalize(vec3(-.55,.78,.65)),vec3(2.5,2.28,2.03),f0,diffuse,a2)
+    +rackLight(N,V,normalize(vec3(.82,.44,-.38)),vec3(1.7,2.4,3.4),f0,diffuse,a2)
+    +rackLight(N,V,normalize(vec3(.38,-.38,.95)),vec3(.62,.71,.88),f0,diffuse,a2);
+  // Split-sum reflection fit, dimmed in crevices the soft boxes cannot reach.
+  vec4 fit=rough*vec4(-1.,-.0275,-.572,.022)+vec4(1.,.0425,1.04,-.04);
+  float edge=min(fit.x*fit.x,exp2(-9.28*nv))*fit.x+fit.y;
+  vec2 ab=vec2(-1.04,1.04)*edge+fit.zw;
+  float hollow=sat(pow(nv+ao,exp2(-16.*rough-1.))-1.+ao);
+  vec3 sky=mix(vec3(.17,.165,.18),vec3(.52,.57,.66),N.y*.5+.5);
+  c=c*mix(.45,1.,ao)+diffuse*sky*ao+rackStudio(reflect(-V,N),rough)*(f0*ab.x+ab.y)*hollow;
+  if(solstice&&glow>0.)c=base*glow;
+  else c*=solstice ? .58 : basic ? .74 : blackIce ? 1.9 : 1.35;
+  if(garlandTime>=0.)c=garlandFinish(objectPoint,tex.x,c,garlandTime,N,V);
+  if(blackIce)c=blackIceFinish(objectPoint,c);
+  c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);
+  frag=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);
+}
+</script>
+<script type="x-shader/x-vertex" id="mistvs">#version 300 es
+uniform mat3 turn;
+uniform vec4 fit;
+uniform float seconds;
+uniform bool shoeSteam;
+uniform vec3 muzzle;
+uniform vec3 rounds[7];
+out float ember;
+out vec2 offset;
+out vec2 ageAlpha;
+void main(){
+    uint index=uint(gl_InstanceID), corner=uint(gl_VertexID);
+    float i=float(index%64u+60u);
+    float side=index<64u ? -1. : 1.;
+    float t=fract(i*.618034+mod(seconds,12.)/3.);
+    float x=-8.6+20.5*fract(.381*i*i+.61*i)+sin(6.*t+i)*1.22;
+    vec3 mid=vec3(x,9.7+6.1*t,side*1.72);
+    float curl=.86*sin(5.*t+i), seed=fract(.75488*i);
+    if (i>=114.) mid=vec3(-2.+4.*seed+curl,-17.+11.*t,side*1.88);
+    else if (i>=104.) mid=vec3(-2.+3.*seed+curl,-6.+9.*t,side*2.);
+    else if (i>=94.) mid=vec3(2.+4.*seed+curl,-.6+5.*t,side*2.);
+    else if (i>=84.) mid=vec3(14.+5.*seed+curl,7.6+5.*t,side*1.22);
+    vec2 uv=vec2((corner&1u)!=0u ? 1. : -1.,(corner&2u)!=0u ? 1. : -1.);
+    vec2 extent=uv*vec2(1.,1.27)*(1.7*(.85+1.75*t));
+    mid.xy+=vec2(extent.x+.39*sin(i+t*4.)*extent.y+.4*side,extent.y);
+    vec3 point=(mid+vec3(-3.265,3.020,0.))* (2./32.422);
+    float alpha=sin(3.14159265*t)*(i<84. ? .135 : (i>=94. && i<114. ? .15 : .22));
+
+    if(shoeSteam){
+        // Three rings follow the collar, upper and outsole in model space.
+        float ring=float(index);
+        float a=ring*2.4;
+        float radius=ring<24.?.23:ring<48.?.54:1.;
+        vec2 drift=vec2(cos(a),sin(a))*radius;
+        vec2 puff=uv*(.095+.22*t);
+        float h=ring<24.?.75:ring<48.?.12:-.67;
+        point=vec3(.08+.83*drift.x+.37*drift.y+.1*sin(5.*t+i)+puff.x,
+                   h+.77*t+puff.y,-.1-.92*drift.x+.37*drift.y);
+        alpha=(ring<24.?.31:.24)*sin(3.141593*t);
+        // Keep the collar plume. Fade the lower wisps out before the heel.
+        if(ring>=24.) alpha*=1.-smoothstep(.04,.30,drift.x);
+    }
+    // Only active shots add instances. Each carries six wisps and up to eleven embers.
+    ember=0.;
+    if(index>=128u){
+      vec3 shot=rounds[(index-128u)/17u];
+      float j=float((index-128u)%17u);
+      if(j<6.){
+        t=clamp(shot.x/.53-j*.044,0.,1.);
+        vec3 trail=vec3((.08+.018*j)*sqrt(t),.085*t*t+.022*sin(j*4.+t*5.)*t,.025*cos(j*2.)*t);
+        point=muzzle+trail;
+        point.xy+=uv*(.032+.098*t);
+        alpha=.28*sin(3.14159*t)*(1.-t);
+      }else{
+        j-=6.;
+        bool icy=j==0.&&mod(shot.y,3.)==0.;
+        float life=max(0.,1.-shot.x/(icy?.45:.27));
+        if(shot.z==0.&&j>=5.)life=0.;
+        float n=j+shot.y*13.;
+        vec3 v=vec3(.32+.17*sin(n*13.),.22+.41*cos(n*4.),.31*sin(n*9.));
+        point=muzzle+v*shot.x-vec3(0.,1.1*shot.x*shot.x,0.);
+        point.xy+=uv*vec2(.016,.009)*life;
+        alpha=.92*life;
+        ember=icy?2.:1.;
+      }
+    }
+    vec3 p=turn*point;
+    float w=1.-p.z*.16;
+    gl_Position=vec4(p.xy*fit.xy+fit.zw*w,-p.z*.45,w);
+    offset=uv;
+    ageAlpha=vec2(t,alpha);
+}
+</script>
+<script type="x-shader/x-fragment" id="mistfs">#version 300 es
+precision highp float;
+in vec2 offset;
+in vec2 ageAlpha;
+in float ember;
+out vec4 frag;
+// Compact procedural opacity in place of the Unreal Niagara flipbook.
+// Differential drift curls the edges as each wisp expands.
+float rackWisp(vec2 uv, float age) {
+    float falloff=max(0.,1.-dot(uv,uv));
+    vec2 q=uv*4.-vec2(1.,4.)*age;
+    q+=.8*sin(q.yx*1.56+age*3.1);
+    float ridge=sin(q.x+.6*sin(q.y*2.))+cos(q.y+q.x*.71)+.35*sin(4.*q.y+3.*q.x);
+    return falloff*falloff*(.06+.63*smoothstep(-1.15,.85,ridge));
+}
+
+void main(){
+    if(ember>0.)frag=vec4(ember>1.?vec3(.55,.92,1.):vec3(1.,.66,.12),ageAlpha.y*max(0.,1.-dot(offset,offset)));
+    else frag=vec4(.71,.87,1.,ageAlpha.y*rackWisp(offset,ageAlpha.x));
+}
+</script>
+<script type="x-shader/x-vertex" id="jetvs">#version 300 es
+uniform mat3 turn;
+uniform vec4 fit;
+uniform vec3 muzzle;
+uniform vec3 burst;
+out vec4 flame;
+float noise1D(float n){return fract(sin(n*23.124)*4387.71);}
+void main(){
+  // GothamSolsticeBurst.inl: two perpendicular planes, two strips per feathered ribbon.
+  int plane=(gl_InstanceID/2)%2, jet=gl_InstanceID/4;
+  jet=(jet+2)%11; // Halo and rays first, then the central flame and white core.
+  vec3 axis=vec3(1,0,0), side=plane==0?vec3(0,1,0):vec3(0,0,1);
+  float flash=burst.x;
+  bool finale=burst.z>0.;
+  vec3 hue=finale?vec3(1.,.48,.048):mod(burst.y,2.)>.5?vec3(.01,.96,.56):vec3(1.,.009,.025);
+  vec3 hot=vec3(1.,.99,.88);
+  float scale=(2./32.422)*flash*(finale?1.14:1.);
+  float u=float(gl_VertexID/2)*.25;
+  float across=(gl_VertexID%2==0?0.:1.)*(gl_InstanceID%2==0?-1.:1.);
+  float width=3.8,alpha=.84;
+  vec3 root=vec3(0.),dir=axis*14.;
+  if(jet==1){
+    width=1.8;dir=axis*4.86;hue=hot;alpha=2.6;
+  }else if(jet==2){
+    root=axis*(-4.4);dir=axis*14.;width=6.;alpha=.23;
+  }else if(jet>=3){
+    float i=float(jet-3),seed=burst.y*16.+float(plane)*8.+i+912.;
+    float a=i*.785398+(noise1D(seed)-.5)*.32;
+    vec3 ray=axis*cos(a)+side*sin(a);
+    root=axis*2.6;
+    dir=finale?ray*(mod(i,2.)>.5?7.:11.):axis*(4.+8.*noise1D(seed+61.))+side*(12.*noise1D(seed+97.)-6.);
+    side=-axis*sin(a)+side*cos(a);
+    width=1.15;alpha=.48;
+  }
+  float taper=jet==2?sqrt(max(0.,1.-pow(abs(2.*u-1.),2.))):(1.-u)*(u==0.?.38:1.);
+  if(jet==1)taper=sqrt(max(0.,1.-u*u))*(u==0.?.45:1.);
+  vec3 p=turn*(muzzle+(root+dir*u+side*width*taper*across)*scale);
+  float w=1.-p.z*.16;
+  gl_Position=vec4(p.xy*fit.xy+fit.zw*w,-p.z*.45,w);
+  flame=vec4(mix(hot,hue,min(1.,4.*u+.52)),flash*alpha*(1.-abs(across))*(jet==2?4.*u*(1.-u):1.-u*u));
+}
+</script>
+<script type="x-shader/x-fragment" id="jetfs">#version 300 es
+precision highp float;
+in vec4 flame;
+out vec4 frag;
+void main(){frag=vec4(flame.rgb,min(1.,flame.a));}
+</script>
+<script type="x-shader/x-vertex" id="lampvs">#version 300 es
+layout(location=0) in vec4 centerRadius;
+layout(location=1) in vec4 colorChannel;
+uniform mat3 turn;
+uniform vec4 fit;
+uniform float chase[5];
+out vec2 offset;
+out vec3 color;
+void main(){
+  vec3 p=turn*centerRadius.xyz;
+  offset=vec2((gl_VertexID&1)!=0?1.:-1.,(gl_VertexID&2)!=0?1.:-1.);
+  p.xy+=offset*centerRadius.w*5.8;
+  p.z+=centerRadius.w*1.14;
+  float w=1.-p.z*.16;
+  gl_Position=vec4(p.xy*fit.xy+fit.zw*w,-p.z*.45,w);
+  color=pow(colorChannel.rgb,vec3(.67))*(chase[int(colorChannel.w)]/18.42);
+}
+</script>
+<script type="x-shader/x-fragment" id="lampfs">#version 300 es
+precision highp float;
+in vec2 offset;
+in vec3 color;
+out vec4 frag;
+void main(){
+  float r2=dot(offset,offset);
+  float spill=.80*exp(-24.*r2)+.42*exp(-5.6*r2);
+  frag=vec4((color+.28*max(color.r,max(color.g,color.b))*exp(-35.*r2))*spill,0.);
+}
+</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const params=new URLSearchParams(location.search),item=params.get('item')
+const iceModels=new Map([['black-ice','wasp'],['frost-headphones','headphones'],['frost-duffel','duffel']])
+const holiday=item==='midnight-frost'
+const giftStage=holiday&&params.get('gift')==='1'
+if(giftStage){document.documentElement.style.colorScheme='dark';document.body.style.background='transparent';document.querySelector('main').style.background='transparent'}
+const sourceItem=holiday||item==='basic'?'switchbacks':iceModels.get(item)??item
+const festive=item==='solstice',tile=params.get('tile')==='1'||(festive&&params.get('idle')==='1')
+const reduced=()=>params.get('reduce')==='1'||reduce.matches
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+if(tile)document.documentElement.className='tile'
+const names={basic:'Basic sneakers','black-ice':'Wasp · Black Ice','midnight-frost':'Revenant · Solstice','frost-headphones':'Frost Headphones','frost-duffel':'Frost Duffel',
+  ar15:'AR-15',shroud:'AR-15 · Shroud',riptide:'Riptide',wasp:'Wasp',drako:'Drako',fang:'Fang',echo:'Echo',solstice:'Wasp · Solstice',
+  frag:'Frag grenade',binoculars:'Binoculars',camera:'Camera',flashlight:'Flashlight','sport-shorts':'Sport shorts','knee-tights':'Knee tights','full-tights':'Full tights',
+  shirt:'T-shirt',shorts:'Shorts',duffel:'Duffel',headphones:'Studio Headphones',
+  switchbacks:'Revenant 01',sapphire:'Revenant Midnight',genesis:'Revenant Genesis'}
+if(!Object.prototype.hasOwnProperty.call(names,item))throw Error('Unknown catalog item')
+const main=document.querySelector('main'),canvas=document.querySelector('canvas'),photo=$('photo')
+// Embedded Closet detail already carries this credit next to the frame.
+if((sourceItem==='headphones'||item==='camera') && window.parent===window){
+  const credit=document.createElement('small')
+  credit.textContent=item==='camera'?'Camera by Gerardo Justel · CC BY 4.0 · adapted':'Studio Headphones by crow · CC BY 4.0 · adapted'
+  const info=document.createElement('div'),hint=$('hint')
+  info.style.cssText='display:grid;max-width:62%;text-align:center;text-shadow:0 1px 4px black'
+  hint.replaceWith(info)
+  info.append(hint,credit)
+}
+photo.alt=names[item]
+const palette=matchMedia('(prefers-color-scheme: light)')
+const theme=params.get('theme')
+let lightMode=false
+function updateTheme(){
+  lightMode=theme==='light'||(theme!=='dark'&&palette.matches)
+  document.documentElement.classList.toggle('light',lightMode)
+  photo.src=item+(lightMode?'-light':'')+'.jpg'
+  invalidate()
+}
+palette.addEventListener('change',updateTheme)
+const PI=Math.PI
+let yaw=giftStage?Math.PI-.80:-.16,pitch=giftStage ? .02 : .085,focusX=0,focusY=0,zoomed=false,live=false,raf=0,drag=null,tap=null
+let lacePulse,garlandTime,gl,program,turn,fit,tint,glow,solid,backdrop,fx,bloom
+let visible=false,elapsed=0,last=0,timer=0
+const muzzle=[1,.68136,0]
+let flashStart=null,shotStart=null,shotTimer=0,volley=0,finale=false,context,clip,loading
+const trail=[],rounds=new Float32Array(21)
+function canFire(){return festive&&!tile&&live&&!reduced()}
+function soundEnabled(){
+  if(params.has('sound'))return params.get('sound')==='1'
+  try{return (localStorage.getItem('jokuh-app-ux-sounds')??localStorage.getItem('minimal-app-ux-sounds'))!=='0'}
+  catch{return false}
+}
+let sleepTimer=0
+function restSound(){
+  clearTimeout(sleepTimer)
+  sleepTimer=setTimeout(()=>context?.suspend().catch(()=>{}),2500)
+}
+function silence(){
+  clearTimeout(sleepTimer)
+  loading?.abort()
+  loading=clip=null
+  context?.close().catch(()=>{})
+  context=null
+}
+function primeSound(){
+  if(!canFire()||!visible||document.hidden||!soundEnabled())return
+  try{
+    const audio=context??=new AudioContext()
+    restSound()
+    if(audio.state==='suspended')audio.resume().catch(()=>{})
+    if(clip||loading)return
+    const task=loading=new AbortController()
+    fetch('solstice-shot.wav',{signal:task.signal}).then(r=>r.arrayBuffer()).then(bytes=>audio.decodeAudioData(bytes))
+      .then(buffer=>{
+        if(context!==audio)return
+        clip=buffer
+        if(shotStart!==null&&performance.now()-shotStart<150)playRound()
+      }).catch(()=>{}).finally(()=>{if(loading===task)loading=null})
+  }catch{}
+}
+function fire(last=false){
+  if(!canFire()||!visible||document.hidden)return
+  flashStart=null
+  shotStart=performance.now()
+  finale=last
+  trail.push({time:shotStart,index:++volley,last})
+  if(trail.length>7)trail.shift()
+  playRound()
+  invalidate()
+}
+function playRound(){
+  if(clip&&context&&canFire()&&visible&&!document.hidden&&soundEnabled()){
+    const source=context.createBufferSource(),gain=context.createGain()
+    gain.gain.value=.32
+    source.buffer=clip
+    source.connect(gain).connect(context.destination)
+    source.start()
+    restSound()
+  }
+
+}
+function hold(){
+  if(!drag||drag.dist>=7||!canFire()||!visible||document.hidden)return
+  const elapsed=performance.now()-drag.start
+  drag.held=true
+  if(elapsed>=2250)return
+  const last=elapsed>=2150
+  fire(last)
+  if(!last)shotTimer=setTimeout(hold,100)
+}
+function resetShot(){
+  clearTimeout(shotTimer)
+  if(context)silence()
+  trail.length=0
+  shotStart=null
+  drag=null
+  tap=null
+  if(live&&festive){
+    $('hint').textContent=canFire()?'Tap or hold to fire · Drag to rotate':'Drag to rotate'
+    main.setAttribute('aria-label','Inspect model. Drag or use arrow keys to rotate. Double tap or Enter to zoom.'+(canFire()?' Tap or press Space to fire. Hold for a two-second burst.':''))
+  }
+  invalidate()
+}
+const parts=[],limits=[0,0,0]
+const equipped=new Set()
+const slots=[['dot','holo','scope'],['quiet','port','flare'],['vertical','angled'],['beam'],['plate'],['pad'],['bat','coin'],['tape']]
+// Store early selections even while the model script or textures are loading.
+// Native Studio and same-origin web callers can only select predefined draw calls.
+window.studioParts=ids=>{
+  if(!Array.isArray(ids)||ids.length>slots.length)return
+  equipped.clear()
+  for(const group of slots){
+    const id=group.find(key=>ids.includes(key))
+    if(id)equipped.add(id)
+  }
+  if(live)invalidate()
+}
+window.addEventListener('message',e=>{
+  if(e.source===window.parent && e.origin===location.origin && e.origin!=='null' && e.data?.type==='studio-parts')window.studioParts(e.data.ids)
+})
+updateTheme()
+function fallback(){
+  live=false
+  resetShot()
+  document.body.className=''
+  canvas.hidden=true
+  photo.hidden=false
+  $('hint').textContent=photo.complete&&!photo.naturalWidth?'Preview unavailable':'Image preview'
+  $('angle').textContent=''
+  photo.style.transform=zoomed?'scale(2)':''
+}
+function bytes(s){
+  if(Uint8Array.fromBase64)return Uint8Array.fromBase64(s)
+  const raw=atob(s),out=new Uint8Array(raw.length)
+  for(let i=0;i<out.length;i++)out[i]=raw.charCodeAt(i)
+  return out
+}
+function compile(type,source,target=program){
+  const shader=gl.createShader(type)
+  gl.shaderSource(shader,source)
+  gl.compileShader(shader)
+  if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader))
+  gl.attachShader(target,shader)
+  gl.deleteShader(shader)
+}
+async function texture(data,slot){
+  const map=gl.createTexture()
+  const format=slot===0?gl.SRGB8_ALPHA8:gl.RGBA8
+  const image=data?await createImageBitmap(new Blob([bytes(data)],{type:'image/webp'}),
+    {colorSpaceConversion:'none',premultiplyAlpha:'none'}):null
+  gl.bindTexture(gl.TEXTURE_2D,map)
+  if(image){
+    try{gl.texImage2D(gl.TEXTURE_2D,0,format,gl.RGBA,gl.UNSIGNED_BYTE,image)}
+    finally{image.close()}
+  }else{
+    const pixel=[[255,255,255,255],[128,128,255,255],[255,126,0,255]][slot]
+    gl.texImage2D(gl.TEXTURE_2D,0,format,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(pixel))
+  }
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT)
+  gl.generateMipmap(gl.TEXTURE_2D)
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
+  return map
+}
+// Parity with FGothamSolstice::Tick. Both banks share five lamp materials.
+function lampChase(seconds,values){
+  const phase=seconds%2.4
+  for(let i=0;i<5;i++){
+    const wave=.5+.5*Math.cos(2*Math.PI*(phase/1.2-i*.2))
+    values[i]=.42+18*wave*wave*wave
+  }
+}
+// The bulb meshes are contiguous triangle lists, separated by more than
+// 0.05 model units. Compute anchors only once, from their actual geometry.
+function extractLamps(vertices,color,channel,out){
+  let count=0,x=0,y=0,z=0
+  for(let i=0;i<=vertices.length;i+=12){
+    const end=i===vertices.length
+    if(count&&(end||(vertices[i]-vertices[i-12])**2+(vertices[i+1]-vertices[i-11])**2+(vertices[i+2]-vertices[i-10])**2>.0025)){
+      if(count!==144&&count!==300)throw Error('Invalid bulb')
+      out.push(x/count,y/count,z/count,count===300 ? .022 : .017,...color,channel)
+      count=x=y=z=0
+    }
+    if(!end){x+=vertices[i];y+=vertices[i+1];z+=vertices[i+2];count++}
+  }
+}
+function jetPipeline(){
+  const source=gl.createProgram()
+  compile(gl.VERTEX_SHADER,$('jetvs').textContent,source)
+  compile(gl.FRAGMENT_SHADER,$('jetfs').textContent,source)
+  gl.linkProgram(source)
+  if(!gl.getProgramParameter(source,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(source))
+  const loc=name=>gl.getUniformLocation(source,name)
+  return {source,turn:loc('turn'),fit:loc('fit'),muzzle:loc('muzzle'),burst:loc('burst')}
+}
+function lampPipeline(anchors){
+  const source=gl.createProgram()
+  compile(gl.VERTEX_SHADER,$('lampvs').textContent,source)
+  compile(gl.FRAGMENT_SHADER,$('lampfs').textContent,source)
+  gl.linkProgram(source)
+  if(!gl.getProgramParameter(source,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(source))
+  const vao=gl.createVertexArray()
+  gl.bindVertexArray(vao)
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(anchors),gl.STATIC_DRAW)
+  for(let i=0;i<2;i++){
+    gl.enableVertexAttribArray(i)
+    gl.vertexAttribPointer(i,4,gl.FLOAT,false,32,i*16)
+    gl.vertexAttribDivisor(i,1)
+  }
+  return {...mistPipeline(),source,vao,count:anchors.length/8,values:new Float32Array(5),
+    turn:gl.getUniformLocation(source,'turn'),fit:gl.getUniformLocation(source,'fit'),
+    chase:gl.getUniformLocation(source,'chase[0]')}
+}
+function mistPipeline(){
+  const mist=gl.createProgram()
+  compile(gl.VERTEX_SHADER,$('mistvs').textContent,mist)
+  compile(gl.FRAGMENT_SHADER,$('mistfs').textContent,mist)
+  gl.linkProgram(mist)
+  if(!gl.getProgramParameter(mist,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(mist))
+  return {mist,mistTurn:gl.getUniformLocation(mist,'turn'),mistFit:gl.getUniformLocation(mist,'fit'),
+    muzzle:gl.getUniformLocation(mist,'muzzle'),rounds:gl.getUniformLocation(mist,'rounds[0]'),seconds:gl.getUniformLocation(mist,'seconds'),shoeSteam:gl.getUniformLocation(mist,'shoeSteam')}
+}
+async function setup(){
+  program=gl.createProgram()
+  compile(gl.VERTEX_SHADER,$('bgvs').textContent)
+  compile(gl.FRAGMENT_SHADER,$('bgfs').textContent)
+  gl.linkProgram(program)
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+  backdrop=program
+  fx=gl.getUniformLocation(backdrop,'fx')
+  program=gl.createProgram()
+  compile(gl.VERTEX_SHADER,$('vs').textContent)
+  compile(gl.FRAGMENT_SHADER,$('fs').textContent)
+  gl.linkProgram(program)
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+  gl.useProgram(program)
+  const uniform=name=>gl.getUniformLocation(program,name)
+  lacePulse=uniform('pulse[0]')
+  garlandTime=uniform('garlandTime')
+  gl.uniform1f(garlandTime,-1)
+  const edition=params.get('edition')
+  const numbered=item==='genesis' && /^[0-9]{1,4}$/.test(edition||'') && Number(edition)<=1012
+  gl.uniform1f(uniform('genesisSlot'),numbered ? Number(edition)+1 : 0)
+  gl.uniform1i(uniform('basic'),Number(item==='basic'))
+  gl.uniform1i(uniform('blackIce'),Number(iceModels.has(item)))
+  gl.uniform1i(uniform('solstice'),Number(festive))
+  turn=uniform('turn');fit=uniform('fit');tint=uniform('tint');glow=uniform('glow');solid=uniform('solid')
+  ;['albedo','normalMap','orm'].forEach((name,i)=>gl.uniform1i(uniform(name),i))
+  const models=window.studioModel
+  window.studioModel=null
+  if(!models?.length)throw Error('Empty model')
+  const maps=new Map()
+  function get(data,i){
+    const key=data||i
+    if(!maps.has(key))maps.set(key,texture(data,i))
+    return maps.get(key)
+  }
+  const anchors=[]
+  let channel=0,finish=0
+  for(const mesh of models){
+    let vertices=new Float32Array(bytes(mesh.vertices).buffer),indices=new Uint32Array(bytes(mesh.indices).buffer)
+    if(holiday){
+      const tags=bytes(mesh.garland)
+      if(tags.length*12!==vertices.length)throw Error('Invalid lace layout')
+      for(let i=0;i<tags.length;i++)vertices[i*12+6]+=tags[i]*2
+      // Replace the bead triangles only for this finish. Keep the shared shoe mesh intact.
+      const glass=mesh.garlandGlass[0]
+      const points=new Float32Array(bytes(glass.points).buffer),faces=new Uint32Array(bytes(glass.faces).buffer)
+      const combined=new Float32Array(vertices.length+points.length)
+      combined.set(vertices)
+      combined.set(points,vertices.length)
+      const joined=new Uint32Array(indices.length+faces.length)
+      let write=0
+      for(const i of indices)if(tags[i]<2||tags[i]>5)joined[write++]=i
+      for(const i of faces)joined[write++]=tags.length+i
+      vertices=combined
+      indices=joined.subarray(0,write)
+      for(const light of mesh.garlandLights)anchors.push(...light.center,light.radius,...light.tint,light.channel)
+    }
+    if(!vertices.length||vertices.length%12||!indices.length||indices.length%3)throw Error('Invalid layout')
+    const bounds=mesh.attachment?[0,0,0]:limits
+    for(let i=0;i<vertices.length;i+=12){
+      for(let j=0;j<3;j++)bounds[j]=Math.max(bounds[j],Math.abs(vertices[i+j]))
+    }
+    const vao=gl.createVertexArray()
+    gl.bindVertexArray(vao)
+    function upload(target,data){
+      const buffer=gl.createBuffer()
+      gl.bindBuffer(target,buffer)
+      gl.bufferData(target,data,gl.STATIC_DRAW)
+    }
+    upload(gl.ARRAY_BUFFER,vertices)
+    upload(gl.ELEMENT_ARRAY_BUFFER,indices)
+    ;[3,3,2,4].forEach((size,i)=>{
+      gl.enableVertexAttribArray(i)
+      gl.vertexAttribPointer(i,size,gl.FLOAT,false,48,[0,12,24,32][i])
+    })
+    const textures=await Promise.all([get(mesh.albedo,0),get(mesh.normal,1),get(mesh.orm,2)])
+    const lamp=mesh.glow===1
+    if(lamp)extractLamps(vertices,mesh.tint,channel,anchors)
+    parts.push({vao,bounds,attachment:mesh.attachment,count:indices.length,textures,color:mesh.tint,
+      channel:lamp?channel++:-1,material:mesh.tint&&!lamp?-(++finish):0})
+  }
+  if(festive){
+    if(channel!==5||anchors.length!==76*8)throw Error('Invalid Solstice lamps')
+    bloom=lampPipeline(anchors)
+    if(!tile)bloom.jet=jetPipeline()
+  }else if(holiday)bloom=lampPipeline(anchors)
+  if(gl.getError()!==gl.NO_ERROR||gl.isContextLost())throw Error('Model upload failed')
+  gl.enable(gl.DEPTH_TEST)
+  live=true
+  document.body.className='live'
+  $('hint').textContent='Drag to rotate'
+  resetShot()
+}
+function render(now){
+  raf=0
+  if(!live||!visible||document.hidden||!innerWidth||!innerHeight)return
+  const moving=(festive||holiday||(tile&&elapsed<1.2))&&!reduced()
+  if(shotStart!==null&&(!moving||now-shotStart>=680))shotStart=null
+  const age=shotStart===null?null:Math.max(0,now-shotStart)
+  if(moving)elapsed+=last?Math.min(.15,(now-last)/1000):0
+  last=now
+  const clock=reduced()?0:elapsed
+  const dpr=Math.min(2,devicePixelRatio||1,(tile?440:1280)/Math.max(innerWidth,innerHeight))
+  const w=Math.round(innerWidth*dpr),h=Math.round(innerHeight*dpr)
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  gl.viewport(0,0,w,h)
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+  gl.disable(gl.DEPTH_TEST)
+  gl.bindVertexArray(null)
+  gl.useProgram(backdrop)
+  gl.uniform4f(fx,0,0,w,lightMode?-h:h)
+  if(!giftStage)gl.drawArrays(gl.TRIANGLES,0,3)
+  gl.enable(gl.DEPTH_TEST)
+  gl.useProgram(program)
+  if(holiday)gl.uniform1f(garlandTime,clock)
+  if(bloom)lampChase(clock,bloom.values)
+  if(holiday)gl.uniform1fv(lacePulse,bloom.values)
+  const angle=yaw+(tile && !festive ? .65*Math.pow(Math.max(0,1-clock/1.2),3):0)
+  const a=Math.cos(angle),b=Math.sin(angle),c=Math.cos(pitch),d=Math.sin(pitch)
+  const rotation=[a,b*d,-b*c, 0,c,d, b,-a*d,a*c]
+  gl.uniformMatrix3fv(turn,false,rotation)
+  // Bound the projected corners at any pitch. Leave a clear strip for controls.
+  let rx=0,ry=0
+  const box=limits.slice()
+  for(const draw of parts)if(draw.attachment&&equipped.has(draw.attachment)){
+    for(let i=0;i<3;i++)box[i]=Math.max(box[i],draw.bounds[i])
+  }
+  for(const x of [-box[0],box[0]])for(const y of [-box[1],box[1]])for(const z of [-box[2],box[2]]){
+    const depth=1-(-b*c*x+d*y+a*c*z)*.16
+    rx=Math.max(rx,Math.abs(a*x+b*z)/depth)
+    ry=Math.max(ry,Math.abs(b*d*x+c*y-a*d*z)/depth)
+  }
+  const padding=tile ? .10 : Math.min(.32,92/innerHeight)
+  // Reserve room for the full 14 cm jet only in Solstice detail. Follow the barrel as it turns.
+  const detail=festive&&!tile
+  const scale=Math.min(detail ? .82*w/1.3 : .88*w/Math.max(1,rx),(.98-padding)*h/ry)*(zoomed?2:1)
+  const cameraX=focusX-(detail ? .42*a*scale/w : 0)
+  gl.uniform4f(fit,scale/w,scale/h,cameraX,.025+focusY)
+  for(const part of parts){
+    if(part.attachment&&!equipped.has(part.attachment))continue
+    gl.bindVertexArray(part.vao)
+    gl.uniform1i(solid,part.color?1:0)
+    gl.uniform3fv(tint,part.color||[1,1,1])
+    gl.uniform1f(glow,part.channel>=0?bloom.values[part.channel]:part.material)
+    part.textures.forEach((map,i)=>{
+      gl.activeTexture(gl.TEXTURE0+i)
+      gl.bindTexture(gl.TEXTURE_2D,map)
+    })
+    gl.drawElements(gl.TRIANGLES,part.count,gl.UNSIGNED_INT,0)
+  }
+  if(bloom){
+    gl.depthMask(false)
+    gl.enable(gl.BLEND)
+    gl.useProgram(bloom.mist)
+    gl.bindVertexArray(null)
+    gl.uniformMatrix3fv(bloom.mistTurn,false,rotation)
+    gl.uniform4f(bloom.mistFit,scale/w,scale/h,cameraX,.025+focusY)
+    gl.uniform1i(bloom.shoeSteam,Number(holiday))
+    gl.uniform1f(bloom.seconds,clock)
+    gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,giftStage?gl.ONE:gl.ZERO,giftStage?gl.ONE_MINUS_SRC_ALPHA:gl.ONE)
+    if(age!==null){
+      while(trail.length&&now-trail[0].time>=680)trail.shift()
+      for(let k=0;k<trail.length;k++){
+        rounds[k*3]=Math.max(0,now-trail[k].time)/1000
+        rounds[k*3+1]=trail[k].index%120
+        rounds[k*3+2]=Number(trail[k].last)
+      }
+      gl.uniform3fv(bloom.muzzle,muzzle)
+      gl.uniform3fv(bloom.rounds,rounds)
+    }
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,holiday?96:128+(age===null?0:17*trail.length))
+    if(festive||holiday){
+      gl.useProgram(bloom.source)
+      gl.bindVertexArray(bloom.vao)
+      gl.uniformMatrix3fv(bloom.turn,false,rotation)
+      gl.uniform4f(bloom.fit,scale/w,scale/h,cameraX,.025+focusY)
+      gl.uniform1fv(bloom.chase,bloom.values)
+      gl.blendFuncSeparate(gl.ONE,gl.ONE_MINUS_SRC_COLOR,gl.ZERO,gl.ONE)
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,bloom.count)
+    }
+    // Start the short flash on the first visible frame so a late RAF still shows the full jet.
+    if(age!==null&&bloom.jet){
+      flashStart??=now
+      const flash=1-(now-flashStart)/55
+      if(flash>0){
+        const jet=bloom.jet
+        gl.bindVertexArray(null)
+        // Translucent colour preserves hue on the nearly white daytime backdrop.
+        gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE)
+        gl.useProgram(jet.source)
+        gl.uniformMatrix3fv(jet.turn,false,rotation)
+        gl.uniform4f(jet.fit,scale/w,scale/h,cameraX,.025+focusY)
+        gl.uniform3fv(jet.muzzle,muzzle)
+        gl.uniform3f(jet.burst,flash,volley%120,Number(finale))
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,10,44)
+        invalidate()
+      }
+    }
+    gl.disable(gl.BLEND)
+    gl.depthMask(true)
+  }
+  if(!tile){
+  if(detail)$('floor').style.left=(50+cameraX*50)+'%'
+  $('floor').style.width=Math.max(20,rx*scale/w*100)+'%'
+  $('floor').style.top=Math.min(94,51+ry*scale/h*50)+'%'
+  $('angle').textContent=String((Math.round(angle*180/PI)%360+360)%360).padStart(3,'0')+'°'
+  }
+  if(moving&&!raf)timer=setTimeout(invalidate,tile?65:30)
+  photo.hidden=true
+  canvas.hidden=false
+}
+function invalidate(){
+  clearTimeout(timer)
+  if(!raf&&live&&visible&&!document.hidden)raf=requestAnimationFrame(render)
+}
+function rotate(dx,dy){
+  yaw+=dx
+  pitch=Math.max(-1.25,Math.min(1.25,pitch+dy))
+  invalidate()
+}
+function zoom(x=innerWidth/2,y=innerHeight/2){
+  zoomed=!zoomed
+  focusX=zoomed?Math.max(-.86,Math.min(.86,2-4*x/innerWidth)):0
+  focusY=zoomed?Math.max(-.86,Math.min(.86,4*y/innerHeight-2)):0
+  $('floor').hidden=zoomed
+  $('zoom').setAttribute('aria-pressed',String(zoomed))
+  photo.style.transform=zoomed?'scale(2)':''
+  invalidate()
+}
+$('zoom').onclick=()=>zoom()
+$('prev').onclick=()=>rotate(-PI/8,0)
+$('next').onclick=()=>rotate(PI/8,0)
+main.onpointerdown=e=>{
+  if(drag||e.button!==0)return
+  clearTimeout(shotTimer)
+  main.setPointerCapture(e.pointerId)
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,dist:0,start:performance.now(),held:false}
+  if(canFire()){primeSound();shotTimer=setTimeout(hold,250)}
+}
+main.onpointermove=e=>{
+  if(drag?.id!==e.pointerId)return
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+  drag.x=e.clientX;drag.y=e.clientY;drag.dist+=Math.abs(dx)+Math.abs(dy)
+  if(drag.dist>=7)clearTimeout(shotTimer)
+  rotate(dx*PI*2/Math.max(270,innerWidth),-dy*PI/Math.max(270,innerHeight))
+}
+main.onpointerup=e=>{
+  if(drag?.id!==e.pointerId)return
+  clearTimeout(shotTimer)
+  if(drag.dist<7&&!drag.held){
+    const now=performance.now()
+    if(tap&&now-tap.time<360&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<32){zoom(e.clientX,e.clientY);tap=null}
+    else {
+      tap={x:e.clientX,y:e.clientY,time:now}
+      // Preserve the viewer's existing double-tap zoom without firing on zoom.
+      if(canFire())shotTimer=setTimeout(()=>fire(),360)
+    }
+  }else tap=null
+  drag=null
+  invalidate()
+}
+main.onlostpointercapture=main.onpointercancel=e=>{
+  if(drag?.id===e.pointerId){clearTimeout(shotTimer);drag=null;tap=null;invalidate()}
+}
+main.oncontextmenu=e=>{if(canFire())e.preventDefault()}
+addEventListener('pagehide',resetShot)
+addEventListener('blur',()=>{if(festive)resetShot()})
+addEventListener('storage',()=>{if(context&&!soundEnabled())silence()})
+main.onkeydown=e=>{
+  const move={ArrowLeft:[-PI/8,0],ArrowRight:[PI/8,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[e.key]
+  if(move){e.preventDefault();rotate(...move)}
+  if(e.key===' '&&canFire()){e.preventDefault();if(!e.repeat&&!drag){primeSound();fire()};return}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();zoom()}
+}
+const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;last=0;resetShot()})
+observer.observe(main)
+reduce.addEventListener('change',resetShot)
+addEventListener('resize',invalidate)
+document.addEventListener('visibilitychange',resetShot)
+canvas.addEventListener('webglcontextlost',fallback)
+photo.onerror=()=>{if(!live)$('hint').textContent='Preview unavailable'}
+gl=canvas.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'low-power'})
+if(gl&&!(tile&&reduced())){
+  const script=document.createElement('script')
+  script.src=sourceItem+'.model.js'
+  const upload=()=>setup().catch(error=>{console.warn(error.message);fallback()})
+  // Parity: ArmoryMetalModel. Load only this weapon's catalog, only on request.
+  function ready(){
+    const base=item==='shroud'?'ar15':item==='solstice'?'wasp':sourceItem
+    const selected=params.get('parts')
+    if(tile||!['ar15','drako','riptide','wasp','echo','fang','frag'].includes(base))return upload()
+    if(selected)window.studioParts(selected.split(','))
+    const rifle=window.studioModel
+    if(!Array.isArray(rifle))return fallback()
+    window.studioModel=null
+    const attachments=document.createElement('script')
+    attachments.src='parts-'+base+'.model.js'
+    attachments.onerror=()=>{window.studioModel=rifle;upload()}
+    attachments.onload=()=>{
+      const catalog=window.studioModel
+      window.studioModel=rifle
+      for(const group of slots)for(const id of group){
+        if(catalog?.[id]?.vertices)rifle.push({...catalog[id],attachment:id})
+      }
+      upload()
+    }
+    document.head.append(attachments)
+  }
+  script.onload=()=>{
+    // Parity: oo-studio-view.swift. Shroud only carries the wrap geometry.
+    if(item==='shroud'){
+      const wraps=window.studioModel
+      if(!wraps?.[0]?.vertices)return fallback()
+      window.studioModel=null
+      const rifle=document.createElement('script')
+      rifle.src='ar15.model.js'
+      rifle.onerror=fallback
+      rifle.onload=()=>{
+        if(!window.studioModel?.[0]?.vertices)return fallback()
+        window.studioModel.push(...wraps)
+        ready()
+      }
+      document.head.append(rifle)
+      return
+    }
+    const finish=window.studioModel?.[0]
+    if((item!=='genesis'&&sourceItem!=='sapphire')||finish?.vertices)return ready()
+    if(!finish?.albedo)return fallback()
+    const shared=document.createElement('script')
+    shared.src='switchbacks.model.js'
+    shared.onerror=fallback
+    shared.onload=()=>{
+      if(!window.studioModel?.[0]?.vertices)return fallback()
+      window.studioModel[0].albedo=finish.albedo
+      ready()
+    }
+    document.head.append(shared)
+  }
+  script.onerror=fallback
+  document.head.append(script)
+}else fallback()
+</script>
+</html>
