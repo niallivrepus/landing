@@ -5,7 +5,7 @@ const current=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxT
 const desktop=['mac','web'].includes(current)
 const options={
   ios:['https://testflight.apple.com/join/tjudrA2u','Join on TestFlight ↗','Install Jokuh through TestFlight. Text over Bluetooth, call over direct Wi-Fi and download Pocket OO on supported devices.','iPhone & iPad · Beta'],
-  android:['https://www.jokuh.com/downloads/Jokuh.apk','Download for Android ↓','Install the APK to text nearby over Bluetooth. Supported Android phones can call each other without a router. Download Pocket OO on supported devices for offline AI.','APK'],
+  android:['https://www.jokuh.com/downloads/Jokuh.apk','Download for Android ↓','Install the APK to text nearby over Bluetooth. For calls, connect both phones to the same Wi-Fi network or hotspot. No internet required.','APK'],
   mac:['https://www.jokuh.com/downloads/Jokuh.dmg','Download for Mac ↓','Drag Jokuh from the DMG to Applications. Text over Bluetooth, call over direct Wi-Fi and download Pocket OO on supported Macs.','DMG'],
   web:['https://app.jokuh.com/','Open Jokuh ↗','Connect online in your browser. For nearby calls and texts without internet, install the app.','No download required']
 }
