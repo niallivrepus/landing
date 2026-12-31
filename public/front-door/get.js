@@ -4,10 +4,10 @@ const ua=navigator.userAgent
 const current=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':/Macintosh|Mac OS X/.test(ua)?'mac':'web'
 const desktop=['mac','web'].includes(current)
 const options={
-  ios:['https://testflight.apple.com/join/tjudrA2u','Join on TestFlight ↗','Install Apple’s TestFlight, then accept the Jokuh invitation and tap Install.','iPhone & iPad · Beta'],
-  android:['https://www.jokuh.com/downloads/Jokuh.apk','Download for Android ↓','Open the downloaded APK on your Android device and tap Install.','APK'],
-  mac:['https://www.jokuh.com/downloads/Jokuh.dmg','Download for Mac ↓','Open the DMG, then drag Jokuh to Applications.','DMG'],
-  web:['https://app.jokuh.com/','Open Jokuh ↗','Use Jokuh in your browser on this device.','No download required']
+  ios:['https://testflight.apple.com/join/tjudrA2u','Join on TestFlight ↗','Install Jokuh through TestFlight. Text over Bluetooth, call over direct Wi-Fi and download Pocket OO on supported devices.','iPhone & iPad · Beta'],
+  android:['https://www.jokuh.com/downloads/Jokuh.apk','Download for Android ↓','Install the APK. Text nearby over Bluetooth. Calls use shared Wi-Fi or a hotspot, even without internet.','APK · In development: Pocket OO and direct calls on supported Android devices.'],
+  mac:['https://www.jokuh.com/downloads/Jokuh.dmg','Download for Mac ↓','Drag Jokuh from the DMG to Applications. Text over Bluetooth, call over direct Wi-Fi and download Pocket OO on supported Macs.','DMG'],
+  web:['https://app.jokuh.com/','Open Jokuh ↗','Connect online in your browser. For nearby calls and texts without internet, install the app.','No download required']
 }
 function choose(os){
   devices.forEach(button=>{
